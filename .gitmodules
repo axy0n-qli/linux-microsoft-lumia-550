@@ -1,0 +1,6 @@
+[submodule "boot/msm8909-lk2nd"]
+	path = boot/msm8909-lk2nd
+	url = https://github.com/ermproject/msm8909-lk2nd.git
+[submodule "kernel/msm8909-linux"]
+	path = kernel/msm8909-linux
+	url = https://github.com/ermproject/msm8909-linux.git
