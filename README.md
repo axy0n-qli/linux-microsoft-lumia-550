@@ -53,6 +53,10 @@ Microsoft Lumia and Windows are trademarks of their respective owners. This proj
 
 Use of the provided files and scripts is entirely at your own risk.
 
+## Credits
+* [ERMProject](https://github.com/ermproject) for [linux kernel](https://github.com/ermproject/msm8909-linux) and [lk2nd](https://github.com/ermproject/msm8909-lk2nd)
+
+
 ## License
 
 This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**.
