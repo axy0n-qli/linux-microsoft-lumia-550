@@ -55,7 +55,7 @@ Use of the provided files and scripts is entirely at your own risk.
 
 ## Credits
 * [ERMProject](https://github.com/ermproject) for [linux kernel](https://github.com/ermproject/msm8909-linux) and [lk2nd](https://github.com/ermproject/msm8909-lk2nd)
-
+* [imbushuo](https://github.com/imbushuo) for [boot-shim](https://github.com/imbushuo/boot-shim)
 
 ## License
 
