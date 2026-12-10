@@ -43,6 +43,7 @@ The project is currently focused on:
 - Minimal root filesystem setup.
 - Boot image generation.
 - SD card boot support.
+- Certainly futur [Nura (PostmarketOS)](https://nura.eco/) and [cheip OS](https://github.com/cheipstudio-cmyk/cheip-os) support.
 
 None of these components have been validated through a successful boot on physical hardware.
 
