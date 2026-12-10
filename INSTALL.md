@@ -72,7 +72,7 @@ You then have:
 
 ```sh
 # with the device tree once you have it:
-DTB=/path/to/qcom-msm8909-microsoft-saimaa.dtb ./build-bootimg.sh
+DTB=firmware/dts/qcom-msm8909-nokia-leo.dtb ./build-bootimg.sh
 
 # or let it pick the first DTB it finds (currently a Nokia DTB: format test only)
 ./build-bootimg.sh
@@ -97,7 +97,7 @@ ls img-out/unpacked/          # zImage, appended.dtb, ramdisk, rootfs/
 ```sh
 SIZE_MB=512 ./make-sd-image.sh    # -> img-out/cheip-saimaa-sd.img
 lsblk                             # find the card, e.g. /dev/sdb
-sudo dd if=img-out/cheip-saimaa-sd.img of=/dev/sdb bs=4M conv=fsync status=progress
+sudo dd if=img-out/cheip-saimaa-sd.img of=/dev/sd(remplace by real sd card) bs=4M conv=fsync status=progress
 sync
 ```
 
