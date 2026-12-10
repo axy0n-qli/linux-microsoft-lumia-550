@@ -5,6 +5,7 @@
 > the boot image and the bootloader install path are written, but there is
 > still **no device tree for `microsoft-saimaa`**, so the kernel cannot come up
 > on the phone. Keep a full backup of the phone and do not erase Windows.
+> I'm not responsable for briked device.
 
 Two things are installed separately:
 
