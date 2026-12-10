@@ -22,9 +22,6 @@ Two things are installed separately:
 - A Windows PC for WPInternals (unlock + mass storage mode).
 - A Linux PC with `mkbootimg`, `cpio`, `mke2fs`, `sfdisk`, `readelf`, `dd`.
 - A microSD card (the default image is 256 MiB; use a 512 MiB card or more).
-- **A DTB for `microsoft-saimaa`.** It does not exist upstream yet. Without
-  it the kernel will not boot, whatever else you install. Everything below
-  can be prepared, but step 4 will stop at the kernel.
 - `boot/BootShim.efi` from this repository (imbushuo/boot-shim
   `elf-loader-pre3`, SHA-256
   `21fc9efd2090ece34fe681a513cc87f3590265100412b214128b5a12b3cc4981`).
