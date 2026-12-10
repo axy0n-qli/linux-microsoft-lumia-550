@@ -1,0 +1,43 @@
+#!/bin/sh
+# First-boot setup for the bring-up rootfs: mount pseudo filesystems, load the
+# useful modules and bring up USB networking so the phone can be reached over
+# the cable. Everything is best-effort: a missing driver must not stop init.
+
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+export PATH
+
+echo "Cheip OS bring-up rootfs - $(uname -srm)"
+echo "cmdline: $(cat /proc/cmdline 2>/dev/null)"
+
+mountpoint -q /proc || mount -t proc proc /proc
+mountpoint -q /sys || mount -t sysfs sysfs /sys
+mountpoint -q /dev || mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /dev/shm
+mountpoint -q /dev/pts || mount -t devpts devpts /dev/pts 2>/dev/null
+mountpoint -q /run || mount -t tmpfs -o mode=0755 tmpfs /run
+mountpoint -q /tmp || mount -t tmpfs tmpfs /tmp
+
+# Modules that are safe and useful on any MSM8909 board. modprobe reads
+# /lib/modules/$(uname -r)/modules.dep, so unmet dependencies fail quietly.
+for m in qcom_glink qcom_glink_smem qcom_smd_rpm qcom_glink_rpm \
+	 qcom_pil_info qcom_common qcom_q6v5 qcom_sysmon qmi_helpers \
+	 mdt_loader; do
+	modprobe "$m" 2>/dev/null
+done
+
+# USB Ethernet gadget (RNDIS on the Windows side, ECM/cdc_ether on Linux).
+# Gives a telnet shell on 172.16.42.1 without needing a UART cable.
+modprobe g_ether 2>/dev/null
+if [ -d /sys/class/net/usb0 ]; then
+	ifconfig usb0 172.16.42.1 netmask 255.255.255.0 up
+	echo "USB networking: 172.16.42.1/24 on usb0"
+	echo "  host: ip addr add 172.16.42.2/24 dev <usb iface>; telnet 172.16.42.1"
+	telnetd -l /bin/sh -p 23
+else
+	echo "usb0 not present (USB controller missing from the device tree?)"
+fi
+
+# A shell on the main console even if /etc/inittab could not spawn one.
+[ -c /dev/tty0 ] && echo "console: /dev/tty0" >/dev/tty0 2>/dev/null || true
+
+echo "bring-up rootfs ready"

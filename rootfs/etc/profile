@@ -1,0 +1,6 @@
+# /etc/profile: environment for the bring-up shells.
+export PATH=/sbin:/bin:/usr/sbin:/usr/bin
+export HOME=/root
+export TERM=linux
+export PS1='saimaa:\w # '
+umask 022

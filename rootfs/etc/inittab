@@ -1,0 +1,12 @@
+# /etc/inittab for BusyBox init.
+# The shell on /dev/console works whatever the kernel picked as console
+# (the command line passes both tty0 and ttyMSM0). tty0 always exists when
+# CONFIG_VT is on; ttyMSM0 appears when the UART was described by the DTB.
+::sysinit:/etc/init.d/rcS
+::askfirst:/bin/sh
+
+tty0::respawn:/bin/sh
+ttyMSM0::respawn:/bin/sh -l
+
+::ctrlaltdel:/sbin/reboot
+::shutdown:/bin/umount -a -r -t nosysfs,noproc,nodevtmpfs

@@ -1,0 +1,4 @@
+kernel/msm8909-linux/
+boot/msm8909-lk2nd/ 
+boot/toolchains/
+img-out/

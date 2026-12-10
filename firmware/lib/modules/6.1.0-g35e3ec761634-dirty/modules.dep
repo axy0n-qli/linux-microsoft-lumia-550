@@ -1,0 +1,72 @@
+kernel/arch/arm/crypto/blake2b-neon.ko: kernel/crypto/blake2b_generic.ko
+kernel/arch/arm/crypto/poly1305-arm.ko:
+kernel/arch/arm/crypto/curve25519-neon.ko: kernel/lib/crypto/libcurve25519-generic.ko
+kernel/crypto/crypto_user.ko:
+kernel/crypto/blake2b_generic.ko:
+kernel/crypto/drbg.ko:
+kernel/crypto/jitterentropy_rng.ko:
+kernel/crypto/af_alg.ko:
+kernel/crypto/algif_hash.ko: kernel/crypto/af_alg.ko
+kernel/crypto/algif_skcipher.ko: kernel/crypto/af_alg.ko
+kernel/crypto/algif_rng.ko: kernel/crypto/af_alg.ko
+kernel/crypto/algif_aead.ko: kernel/crypto/af_alg.ko
+kernel/crypto/ecc.ko:
+kernel/crypto/ecdh_generic.ko: kernel/crypto/ecc.ko
+kernel/lib/crypto/libarc4.ko:
+kernel/lib/crypto/libcurve25519-generic.ko:
+kernel/drivers/soc/qcom/mdt_loader.ko:
+kernel/drivers/soc/qcom/qmi_helpers.ko:
+kernel/drivers/gpu/drm/bridge/analogix/analogix-anx78xx.ko: kernel/drivers/gpu/drm/bridge/analogix/analogix_dp.ko
+kernel/drivers/gpu/drm/bridge/analogix/analogix_dp.ko:
+kernel/drivers/gpu/drm/scheduler/gpu-sched.ko:
+kernel/drivers/gpu/drm/msm/msm.ko: kernel/drivers/soc/qcom/mdt_loader.ko kernel/drivers/gpu/drm/scheduler/gpu-sched.ko
+kernel/drivers/net/wireless/ath/wcn36xx/wcn36xx.ko: kernel/net/mac80211/mac80211.ko kernel/lib/crypto/libarc4.ko kernel/net/wireless/cfg80211.ko
+kernel/drivers/net/wireless/broadcom/brcm80211/brcmutil/brcmutil.ko:
+kernel/drivers/net/wireless/broadcom/brcm80211/brcmfmac/brcmfmac.ko: kernel/drivers/net/wireless/broadcom/brcm80211/brcmutil/brcmutil.ko kernel/net/wireless/cfg80211.ko
+kernel/drivers/usb/gadget/function/usb_f_ecm_subset.ko:
+kernel/drivers/usb/gadget/function/usb_f_rndis.ko:
+kernel/drivers/usb/gadget/legacy/g_ether.ko: kernel/drivers/usb/gadget/function/usb_f_rndis.ko
+kernel/drivers/input/touchscreen/atmel_mxt_ts.ko:
+kernel/drivers/input/touchscreen/edt-ft5x06.ko:
+kernel/drivers/input/touchscreen/goodix_ts.ko:
+kernel/drivers/input/misc/pm8941-pwrkey.ko:
+kernel/drivers/input/rmi4/rmi_core.ko:
+kernel/drivers/input/rmi4/rmi_i2c.ko: kernel/drivers/input/rmi4/rmi_core.ko
+kernel/drivers/media/common/videobuf2/videobuf2-common.ko:
+kernel/drivers/media/common/videobuf2/videobuf2-memops.ko: kernel/drivers/media/common/videobuf2/videobuf2-common.ko
+kernel/drivers/media/common/videobuf2/videobuf2-v4l2.ko: kernel/drivers/media/common/videobuf2/videobuf2-common.ko
+kernel/drivers/media/common/videobuf2/videobuf2-vmalloc.ko: kernel/drivers/media/common/videobuf2/videobuf2-memops.ko kernel/drivers/media/common/videobuf2/videobuf2-common.ko
+kernel/drivers/media/spi/cxd2880-spi.ko:
+kernel/drivers/power/supply/bq24190_charger.ko:
+kernel/drivers/md/dm-mod.ko:
+kernel/drivers/crypto/qcom-rng.ko:
+kernel/drivers/remoteproc/qcom_pil_info.ko:
+kernel/drivers/remoteproc/qcom_common.ko: kernel/drivers/rpmsg/qcom_glink_smem.ko kernel/drivers/rpmsg/qcom_glink.ko
+kernel/drivers/remoteproc/qcom_q6v5.ko: kernel/drivers/remoteproc/qcom_sysmon.ko kernel/drivers/soc/qcom/qmi_helpers.ko
+kernel/drivers/remoteproc/qcom_q6v5_pas.ko: kernel/drivers/remoteproc/qcom_pil_info.ko kernel/drivers/remoteproc/qcom_common.ko kernel/drivers/rpmsg/qcom_glink_smem.ko kernel/drivers/rpmsg/qcom_glink.ko kernel/drivers/remoteproc/qcom_q6v5.ko kernel/drivers/remoteproc/qcom_sysmon.ko kernel/drivers/soc/qcom/qmi_helpers.ko kernel/drivers/soc/qcom/mdt_loader.ko
+kernel/drivers/remoteproc/qcom_sysmon.ko: kernel/drivers/soc/qcom/qmi_helpers.ko
+kernel/drivers/remoteproc/qcom_wcnss_pil.ko: kernel/drivers/remoteproc/qcom_pil_info.ko kernel/drivers/remoteproc/qcom_common.ko kernel/drivers/rpmsg/qcom_glink_smem.ko kernel/drivers/rpmsg/qcom_glink.ko kernel/drivers/remoteproc/qcom_sysmon.ko kernel/drivers/soc/qcom/qmi_helpers.ko kernel/drivers/soc/qcom/mdt_loader.ko
+kernel/drivers/rpmsg/qcom_glink.ko:
+kernel/drivers/rpmsg/qcom_glink_rpm.ko: kernel/drivers/rpmsg/qcom_glink.ko
+kernel/drivers/rpmsg/qcom_glink_smem.ko: kernel/drivers/rpmsg/qcom_glink.ko
+kernel/drivers/iio/adc/qcom-spmi-iadc.ko:
+kernel/drivers/iio/adc/qcom-vadc-common.ko:
+kernel/drivers/iio/adc/qcom-spmi-vadc.ko: kernel/drivers/iio/adc/qcom-vadc-common.ko
+kernel/drivers/iio/imu/inv_mpu6050/inv-mpu6050.ko:
+kernel/drivers/iio/imu/inv_mpu6050/inv-mpu6050-i2c.ko: kernel/drivers/iio/imu/inv_mpu6050/inv-mpu6050.ko
+kernel/drivers/iio/light/tsl2772.ko:
+kernel/drivers/interconnect/qcom/icc-bcm-voter.ko:
+kernel/drivers/interconnect/qcom/qnoc-msm8974.ko: kernel/drivers/interconnect/qcom/icc-smd-rpm.ko
+kernel/drivers/interconnect/qcom/icc-rpmh.ko: kernel/drivers/interconnect/qcom/icc-bcm-voter.ko
+kernel/drivers/interconnect/qcom/qnoc-sdx55.ko: kernel/drivers/interconnect/qcom/icc-rpmh.ko kernel/drivers/interconnect/qcom/icc-bcm-voter.ko
+kernel/drivers/interconnect/qcom/icc-smd-rpm.ko:
+kernel/drivers/bluetooth/hci_uart.ko: kernel/drivers/bluetooth/btbcm.ko kernel/net/bluetooth/bluetooth.ko kernel/crypto/ecdh_generic.ko kernel/crypto/ecc.ko
+kernel/drivers/bluetooth/btbcm.ko: kernel/net/bluetooth/bluetooth.ko kernel/crypto/ecdh_generic.ko kernel/crypto/ecc.ko
+kernel/sound/soc/codecs/snd-soc-msm8916-analog.ko:
+kernel/sound/soc/codecs/snd-soc-msm8916-digital.ko:
+kernel/sound/soc/codecs/snd-soc-hdmi-codec.ko:
+kernel/net/wireless/cfg80211.ko:
+kernel/net/bluetooth/bluetooth.ko: kernel/crypto/ecdh_generic.ko kernel/crypto/ecc.ko
+kernel/net/mac80211/mac80211.ko: kernel/lib/crypto/libarc4.ko kernel/net/wireless/cfg80211.ko
+kernel/net/qrtr/qrtr.ko:
+kernel/net/qrtr/qrtr-smd.ko: kernel/net/qrtr/qrtr.ko

@@ -1,0 +1,15 @@
+Cheip OS bring-up rootfs - Microsoft Lumia 550 (microsoft-saimaa)
+
+  kernel    $(uname -srm)
+  shell     BusyBox $(busybox 2>&1 | head -n1 | sed 's/.*BusyBox //;s/ .*//')
+  modules   /lib/modules/$(uname -r)
+
+Useful:
+  dmesg | less                 kernel log
+  cat /proc/cmdline            what the bootloader passed
+  modprobe g_ether             USB networking + telnetd
+  ifconfig -a                  network interfaces
+  poweroff / reboot            stop
+
+USB: the bringing-up kernel only reaches the phone if the DTB describes
+the USB controller. See rootfs/README.md in the source tree.

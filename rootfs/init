@@ -1,0 +1,37 @@
+#!/bin/busybox sh
+# Cheip OS bring-up rootfs for Microsoft Lumia 550 (microsoft-saimaa, MSM8909).
+#
+# This file is PID 1 when the tree is packed as an initramfs (the normal case:
+# lk loads boot.img from the microSD, the ramdisk below is the whole rootfs).
+# It mounts the pseudo filesystems and hands over to BusyBox init, which reads
+# /etc/inittab. The same tree also works as a real root= partition: there
+# /sbin/init -> /bin/busybox execs /etc/init.d/rcS directly.
+
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+export PATH
+
+# Make sure every shipped applet resolves even if the image was built
+# without the pre-made symlinks. /bin is writable in an initramfs.
+if [ -w /bin ]; then
+	/bin/busybox --install -s /bin 2>/dev/null
+fi
+
+# The kernel usually mounts devtmpfs itself (CONFIG_DEVTMPFS_MOUNT=y);
+# mount the rest explicitly so init can start even on a bare rootfs.
+[ -d /proc ] || mkdir -p /proc
+[ -d /sys ] || mkdir -p /sys
+[ -d /dev ] || mkdir -p /dev
+[ -d /tmp ] || mkdir -p /tmp
+[ -d /run ] || mkdir -p /run
+mountpoint -q /proc || mount -t proc proc /proc
+mountpoint -q /sys || mount -t sysfs sysfs /sys
+mountpoint -q /dev || mount -t devtmpfs devtmpfs /dev
+mkdir -p /dev/pts /dev/shm
+mountpoint -q /dev/pts || mount -t devpts devpts /dev/pts 2>/dev/null
+mountpoint -q /run || mount -t tmpfs -o mode=0755 tmpfs /run
+mountpoint -q /tmp || mount -t tmpfs tmpfs /tmp
+
+hostname saimaa 2>/dev/null
+
+# BusyBox init: runs /etc/init.d/rcS, then one shell per console in /etc/inittab
+exec /sbin/init

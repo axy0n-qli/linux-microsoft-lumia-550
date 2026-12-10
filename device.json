@@ -1,0 +1,11 @@
+{
+  "name": "Lumia 550",
+  "codename": "microsoft-saimaa",
+  "arch": "armv7",
+  "pmos_device": "qcom-msm8916",
+  "status": "port",
+  "maintainer": "axy0n-qli",
+  "works": ["display", "? test touchscreen", "wifi/bluetooth", "charging", "gpu", "internal/external storage", "audio", "buttons", "vibration", "modem"],
+  "missing": ["camera", "suspend"],
+  "install": "lumia-sd"
+}
