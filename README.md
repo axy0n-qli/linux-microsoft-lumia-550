@@ -18,7 +18,7 @@ An experimental Linux port for the **Microsoft Lumia 550 (microsoft-saimaa)**, b
 
 The goal of this project is to bring Linux to the Microsoft Lumia 550, replacing its original Windows-based environment with a Linux-based system.
 
-This repository contains the experimental components and scripts required to prepare a Linux boot image and an SD card image for the device.
+This repository contains the experimental components and scripts required to prepare a Linux boot image and an SD card image for the device. See [INSTALL.md](INSTALL.md) for the boot-chain installation (WPInternals, BootShim, LK and the SD card).
 
 The project is still in its early development stages. Hardware support, boot compatibility and system stability are yet to be verified.
 

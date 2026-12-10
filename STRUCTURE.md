@@ -20,6 +20,7 @@ linux-microsoft-lumia-550/
 ├── LICENSE
 ├── README.md
 ├── STRUCTURE.md
+├── INSTALL.md
 ├── ROOTFS.md
 ├── build-bootimg.sh
 ├── make-sd-image.sh
@@ -33,7 +34,11 @@ linux-microsoft-lumia-550/
 
 Contains bootloader-related files and resources used by the project.
 
-This directory may include bootloader components required to prepare the device for Linux booting.
+- `BootShim.efi` - UEFI application that chain-loads LK from the EFIESP partition (`imbushuo/boot-shim`, `elf-loader-pre3`).
+- `lk_s.elf` / `emmc_appsboot.mbn` - LK built for MSM8909 and linked at `0x8FC00000`; the second file is the same ELF under the name BootShim looks for.
+- `lk`, `lk.bin` - debug and flat builds, not used by BootShim.
+- `build-lk.sh` - rebuilds LK from `msm8909-lk2nd/`, with a configurable `MEMBASE`.
+- `msm8909-lk2nd/` - bootloader sources (submodule).
 
 ### `firmware/`
 
@@ -61,6 +66,7 @@ The current root filesystem is minimal and experimental. See [ROOTFS.md](ROOTFS.
 | `.gitmodules` | Defines the repository's Git submodules. |
 | `LICENSE` | Project license information. |
 | `README.md` | Project overview, status, and general information. |
+| `INSTALL.md` | Step-by-step installation: boot image, SD card, BootShim + LK on EFIESP, restore. |
 | `STRUCTURE.md` | Documentation of the repository layout. |
 | `ROOTFS.md` | Documentation about the root filesystem. |
 | `device.json` | Device configuration and metadata. |
