@@ -1,0 +1,111 @@
+# Project Structure
+
+This document describes the directory layout of the **Linux for Microsoft Lumia 550** repository and the purpose of its main components.
+
+> [!WARNING]
+> **Work in Progress — Untested**
+>
+> The project is still under development. The current files and scripts have not been validated through a successful boot on a physical Microsoft Lumia 550. Some components may be incomplete, experimental, or subject to change.
+
+## Repository Overview
+
+```text
+linux-microsoft-lumia-550/
+├── boot/
+├── firmware/
+├── kernel/
+├── rootfs/
+├── .gitignore
+├── .gitmodules
+├── LICENSE
+├── README.md
+├── STRUCTURE.md
+├── ROOTFS.md
+├── build-bootimg.sh
+├── make-sd-image.sh
+├── unpack-bootimg.sh
+└── device.json
+```
+
+## Directories
+
+### `boot/`
+
+Contains bootloader-related files and resources used by the project.
+
+This directory may include bootloader components required to prepare the device for Linux booting.
+
+### `firmware/`
+
+Contains firmware-related files and device-specific resources.
+
+Firmware compatibility and hardware requirements are still being investigated.
+
+### `kernel/`
+
+Contains the Linux kernel sources, configuration, and related files used for the Lumia 550 port.
+
+The kernel is intended for the Qualcomm MSM8909 platform.
+
+### `rootfs/`
+
+Contains the root filesystem used to provide the initial Linux userspace environment.
+
+The current root filesystem is minimal and experimental. See [ROOTFS.md](ROOTFS.md) for additional information.
+
+## Main Files
+
+| File | Description |
+|---|---|
+| `.gitignore` | Specifies files and directories ignored by Git. |
+| `.gitmodules` | Defines the repository's Git submodules. |
+| `LICENSE` | Project license information. |
+| `README.md` | Project overview, status, and general information. |
+| `STRUCTURE.md` | Documentation of the repository layout. |
+| `ROOTFS.md` | Documentation about the root filesystem. |
+| `device.json` | Device configuration and metadata. |
+| `build-bootimg.sh` | Script for generating an Android-compatible boot image. |
+| `make-sd-image.sh` | Script for creating a bootable SD card image. |
+| `unpack-bootimg.sh` | Script for extracting the contents of a boot image. |
+
+## Build Scripts
+
+### `build-bootimg.sh`
+
+Prepares an experimental boot image containing the kernel, initramfs, and associated boot components.
+
+The script relies on external tools and device-specific configuration. A suitable device tree is required.
+
+### `make-sd-image.sh`
+
+Creates an SD card image with a partition intended to contain the boot image.
+
+The script supports preparing an image for the project's boot process. Writing an image directly to a physical device can erase existing data.
+
+### `unpack-bootimg.sh`
+
+Extracts the contents of an Android boot image for inspection or further development.
+
+## Device Configuration
+
+### `device.json`
+
+Stores metadata and configuration associated with the target device.
+
+It is intended to describe information such as:
+
+- Device name and codename.
+- CPU architecture.
+- Platform information.
+- Porting status.
+- Maintainer information.
+
+Some fields may still contain preliminary or unverified values.
+
+## Development Notes
+
+The repository layout is subject to change as development progresses.
+
+Directories and scripts may be reorganized, added, or removed as the port evolves.
+
+**Nothing in this structure should be interpreted as confirmation that Linux currently boots or that hardware components are working on the Lumia 550.**
