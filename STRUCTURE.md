@@ -70,7 +70,7 @@ The current root filesystem is minimal and experimental. See [ROOTFS.md](ROOTFS.
 | `STRUCTURE.md` | Documentation of the repository layout. |
 | `ROOTFS.md` | Documentation about the root filesystem. |
 | `device.json` | Device configuration and metadata. |
-| `build-bootimg.sh` | Script for generating an Android-compatible boot image. |
+| `build-bootimg.sh` | Builds the `boot.img` container LK loads and stages `img-out/efiesp/` (BootShim + LK) for the EFI install. |
 | `make-sd-image.sh` | Script for creating a bootable SD card image. |
 | `unpack-bootimg.sh` | Script for extracting the contents of a boot image. |
 
@@ -78,7 +78,7 @@ The current root filesystem is minimal and experimental. See [ROOTFS.md](ROOTFS.
 
 ### `build-bootimg.sh`
 
-Prepares an experimental boot image containing the kernel, initramfs, and associated boot components.
+Prepares the experimental `boot.img` that LK loads (kernel + appended DTB + initramfs) and stages the EFIESP payload (`resetphone.efi` = BootShim, `emmc_appsboot.mbn` = LK ELF). BootShim itself does not read `boot.img`; it starts LK, which then boots the image.
 
 The script relies on external tools and device-specific configuration. A suitable device tree is required.
 

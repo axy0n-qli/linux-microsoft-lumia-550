@@ -1,23 +1,39 @@
 #!/bin/sh
-# Assemble an Android boot.img for the Lumia 550 bring-up rootfs.
+# Assemble the boot container that LK boots for the Lumia 550.
 #
-# The lk in ../boot/ (ermproject/msm8909-lk2nd, target msm8909) boots a file
-# named boot.img from the ext2 filesystem at the root of the microSD
+# The Lumia is a Windows Phone, not an Android device. Its chain is:
+#
+#   UEFI -> resetphone.efi (BootShim, EFI) -> emmc_appsboot.mbn (LK, ARM ELF)
+#        -> boot.img -> Linux
+#
+# BootShim is an EFI application: it cannot read boot.img. It only copies the
+# LK ELF to its entry point; LK is the component that parses what this script
+# builds (app/aboot/aboot.c). The file keeps the Android boot-image *format*
+# because that is what LK understands, but nothing on the phone is Android.
+#
+# LK in boot/ (ermproject/msm8909-lk2nd, target msm8909) boots a file named
+# boot.img from the ext2 filesystem at the root of the microSD
 # (app/aboot/fs_boot.c). It has no extlinux support and it expects the device
 # tree appended to the kernel, not a QCDT table, so this script:
 #
 #   1. appends the DTB to zImage (CONFIG_ARM_APPENDED_DTB=y),
 #   2. packs rootfs/ into a gzipped newc initramfs,
-#   3. wraps both in a boot.img with the addresses the lk forces
-#      (kernel 0x80008000, ramdisk 0x82000000, tags 0x81E00000).
+#   3. wraps both in a boot container with the addresses LK forces
+#      (kernel 0x80008000, ramdisk 0x82000000, tags 0x81E00000),
+#   4. stages boot/BootShim.efi + boot/lk_s.elf in img-out/efiesp/, ready to
+#      copy to the EFIESP partition (step 4 of INSTALL.md).
+#
+# Booting boot.img from EFIESP directly is not possible: EFIESP is FAT and this
+# LK only has an ext2 driver. Use the ext2 microSD (make-sd-image.sh) or
+# `fastboot boot img-out/boot.img` while LK is running.
 #
 # Usage:
 #   ./build-bootimg.sh                       # DTB auto-detected below
 #   DTB=path/to/qcom-msm8909-microsoft-saimaa.dtb ./build-bootimg.sh
 #
-# There is no mainline DTB for microsoft-saimaa yet, so by default this script
-# stops and tells you which file it wants. Set ALLOW_FOREIGN_DTB=1 to build
-# with one of the Nokia DTBs anyway, just to check the boot.img format.
+# There is no mainline DTB for microsoft-saimaa yet, so auto-detection picks
+# one of the Nokia DTBs: the image builds, but the kernel will not come up on
+# the 550 with it. Pass DTB=... as soon as a saimaa DTB exists.
 set -eu
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -30,12 +46,35 @@ MODDIR="$ROOTFS/lib/modules/$(ls "$ROOTFS/lib/modules" | head -n 1)"
 log() { echo "build-bootimg: $*" >&2; }
 die() { echo "build-bootimg: error: $*" >&2; exit 1; }
 
+# BootShim copies only the LOAD segment that starts at the ELF entry point, and
+# it copies p_memsz bytes from the file. A segment with p_filesz != p_memsz
+# (for example a merged .bss) would make it read past the end of the file.
+# boot/build-lk.sh enforces this when building; check it again before staging.
+check_bootshim_payload() {
+	elf="$1"
+	entry="$(readelf -h "$elf" 2>/dev/null | awk '/Entry point address:/ { print $NF }')"
+	[ -n "$entry" ] || return 1
+	readelf -lW "$elf" 2>/dev/null | awk -v entry="$entry" '
+		/^  LOAD/ {
+			if ($3 != entry)
+				next
+			n++
+			if ($4 != entry)          # p_vaddr == p_paddr (identity map)
+				bad = 1
+			if ($5 != $6 || $5 == 0)  # p_filesz == p_memsz, non-empty
+				bad = 1
+		}
+		END { exit (n == 1 && !bad) ? 0 : 1 }
+	'
+}
+
 [ -f "$KERNEL" ] || die "kernel/zImage not found"
 [ -d "$ROOTFS" ] || die "rootfs/ not found"
 [ -x "$ROOTFS/init" ] || die "rootfs/init is not executable"
 [ -d "$MODDIR" ] || die "no modules under rootfs/lib/modules"
 command -v mkbootimg >/dev/null || die "mkbootimg not installed"
 command -v cpio >/dev/null || die "cpio not installed"
+command -v readelf >/dev/null || die "readelf not installed (binutils)"
 
 # --- device tree ------------------------------------------------------------
 # Any .dtb placed here (or in rootfs/boot/dtbs) is used. There is no mainline
@@ -100,11 +139,30 @@ mkbootimg \
 	--cmdline "$CMDLINE" \
 	-o "$OUT/$NAME"
 
+# --- EFIESP install payload -------------------------------------------------
+# The UEFI runs resetphone.efi (BootShim) on volume-down; BootShim then loads
+# emmc_appsboot.mbn from the root of the same FAT volume. Stage both files with
+# the names the firmware expects so installing them is a straight copy of this
+# directory. Nothing here is flashed: the payload is only laid out.
+if [ -f "$DIR/boot/BootShim.efi" ] && [ -f "$DIR/boot/lk_s.elf" ]; then
+	check_bootshim_payload "$DIR/boot/lk_s.elf" ||
+		die "boot/lk_s.elf does not satisfy BootShim (run ./boot/build-lk.sh)"
+	mkdir -p "$OUT/efiesp"
+	cp "$DIR/boot/BootShim.efi" "$OUT/efiesp/resetphone.efi"
+	cp "$DIR/boot/lk_s.elf" "$OUT/efiesp/emmc_appsboot.mbn"
+	EFIESP_INFO="$OUT/efiesp/resetphone.efi + $OUT/efiesp/emmc_appsboot.mbn"
+	log "staged EFIESP payload in $OUT/efiesp"
+else
+	EFIESP_INFO="not staged (boot/BootShim.efi or boot/lk_s.elf missing)"
+fi
+
 cat > "$OUT/boot-info.txt" <<EOF
+chain:    UEFI -> resetphone.efi (BootShim) -> emmc_appsboot.mbn (LK) -> boot.img
 kernel:   $KERNEL + appended $DTB
 rootfs:   $ROOTFS (BusyBox + modules, initramfs)
 cmdline:  $CMDLINE
-boot.img: $OUT/$NAME ($(wc -c < "$OUT/$NAME") bytes)
+boot.img: $OUT/$NAME ($(wc -c < "$OUT/$NAME") bytes), load it from ext2 or fastboot
+efiesp:   $EFIESP_INFO
 EOF
 
 log "wrote $OUT/$NAME"

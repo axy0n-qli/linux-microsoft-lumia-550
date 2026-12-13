@@ -52,9 +52,10 @@ MEMBASE=0x8fd00000 ./boot/build-lk.sh
 MEMBASE=0x8f600000 ./boot/build-lk.sh
 ```
 
-`build-lk.sh` refuses to install an ELF that BootShim cannot load: it checks
-that the entry point matches, that there is a single identity-mapped `LOAD`
-segment, and that the SD-boot code (`fsboot_boot_first`) is compiled in.
+`build-lk.sh` refuses to install an ELF that BootShim cannot load: the entry
+point must match `MEMBASE`, the `LOAD` segment that starts there must be
+identity-mapped with `p_filesz == p_memsz` (BootShim copies `p_memsz` bytes
+from the file), and the SD-boot code (`fsboot_boot_first`) must be compiled in.
 
 You then have:
 
@@ -80,12 +81,24 @@ This produces `img-out/boot.img`: `zImage` with the DTB appended at the end,
 the gzipped `rootfs/` as initramfs, and the addresses LK forces
 (`kernel 0x80008000`, `ramdisk 0x82000000`, `tags 0x81E00000`).
 
-Do **not** try to mount `boot.img`: it is an Android boot image, not a
+`boot.img` uses the Android boot-image **format**, but the phone is not
+Android: this is simply the container LK parses. BootShim never reads it; it
+starts LK, and LK loads `boot.img` (from the ext2 card or from `fastboot`).
+
+The same run also stages `img-out/efiesp/`, the two files that go on the
+phone's EFIESP partition in step 4:
+
+| File | Role on EFIESP |
+|---|---|
+| `resetphone.efi` | copy of `boot/BootShim.efi` |
+| `emmc_appsboot.mbn` | copy of `boot/lk_s.elf`, under the name BootShim looks for |
+
+Do **not** try to mount `boot.img`: it is an Android boot container, not a
 filesystem. To inspect it:
 
 ```sh
 ./unpack-bootimg.sh img-out/boot.img
-ls img-out/unpacked/          # zImage, appended.dtb, ramdisk, rootfs/
+ls img-out/bootimg-unpacked/  # zImage, appended.dtb, ramdisk, rootfs/
 ```
 
 ---
@@ -153,11 +166,11 @@ Back up the original, then install the two files:
 cp /mnt/efiesp/Windows/System32/boot/resetphone.efi ~/resetphone.efi.bak
 
 # BootShim takes the place of resetphone.efi
-cp boot/BootShim.efi /mnt/efiesp/Windows/System32/boot/resetphone.efi
+sudo cp img-out/efiesp/resetphone.efi /mnt/efiesp/Windows/System32/boot/resetphone.efi
 
 # LK must be at the root of the same volume, with exactly this name.
 # BootShim checks that it is an ARM32 ELF, not the flat .mbn.
-cp boot/lk_s.elf /mnt/efiesp/emmc_appsboot.mbn
+sudo cp img-out/efiesp/emmc_appsboot.mbn /mnt/efiesp/emmc_appsboot.mbn
 
 sync
 sudo umount /mnt/efiesp
@@ -171,9 +184,10 @@ it.
 On Windows, the same operation is a copy/paste in Explorer (enable "file name
 extensions" and keep the `.efi` / `.mbn` names).
 
-> Do not use `boot/emmc_appsboot.mbn` from this repo directly for the
-> filesystem copy if you rebuilt LK: it is the same bytes as `lk_s.elf`, but
-> copying `lk_s.elf` and renaming it makes the ELF requirement obvious.
+> `img-out/efiesp/` is produced by `build-bootimg.sh`, which checks the ELF
+> against BootShim's requirements before staging it. If you rebuilt LK, rerun
+> the script first; `boot/emmc_appsboot.mbn` is the same bytes, but the staged
+> file is what step 1 validated.
 
 ### 4.3 Boot LK
 
@@ -202,8 +216,10 @@ Once LK is running:
 fastboot boot img-out/boot.img     # loads it in RAM, no partition is written
 ```
 
-If it returns, the phone reboots into whatever the eMMC holds (Windows or
-the SD card path). This is the fastest way to iterate on the DTB.
+This is also the only card-less path: EFIESP is FAT, `boot.img` must stay on
+the ext2 microSD, and this LK has no FAT driver. If `fastboot boot` returns,
+the phone reboots into whatever the eMMC holds (Windows or the SD card path).
+It is the fastest way to iterate on the DTB.
 
 ---
 
@@ -248,6 +264,7 @@ not described by the DTB; the remaining console is the UART (`ttyMSM0`,
 | Card partition mounts, `boot.img` is there, phone ignores it | Partition must be **ext2** (LK does not read FAT/ext4), and the file must be at its root. Repartition with `make-sd-image.sh`. |
 | BootShim: `Fail: Invalid entry point` or `Failed to allocate memory for ELF payload` | LK's link address is occupied. Rebuild with `MEMBASE=...` (see step 1). |
 | BootShim: `Cannot load this LK image` | The file on EFIESP is not an ARM32 **ELF**, or is truncated. Copy `boot/lk_s.elf` again as `emmc_appsboot.mbn`. |
+| BootShim: `LOAD section size inconsistent` | The LK ELF merges `.bss` into the loaded segment (`p_filesz != p_memsz`). Rebuild with `./boot/build-lk.sh`; do not pad the file by hand. |
 | No fastboot after volume-down | Wrong BCD action / wrong EFIESP path: the file must be exactly `resetphone.efi` where Windows expects it. Restore the backup and retry. |
 | LK starts but `Unable to load boot.img from ext2` | No ext2 partition with `boot.img` on the SD, or the card is not detected. |
 | Kernel resets/panics immediately | Wrong or missing DTB; check the DTB and the `console=`/`rdinit=` command line in `boot-info.txt`. |

@@ -8,7 +8,7 @@
 # Usage:
 #   ./unpack-bootimg.sh [boot.img] [output-dir]
 #
-# Defaults: img-out/boot.img -> img-out/unpacked/
+# Defaults: img-out/boot.img -> img-out/bootimg-unpacked/
 #
 # The output directory gets:
 #   zImage        the kernel alone

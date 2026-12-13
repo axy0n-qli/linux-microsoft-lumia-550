@@ -83,28 +83,58 @@ for t in ld objcopy objdump nm ar as strip size c++filt; do
 done
 
 # --- build ------------------------------------------------------------------
-# -z max-page-size=0x10000 keeps one single PT_LOAD segment, which is what
-# BootShim's loader understands (it only copies the LOAD whose paddr is the
-# ELF entry point).
+# Keep the normal linker layout: one LOAD for .text/.rodata/.data (p_filesz ==
+# p_memsz) and a separate, empty LOAD for .bss. BootShim only accepts the LOAD
+# whose p_paddr is the entry point, and it copies p_memsz bytes from the file;
+# merging .bss into that LOAD would make it read past the end of the ELF file.
 log "building lk for msm8909 at $MEMBASE_HEX"
+# Build out of tree: a previous build with other LDFLAGS (or another MEMBASE)
+# leaves a generated linker script and objects behind, and make would reuse
+# them. BOOTLOADER_OUT is what the LK makefile expects for this.
+BOOTLOADER_OUT="$WORK/out"
 make -C "$SRC" \
 	TOOLCHAIN_PREFIX="$WORK/toolchain/arm-none-eabi-" \
+	BOOTLOADER_OUT="$BOOTLOADER_OUT" \
 	MEMBASE="$MEMBASE_HEX" \
-	LDFLAGS="-gc-sections -z max-page-size=0x10000" \
+	LDFLAGS="-gc-sections" \
 	msm8909 >&2
 
-OUT="$SRC/build-msm8909"
+OUT="$BOOTLOADER_OUT/build-msm8909"
 [ -f "$OUT/lk_s.elf" ] || die "build produced no lk_s.elf"
 
 # --- checks BootShim cares about -------------------------------------------
 ENTRY="$(readelf -h "$OUT/lk_s.elf" | awk '/Entry point address:/ { print $NF }')"
 [ "$ENTRY" = "$MEMBASE_HEX" ] || die "lk_s.elf entry is $ENTRY, expected $MEMBASE_HEX"
-LOADS="$(readelf -l "$OUT/lk_s.elf" | grep -c '^  LOAD')"
-[ "$LOADS" = 1 ] || die "lk_s.elf has $LOADS LOAD segments; BootShim only loads one"
-readelf -l "$OUT/lk_s.elf" | awk -v entry="$ENTRY" '/^  LOAD/ {
-	if ($3 != $4) exit 1;      # VirtAddr must equal PhysAddr (identity map)
-	if ($3 != entry) exit 1;   # must start at the ELF entry point
-}' || die "lk_s.elf LOAD segment is not identity-mapped at the entry point"
+readelf -lW "$OUT/lk_s.elf" | awk -v entry="$ENTRY" '
+	/^  LOAD/ {
+		n++
+		if ($3 != $4) {
+			printf "LOAD %d: VirtAddr %s != PhysAddr %s\n", n, $3, $4
+			bad = 1
+		}
+		if ($3 == entry) {
+			entry_loads++
+			if ($5 != $6) {
+				printf "LOAD %d: FileSiz %s != MemSiz %s\n", n, $5, $6
+				bad = 1
+			}
+			if ($5 == 0 || $2 == 0) {
+				printf "LOAD %d: empty or starts at file offset 0\n", n
+				bad = 1
+			}
+		}
+	}
+	END {
+		if (n < 1) {
+			print "no LOAD segment"
+			bad = 1
+		}
+		if (entry_loads != 1) {
+			printf "%d LOAD segments start at the entry point (expected 1)\n", entry_loads
+			bad = 1
+		}
+		exit bad
+	}' || die "lk_s.elf does not match BootShim's ELF requirements"
 arm-none-eabi-nm "$OUT/lk_s.elf" 2>/dev/null | grep -q 'fsboot_boot_first' \
 	|| die "lk_s.elf is missing fsboot_boot_first (SD boot code not compiled in)"
 
