@@ -131,12 +131,21 @@ The Lumia 550 has no Android `aboot` partition. Its chain is:
 PBL -> SBL -> Qualcomm UEFI -> Windows Boot Manager
 ```
 
-The port inserts itself where "Reset My Phone" is launched (volume-down at
-boot):
+The port chain-loads LK from a Windows Boot Manager application:
 
 ```
-UEFI -> resetphone.efi (= BootShim) -> emmc_appsboot.mbn (= LK) -> boot.img
+UEFI -> resetphone.efi / BootShim.efi (= BootShim) -> emmc_appsboot.mbn (= LK) -> boot.img
 ```
+
+A **normal** power-on still boots Windows. Replacing `resetphone.efi` alone
+does nothing: that file is only run if the BCD selects it. The entry must be
+declared and selected in the BCD (4.3), and BootShim is test-signed, so the
+entry must also skip integrity checks.
+
+On a **desktop Windows 10** install (as opposed to Windows 10 Mobile), the
+installer usually rebuilds the BCD and drops the `Reset Phone Application`
+entry and the volume-down mapping. In that case the file you replaced is
+never launched, and the phone boots Windows as before. Use Option B in 4.3.
 
 ### 4.1 Unlock and enter mass storage
 
@@ -177,9 +186,11 @@ sudo umount /mnt/efiesp
 ```
 
 Paths on EFIESP are case-insensitive. If the exact path differs on your
-firmware, it is the one recorded in the Windows BCD entry "Reset My Phone
-Application"; `dir /s resetphone.efi` in a Windows shell on that volume finds
-it.
+firmware (some builds use `resetmyphoneapp.efi`), it is the one recorded in the
+BCD entry that volume-down launches; `dir /s *.efi` in a Windows shell on that
+volume shows the real names. If there is no such file (typical after a desktop
+Windows 10 install), skip this step and use Option B in 4.3: you only need
+BootShim on the ESP and `emmc_appsboot.mbn` at the root of EFIESP.
 
 On Windows, the same operation is a copy/paste in Explorer (enable "file name
 extensions" and keep the `.efi` / `.mbn` names).
@@ -189,11 +200,98 @@ extensions" and keep the `.efi` / `.mbn` names).
 > the script first; `boot/emmc_appsboot.mbn` is the same bytes, but the staged
 > file is what step 1 validated.
 
-### 4.3 Boot LK
+### 4.3 Declare BootShim in the BCD (required)
+
+Do this from the Windows PC while the phone is in mass storage mode. The BCD
+is `\EFI\Microsoft\Boot\BCD` on the EFIESP volume; call its drive letter `E:`
+below (assign one in Disk Management if needed). Back it up first:
+
+```bat
+cd /d E:\EFI\Microsoft\Boot
+copy BCD BCD.bak
+bcdedit /store BCD /enum ALL
+```
+
+Check that this is the BCD the phone actually boots: it should list the
+Windows entry the phone uses. If the phone has a separate ESP (desktop Windows
+installs often do), edit the BCD on **that** volume and put BootShim there.
+
+#### Option A - reuse the Reset Phone entry
+
+Only works if `enum ALL` lists a `Reset Phone Application` entry (or an entry
+whose path is `\Windows\System32\Boot\resetphone.efi`). Note its GUID, then:
+
+```bat
+set RP={guid-of-reset-phone-entry}
+bcdedit /store BCD /set %RP% path \Windows\System32\Boot\resetphone.efi
+bcdedit /store BCD /set %RP% device partition=E:
+bcdedit /store BCD /set %RP% nointegritychecks yes
+bcdedit /store BCD /set %RP% testsigning yes
+bcdedit /store BCD /set {bootmgr} nointegritychecks yes
+bcdedit /store BCD /set {bootmgr} testsigning yes
+```
+
+Make sure the path above is the file you actually replaced: some firmwares
+use `resetphone.efi`, others `resetmyphoneapp.efi`. If the entry exists but
+the volume-down key is not mapped to it, map it (volume-down is
+`custom:54000002`, volume-up is `custom:54000001`):
+
+```bat
+bcdedit /store BCD /set {bootmgr} custom:54000002 %RP%
+```
+
+#### Option B - dedicated BootShim entry (recommended on desktop Windows)
+
+This does not depend on `resetphone.efi` at all. Put BootShim on the same
+partition as the BCD and create a boot application entry:
+
+```bat
+:: copy BootShim.efi from the repo to the ESP, e.g. E:\EFI\Boot\BootShim.efi
+copy C:\path\to\BootShim.efi E:\EFI\Boot\BootShim.efi
+
+bcdedit /store BCD /create /application bootapp /d "Linux (BootShim)"
+:: use the {guid} printed by the command above
+bcdedit /store BCD /set {guid} path \EFI\Boot\BootShim.efi
+bcdedit /store BCD /set {guid} device partition=E:
+bcdedit /store BCD /set {guid} inherit {bootloadersettings}
+bcdedit /store BCD /set {guid} nointegritychecks yes
+bcdedit /store BCD /set {guid} testsigning yes
+bcdedit /store BCD /set {bootmgr} nointegritychecks yes
+bcdedit /store BCD /set {bootmgr} testsigning yes
+```
+
+`emmc_appsboot.mbn` still goes at the root of a FAT volume (EFIESP is fine):
+BootShim opens that exact file name at the root of every filesystem it can
+see and uses the first one found.
+
+Select the entry with one of:
+
+```bat
+:: visible Windows boot menu; volume keys select, power validates
+bcdedit /store BCD /set {bootmgr} displaybootmenu yes
+bcdedit /store BCD /set {bootmgr} timeout 5
+bcdedit /store BCD /displayorder {guid} /addlast
+
+:: or volume-down at power-on, like the stock reset entry
+bcdedit /store BCD /set {bootmgr} custom:54000002 {guid}
+
+:: or once, on the next boot only
+bcdedit /store BCD /set {bootmgr} bootsequence {guid}
+```
+
+With Option B you can restore the original `resetphone.efi` if you already
+replaced it.
+
+> A broken BCD can stop the phone from reaching mass storage mode again. Keep
+> `BCD.bak` and the full eMMC backup from 4.1.
+
+### 4.4 Boot LK
 
 1. Insert the microSD with `boot.img`.
-2. Power on while **holding volume-down**. The UEFI runs `resetphone.efi`
-   instead of Windows: BootShim prints a few lines, copies LK, and jumps.
+2. Power on and select the BootShim entry (volume-down or boot menu, per
+   4.3). BootShim prints a few lines, copies LK, and jumps. On the phone the
+   UEFI console may be invisible, so a black screen after the splash does not
+   mean it failed.
 3. LK then exposes **fastboot over USB**. Check it:
 
    ```sh
@@ -265,7 +363,9 @@ not described by the DTB; the remaining console is the UART (`ttyMSM0`,
 | BootShim: `Fail: Invalid entry point` or `Failed to allocate memory for ELF payload` | LK's link address is occupied. Rebuild with `MEMBASE=...` (see step 1). |
 | BootShim: `Cannot load this LK image` | The file on EFIESP is not an ARM32 **ELF**, or is truncated. Copy `boot/lk_s.elf` again as `emmc_appsboot.mbn`. |
 | BootShim: `LOAD section size inconsistent` | The LK ELF merges `.bss` into the loaded segment (`p_filesz != p_memsz`). Rebuild with `./boot/build-lk.sh`; do not pad the file by hand. |
-| No fastboot after volume-down | Wrong BCD action / wrong EFIESP path: the file must be exactly `resetphone.efi` where Windows expects it. Restore the backup and retry. |
+| Files replaced, but the phone still boots Windows | The BCD never launches BootShim. Replacing `resetphone.efi` only matters if the selected entry points to it; on desktop Windows 10 the Reset Phone entry and volume-down mapping are usually gone. Enumerate the BCD (`bcdedit /store BCD /enum ALL`) and add a dedicated BootShim entry (4.3, Option B). |
+| Entry selected but Windows still starts | BootShim is test-signed: check `testsigning yes` and `nointegritychecks yes` on the entry and on `{bootmgr}` (4.3). |
+| No fastboot after selecting BootShim | Check `emmc_appsboot.mbn` is an ELF at the root of a FAT volume (EFIESP), and that the entry's `path`/`device partition=` point to the BootShim file. If the UEFI prints an error, it may be invisible on the phone; LK should still enumerate as fastboot. |
 | LK starts but `Unable to load boot.img from ext2` | No ext2 partition with `boot.img` on the SD, or the card is not detected. |
 | Kernel resets/panics immediately | Wrong or missing DTB; check the DTB and the `console=`/`rdinit=` command line in `boot-info.txt`. |
 | No display / no UART | Panel and UART are described by the DTB; without a `microsoft-saimaa` DTB they do not exist. |
