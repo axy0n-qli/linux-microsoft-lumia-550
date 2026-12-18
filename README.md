@@ -7,8 +7,8 @@ An experimental Linux port for the **Microsoft Lumia 550 (microsoft-saimaa)**, b
 >
 > This project is currently under active development.
 >
-> - The current implementation has **not been tested on a physical Lumia 550**.
-> - Booting Linux on the device has not yet been verified.
+> - The current implementation has **tested on a Microsoft lumia 550 but not work**.
+> - Booting Linux on the device has not yet worked.
 > - The kernel, firmware and root filesystem are experimental.
 > - There is no guarantee that any component will work as expected.
 > - I'm not responsable for briked device.
