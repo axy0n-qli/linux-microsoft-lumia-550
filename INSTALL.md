@@ -1,7 +1,7 @@
 # Installing Linux on the Microsoft Lumia 550
 
 > [!WARNING]
-> Experimental and **not validated on a physical Lumia 550 yet**. The userspace,
+> Experimental and **not working yet**. The userspace,
 > the boot image and the bootloader install path are written, but there is
 > still **no device tree for `microsoft-saimaa`**, so the kernel cannot come up
 > on the phone. Keep a full backup of the phone and do not erase Windows.
