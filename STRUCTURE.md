@@ -68,7 +68,6 @@ The current root filesystem is minimal and experimental.
 | `README.md` | Project overview, status, and general information. |
 | `INSTALL.md` | Step-by-step installation: boot image, SD card, BootShim + LK on EFIESP, restore. |
 | `STRUCTURE.md` | Documentation of the repository layout. |
-| `ROOTFS.md` | Documentation about the root filesystem. |
 | `device.json` | Device configuration and metadata. |
 | `build-bootimg.sh` | Builds the `boot.img` container LK loads and stages `img-out/efiesp/` (BootShim + LK) for the EFI install. |
 | `make-sd-image.sh` | Script for creating a bootable SD card image. |
