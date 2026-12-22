@@ -3,7 +3,7 @@
 This document describes the directory layout of the **Linux for Microsoft Lumia 550** repository and the purpose of its main components.
 
 > [!WARNING]
-> **Work in Progress — Untested**
+> **Work in Progress — tested, not work**
 >
 > The project is still under development. The current files and scripts have not been validated through a successful boot on a physical Microsoft Lumia 550. Some components may be incomplete, experimental, or subject to change.
 
