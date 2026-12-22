@@ -56,7 +56,7 @@ The kernel is intended for the Qualcomm MSM8909 platform.
 
 Contains the root filesystem used to provide the initial Linux userspace environment.
 
-The current root filesystem is minimal and experimental. See [ROOTFS.md](ROOTFS.md) for additional information.
+The current root filesystem is minimal and experimental.
 
 ## Main Files
 
