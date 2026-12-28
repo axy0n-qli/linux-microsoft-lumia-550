@@ -207,7 +207,7 @@ is `\EFI\Microsoft\Boot\BCD` on the EFIESP volume; call its drive letter `E:`
 below (assign one in Disk Management if needed). Back it up first:
 
 ```bat
-cd /d E:\EFI\Microsoft\Boot
+cd /d D:\EFIESP\EFI\Microsoft\BOOT
 copy BCD BCD.bak
 bcdedit /store BCD /enum ALL
 ```
