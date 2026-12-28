@@ -275,9 +275,14 @@ bcdedit /store BCD /displayorder {guid} /addlast
 :: or volume-down at power-on, like the stock reset entry
 bcdedit /store BCD /set {bootmgr} custom:54000002 {guid}
 
-:: or once, on the next boot only
-bcdedit /store BCD /set {bootmgr} bootsequence {guid}
 ```
+
+> Avoid `bootsequence` for the first test. On Lumia firmware it behaves as a
+> **persistent** value, not a one-shot: if BootShim fails, bootmgr shows its
+> blue error screen and reboots into the same entry forever. Prefer
+> `custom:54000002` (volume-down) or `displaybootmenu`, so a normal power-on
+> still reaches Windows. If you already set `bootsequence`, clear it with
+> `bcdedit /store BCD /deletevalue {bootmgr} bootsequence`.
 
 With Option B you can restore the original `resetphone.efi` if you already
 replaced it.
@@ -289,9 +294,12 @@ replaced it.
 
 1. Insert the microSD with `boot.img`.
 2. Power on and select the BootShim entry (volume-down or boot menu, per
-   4.3). BootShim prints a few lines, copies LK, and jumps. On the phone the
-   UEFI console may be invisible, so a black screen after the splash does not
-   mean it failed.
+   4.3). For volume-down on a Lumia: hold **volume-down before** pressing
+   power, keep holding it when the phone vibrates (release power, not
+   volume-down). BootShim prints a few lines, copies LK, and jumps. On the
+   phone the UEFI console is not visible, so a black/blank screen after the
+   splash does not mean it failed — and a blue error screen with no text is
+   bootmgr reporting a BootShim error.
 3. LK then exposes **fastboot over USB**. Check it:
 
    ```sh
@@ -347,8 +355,17 @@ not described by the DTB; the remaining console is the UART (`ttyMSM0`,
    sync
    ```
 
-2. Or flash an official FFU with WPInternals in flash mode.
-3. Restore the full eMMC backup if you also erased the Android/Linux
+2. If the phone no longer reaches Windows (broken BCD, BootShim error loop),
+   WPInternals can still enter **mass storage mode at the SBL level** on an
+   unlocked Spec B phone. Mount EFIESP `\EFI\Microsoft\Boot`, put back
+   `BCD.bak` over `BCD`, clear `bootsequence` if needed:
+
+   ```bat
+   bcdedit /store BCD /deletevalue {bootmgr} bootsequence
+   ```
+
+3. Or flash an official FFU with WPInternals in flash mode.
+4. Restore the full eMMC backup if you also erased the Android/Linux
    partitions. The bootloader unlock is lost on any firmware flash; unlock
    again with WPInternals if needed.
 
@@ -365,6 +382,7 @@ not described by the DTB; the remaining console is the UART (`ttyMSM0`,
 | BootShim: `LOAD section size inconsistent` | The LK ELF merges `.bss` into the loaded segment (`p_filesz != p_memsz`). Rebuild with `./boot/build-lk.sh`; do not pad the file by hand. |
 | Files replaced, but the phone still boots Windows | The BCD never launches BootShim. Replacing `resetphone.efi` only matters if the selected entry points to it; on desktop Windows 10 the Reset Phone entry and volume-down mapping are usually gone. Enumerate the BCD (`bcdedit /store BCD /enum ALL`) and add a dedicated BootShim entry (4.3, Option B). |
 | Entry selected but Windows still starts | BootShim is test-signed: check `testsigning yes` and `nointegritychecks yes` on the entry and on `{bootmgr}` (4.3). |
+| Blue error screen / reboot loop right after selecting BootShim | Bootmgr ran BootShim, BootShim returned an error, and bootmgr displayed its error screen. A persistent `bootsequence` then loops. Restore `BCD.bak` from WPInternals mass storage mode, clear `bootsequence`, and check: `emmc_appsboot.mbn` is the 462,772-byte ELF at the root of EFIESP (SHA-256 `eb8a119d...`), no other volume has a stray `emmc_appsboot.mbn`, and the link address is free (rebuild with another `MEMBASE`, see step 1). Use `custom:54000002` instead of `bootsequence` for the retry. |
 | No fastboot after selecting BootShim | Check `emmc_appsboot.mbn` is an ELF at the root of a FAT volume (EFIESP), and that the entry's `path`/`device partition=` point to the BootShim file. If the UEFI prints an error, it may be invisible on the phone; LK should still enumerate as fastboot. |
 | LK starts but `Unable to load boot.img from ext2` | No ext2 partition with `boot.img` on the SD, or the card is not detected. |
 | Kernel resets/panics immediately | Wrong or missing DTB; check the DTB and the `console=`/`rdinit=` command line in `boot-info.txt`. |
