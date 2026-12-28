@@ -203,7 +203,7 @@ extensions" and keep the `.efi` / `.mbn` names).
 ### 4.3 Declare BootShim in the BCD (required)
 
 Do this from the Windows PC while the phone is in mass storage mode. The BCD
-is `\EFI\Microsoft\Boot\BCD` on the EFIESP volume; call its drive letter `E:`
+is `\EFI\Microsoft\Boot\BCD` on the EFIESP volume; call its drive letter `E:` or `D:`
 below (assign one in Disk Management if needed). Back it up first:
 
 ```bat
