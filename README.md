@@ -3,15 +3,16 @@
 An experimental Linux port for the **Microsoft Lumia 550 (microsoft-saimaa)**, based on the Qualcomm Snapdragon 210 (MSM8909) platform.
 
 > [!WARNING]
-> **Work in Progress — Not Tested**
+> **Work in Progress — bootloader chain works, Linux not booted yet**
 >
 > This project is currently under active development.
 >
-> - The current implementation has **tested on a Microsoft lumia 550 but not work**.
-> - Booting Linux on the device has not yet worked.
+> - **BootShim works on a physical Lumia 550**: it prints its log on screen and starts LK.
+> - **LK works on a physical Lumia 550**: it starts (black screen, no display driver yet) and enumerates over USB as a fastboot device (`fastboot devices` lists it).
+> - **Booting Linux itself is not proven yet**: there is still no `microsoft-saimaa` device tree, so no kernel/rootfs boot has completed.
 > - The kernel, firmware and root filesystem are experimental.
 > - There is no guarantee that any component will work as expected.
-> - I'm not responsable for briked device.
+> - I'm not responsible for bricked devices.
 >
 > **Do not attempt to use this project as a daily operating system or flash it to your device yet.**
 
@@ -33,7 +34,17 @@ For a detailed explanation of the repository layout, see [STRUCTURE.md](STRUCTUR
 
 ## Current development status
 
-<kbd>Experimental / Untested</kbd>
+<kbd>Experimental / bootloader validated, Linux not booted yet</kbd>
+
+Validated on physical hardware:
+
+- BootShim is launched from the Windows BCD reset entry and prints its log.
+- LK starts and exposes fastboot over USB (`fastboot devices`).
+
+Not validated yet:
+
+- Booting Linux on the Lumia 550 (blocked by the missing `microsoft-saimaa` device tree).
+- Kernel, display, storage, USB gadget and userspace.
 
 The project is currently focused on:
 
@@ -45,7 +56,7 @@ The project is currently focused on:
 - SD card boot support.
 - Certainly futur [Nura (PostmarketOS)](https://nura.eco/) and [cheip OS](https://github.com/cheipstudio-cmyk/cheip-os) support.
 
-None of these components have been validated through a successful boot on physical hardware.
+Only the BootShim -> LK -> fastboot part has been validated on physical hardware; the Linux boot has not.
 
 ## Contributions
 

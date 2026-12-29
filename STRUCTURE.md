@@ -3,9 +3,9 @@
 This document describes the directory layout of the **Linux for Microsoft Lumia 550** repository and the purpose of its main components.
 
 > [!WARNING]
-> **Work in Progress — tested, not work**
+> **Work in Progress — bootloader chain works, Linux not booted yet**
 >
-> The project is still under development. The current files and scripts have not been validated through a successful boot on a physical Microsoft Lumia 550. Some components may be incomplete, experimental, or subject to change.
+> The project is still under development. BootShim + LK are validated on a physical Microsoft Lumia 550 (BootShim log, LK fastboot enumerated over USB), but the Linux kernel/rootfs have not booted yet (no `microsoft-saimaa` device tree). Some components may be incomplete, experimental, or subject to change.
 
 ## Repository Overview
 

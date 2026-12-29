@@ -1,11 +1,12 @@
 # Installing Linux on the Microsoft Lumia 550
 
 > [!WARNING]
-> Experimental and **not working yet**. The userspace,
-> the boot image and the bootloader install path are written, but there is
-> still **no device tree for `microsoft-saimaa`**, so the kernel cannot come up
-> on the phone. Keep a full backup of the phone and do not erase Windows.
-> I'm not responsable for briked device.
+> Experimental. The **BootShim + LK chain is validated on a physical Lumia
+> 550**: BootShim runs from the BCD reset entry and LK exposes fastboot over
+> USB. **Booting Linux is not proven yet**: there is still **no device tree
+> for `microsoft-saimaa`**, so the kernel cannot come up on the phone. Keep a
+> full backup of the phone and do not erase Windows. I'm not responsible for
+> bricked devices.
 
 Two things are installed separately:
 
@@ -403,14 +404,18 @@ not described by the DTB; the remaining console is the UART (`ttyMSM0`,
 | LK starts but `Unable to load boot.img from ext2` | No ext2 partition with `boot.img` on the SD, or the card is not detected. |
 | Kernel resets/panics immediately | Wrong or missing DTB; check the DTB and the `console=`/`rdinit=` command line in `boot-info.txt`. |
 | No display / no UART | Panel and UART are described by the DTB; without a `microsoft-saimaa` DTB they do not exist. |
+| BootShim log lines appear, then the screen goes black, but `fastboot devices` lists the phone | Expected on the current build: BootShim loaded LK, and LK has no display driver for the 550 yet. LK is running; use fastboot. |
 
 ---
 
 ## What is still missing
 
-The actual blocker is the **device tree**: there is no
+The boot chain is validated on hardware up to LK/fastboot: BootShim prints
+its log, starts LK, and `fastboot devices` lists the phone.
+
+The actual blocker for Linux is the **device tree**: there is no
 `qcom-msm8909-microsoft-saimaa.dts` in the 6.1 tree (only Nokia Leo and
 Sparkler). Memory, regulators, UART, USB, eMMC/SD and the panel must be
 described for the kernel to boot and for USB networking to work. See
 `README.md`, `STRUCTURE.md` and the porting notes. Until that DTB exists,
-the boot chain above can be installed and will stop at the kernel.
+the chain stops at the kernel.
