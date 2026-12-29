@@ -31,9 +31,9 @@
 #   ./build-bootimg.sh                       # DTB auto-detected below
 #   DTB=path/to/qcom-msm8909-microsoft-saimaa.dtb ./build-bootimg.sh
 #
-# There is no mainline DTB for microsoft-saimaa yet, so auto-detection picks
-# one of the Nokia DTBs: the image builds, but the kernel will not come up on
-# the 550 with it. Pass DTB=... as soon as a saimaa DTB exists.
+# A board DTB for microsoft-saimaa is shipped in firmware/dts. If it is
+# missing, auto-detection falls back to the Nokia MSM8909 DTBs: the image
+# still builds, but the kernel will not come up on the 550 with those.
 set -eu
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -77,11 +77,13 @@ command -v cpio >/dev/null || die "cpio not installed"
 command -v readelf >/dev/null || die "readelf not installed (binutils)"
 
 # --- device tree ------------------------------------------------------------
-# Any .dtb placed here (or in rootfs/boot/dtbs) is used. There is no mainline
-# DTB for microsoft-saimaa yet, so today this normally picks a Nokia one: the
-# image will build and boot the kernel as far as that foreign DTB allows.
+# Prefer a board-specific DTB (saimaa). If none is present, fall back to any
+# DTB placed in firmware/dts or rootfs/boot/dtbs (the Nokia ones are kept as
+# reference only: the 550 will not boot with them).
 if [ -z "${DTB:-}" ]; then
 	for c in \
+		"$DIR"/firmware/dts/*saimaa*.dtb \
+		"$ROOTFS"/boot/dtbs/*saimaa*.dtb \
 		"$DIR"/firmware/dts/*.dtb \
 		"$ROOTFS"/boot/dtbs/*.dtb; do
 		[ -f "$c" ] && DTB="$c" && break

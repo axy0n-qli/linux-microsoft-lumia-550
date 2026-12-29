@@ -9,7 +9,7 @@ An experimental Linux port for the **Microsoft Lumia 550 (microsoft-saimaa)**, b
 >
 > - **BootShim works on a physical Lumia 550**: it prints its log on screen and starts LK.
 > - **LK works on a physical Lumia 550**: it starts (black screen, no display driver yet) and enumerates over USB as a fastboot device (`fastboot devices` lists it).
-> - **Booting Linux itself is not proven yet**: there is still no `microsoft-saimaa` device tree, so no kernel/rootfs boot has completed.
+> - **Booting Linux itself is not proven yet**: a minimal `microsoft-saimaa` device tree is now provided (framebuffer, eMMC/SD, USB, RPM), but no kernel/rootfs boot has been validated on the phone yet.
 > - The kernel, firmware and root filesystem are experimental.
 > - There is no guarantee that any component will work as expected.
 > - I'm not responsible for bricked devices.
@@ -43,7 +43,7 @@ Validated on physical hardware:
 
 Not validated yet:
 
-- Booting Linux on the Lumia 550 (blocked by the missing `microsoft-saimaa` device tree).
+- Booting Linux on the Lumia 550 with the new minimal `microsoft-saimaa` DTB.
 - Kernel, display, storage, USB gadget and userspace.
 
 The project is currently focused on:
@@ -56,7 +56,7 @@ The project is currently focused on:
 - SD card boot support.
 - Certainly futur [Nura (PostmarketOS)](https://nura.eco/) and [cheip OS](https://github.com/cheipstudio-cmyk/cheip-os) support.
 
-Only the BootShim -> LK -> fastboot part has been validated on physical hardware; the Linux boot has not.
+Only the BootShim -> LK -> fastboot part has been validated on physical hardware. The minimal saimaa DTB and the LK memory-node fix are in place, but the Linux boot itself has not been validated yet.
 
 ## Contributions
 

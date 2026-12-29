@@ -3,10 +3,12 @@
 > [!WARNING]
 > Experimental. The **BootShim + LK chain is validated on a physical Lumia
 > 550**: BootShim runs from the BCD reset entry and LK exposes fastboot over
-> USB. **Booting Linux is not proven yet**: there is still **no device tree
-> for `microsoft-saimaa`**, so the kernel cannot come up on the phone. Keep a
-> full backup of the phone and do not erase Windows. I'm not responsible for
-> bricked devices.
+> USB. **Booting Linux is not proven yet**: a minimal `microsoft-saimaa` DTB
+> is now included, but no kernel/rootfs boot has been validated on the phone
+> yet. Re-copy the rebuilt `emmc_appsboot.mbn` (the previous LK failed to find
+> the mainline `/memory@...` node and stopped before starting the kernel).
+> Keep a full backup of the phone and do not erase Windows. I'm not
+> responsible for bricked devices.
 
 Two things are installed separately:
 
@@ -71,11 +73,11 @@ You then have:
 ## 2. Build `boot.img`
 
 ```sh
-# with the device tree once you have it:
-DTB=firmware/dts/qcom-msm8909-nokia-leo.dtb ./build-bootimg.sh
-
-# or let it pick the first DTB it finds (currently a Nokia DTB: format test only)
+# automatically picks firmware/dts/qcom-msm8909-msft-lumia-saimaa.dtb
 ./build-bootimg.sh
+
+# or force a DTB explicitly:
+DTB=firmware/dts/qcom-msm8909-msft-lumia-saimaa.dtb ./build-bootimg.sh
 ```
 
 This produces `img-out/boot.img`: `zImage` with the DTB appended at the end,
@@ -397,13 +399,13 @@ not described by the DTB; the remaining console is the UART (`ttyMSM0`,
 | BootShim: `LOAD section size inconsistent` | The LK ELF merges `.bss` into the loaded segment (`p_filesz != p_memsz`). Rebuild with `./boot/build-lk.sh`; do not pad the file by hand. |
 | Files replaced, but the phone still boots Windows | The BCD never launches BootShim. Replacing `resetphone.efi` only matters if the selected entry points to it; on desktop Windows 10 the Reset Phone entry and volume-down mapping are usually gone. Enumerate the BCD (`bcdedit /store BCD /enum ALL`) and add a dedicated BootShim entry (4.3, Option B). |
 | Volume-down at boot always boots Windows, no "!" / reset screen | First check the volume-down key works normally in Windows (volume slider). Then restore the stock `resetphone.efi` and retry: if the stock reset screen still does not appear, the boot firmware/BCD is not invoking the reset entry (check `custom:54000002` on `{bootmgr}` and that the entry `path` matches the real file, `resetphone.efi` or `resetmyphoneapp.efi`). If the stock screen appears, the key and BCD are fine and BootShim is being rejected or failing: re-check `testsigning`/`nointegritychecks` on the entry and `{bootmgr}`, secure boot state in WPInternals, and the LK link address (step 1). |
-| Reset app worked before, but with BootShim volume-down just reaches Windows | BootShim is skipped or fails and bootmgr falls back to the default Windows entry. If the boot takes about 5 s longer than normal (BootShim's built-in error delay), BootShim ran and failed: check `emmc_appsboot.mbn` (ELF, 462,772 bytes, EFIESP root, only copy) then retry another `MEMBASE`. If there is no delay, bootmgr never loaded it: `testsigning`/`nointegritychecks` missing on the reset entry or `{bootmgr}`, secure boot still on, or wrong `path`/`device partition=` in BCD. |
+| Reset app worked before, but with BootShim volume-down just reaches Windows | BootShim is skipped or fails and bootmgr falls back to the default Windows entry. If the boot takes about 5 s longer than normal (BootShim's built-in error delay), BootShim ran and failed: check `emmc_appsboot.mbn` (ELF, 463,284 bytes, EFIESP root, only copy) then retry another `MEMBASE`. If there is no delay, bootmgr never loaded it: `testsigning`/`nointegritychecks` missing on the reset entry or `{bootmgr}`, secure boot still on, or wrong `path`/`device partition=` in BCD. |
 | Entry selected but Windows still starts | BootShim is test-signed: check `testsigning yes` and `nointegritychecks yes` on the entry and on `{bootmgr}` (4.3). |
-| Blue error screen / reboot loop right after selecting BootShim | Bootmgr ran BootShim, BootShim returned an error, and bootmgr displayed its error screen. A persistent `bootsequence` then loops. Restore `BCD.bak` from WPInternals mass storage mode, clear `bootsequence`, and check: `emmc_appsboot.mbn` is the 462,772-byte ELF at the root of EFIESP (SHA-256 `eb8a119d...`), no other volume has a stray `emmc_appsboot.mbn`, and the link address is free (rebuild with another `MEMBASE`, see step 1). Use `custom:54000002` instead of `bootsequence` for the retry. |
+| Blue error screen / reboot loop right after selecting BootShim | Bootmgr ran BootShim, BootShim returned an error, and bootmgr displayed its error screen. A persistent `bootsequence` then loops. Restore `BCD.bak` from WPInternals mass storage mode, clear `bootsequence`, and check: `emmc_appsboot.mbn` is the 463,284-byte ELF at the root of EFIESP (SHA-256 `3b530a06...`), no other volume has a stray `emmc_appsboot.mbn`, and the link address is free (rebuild with another `MEMBASE`, see step 1). Use `custom:54000002` instead of `bootsequence` for the retry. |
 | No fastboot after selecting BootShim | Check `emmc_appsboot.mbn` is an ELF at the root of a FAT volume (EFIESP), and that the entry's `path`/`device partition=` point to the BootShim file. If the UEFI prints an error, it may be invisible on the phone; LK should still enumerate as fastboot. |
 | LK starts but `Unable to load boot.img from ext2` | No ext2 partition with `boot.img` on the SD, or the card is not detected. |
 | Kernel resets/panics immediately | Wrong or missing DTB; check the DTB and the `console=`/`rdinit=` command line in `boot-info.txt`. |
-| No display / no UART | Panel and UART are described by the DTB; without a `microsoft-saimaa` DTB they do not exist. |
+| No display / no UART | The minimal saimaa DTB enables the simple framebuffer at `0x83200000` and UART1 (`ttyMSM0`), but neither has been validated on the phone yet; the full panel driver is still missing. |
 | BootShim log lines appear, then the screen goes black, but `fastboot devices` lists the phone | Expected on the current build: BootShim loaded LK, and LK has no display driver for the 550 yet. LK is running; use fastboot. |
 
 ---
@@ -413,9 +415,14 @@ not described by the DTB; the remaining console is the UART (`ttyMSM0`,
 The boot chain is validated on hardware up to LK/fastboot: BootShim prints
 its log, starts LK, and `fastboot devices` lists the phone.
 
-The actual blocker for Linux is the **device tree**: there is no
-`qcom-msm8909-microsoft-saimaa.dts` in the 6.1 tree (only Nokia Leo and
-Sparkler). Memory, regulators, UART, USB, eMMC/SD and the panel must be
-described for the kernel to boot and for USB networking to work. See
-`README.md`, `STRUCTURE.md` and the porting notes. Until that DTB exists,
-the chain stops at the kernel.
+A minimal `qcom-msm8909-msft-lumia-saimaa.dts` is now included
+(`firmware/dts/`): it reuses the mainline 6.1 MSM8909/PM8909 platform
+description and enables the simple framebuffer at `0x83200000`, eMMC/SD, USB
+peripheral with PM8909 VBUS detection, RPM regulators and UART1. It has not
+booted Linux on hardware yet.
+
+What is still missing for a usable port: validate this minimal DTB, then add
+the Lumia 550 panel/touchscreen controller, Wi-Fi/Bluetooth firmware and
+calibration, modem, audio, sensors and exact regulator constraints. The LK
+side now also accepts mainline `/memory@...` nodes; copy the rebuilt
+`emmc_appsboot.mbn` to EFIESP or LK will stop before starting the kernel.

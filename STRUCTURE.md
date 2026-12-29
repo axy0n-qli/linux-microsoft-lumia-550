@@ -5,7 +5,7 @@ This document describes the directory layout of the **Linux for Microsoft Lumia 
 > [!WARNING]
 > **Work in Progress — bootloader chain works, Linux not booted yet**
 >
-> The project is still under development. BootShim + LK are validated on a physical Microsoft Lumia 550 (BootShim log, LK fastboot enumerated over USB), but the Linux kernel/rootfs have not booted yet (no `microsoft-saimaa` device tree). Some components may be incomplete, experimental, or subject to change.
+> The project is still under development. BootShim + LK are validated on a physical Microsoft Lumia 550 (BootShim log, LK fastboot enumerated over USB), but the Linux kernel/rootfs have not booted yet. A minimal `microsoft-saimaa` DTB and the LK memory-node fix are included but not validated. Some components may be incomplete, experimental, or subject to change.
 
 ## Repository Overview
 
@@ -43,6 +43,13 @@ Contains bootloader-related files and resources used by the project.
 ### `firmware/`
 
 Contains firmware-related files and device-specific resources.
+
+- `firmware/dts/qcom-msm8909-msft-lumia-saimaa.dts` + `.dtb` - minimal
+  `microsoft-saimaa` device tree (simple framebuffer, eMMC/SD, USB, RPM,
+  UART1), compiled against the mainline 6.1 MSM8909 includes. Not validated
+  on hardware yet.
+- `firmware/dts/qcom-msm8909-nokia-*.dtb` - Nokia MSM8909 DTBs kept as
+  reference only; the Lumia 550 does not boot with them.
 
 Firmware compatibility and hardware requirements are still being investigated.
 
