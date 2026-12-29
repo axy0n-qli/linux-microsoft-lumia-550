@@ -231,6 +231,20 @@ bcdedit /store BCD /set {bootmgr} nointegritychecks yes
 bcdedit /store BCD /set {bootmgr} testsigning yes
 ```
 
+`device partition=` must be the **EFIESP partition itself**, not the Windows
+volume. On Windows 10 Mobile, EFIESP is often mounted as a folder
+`D:\EFIESP` inside the Windows volume (`D:`); the `{default}` entry also uses
+`partition=D:`. Setting the reset entry to `partition=D:` makes it load
+`D:\Windows\System32\Boot\resetphone.efi` from the Windows partition instead of
+the EFIESP file, fail, and fall back to Windows. Use the same `device` shown
+for `{bootmgr}` (e.g. `\Device\HarddiskVolume37`), or assign a drive letter to
+the EFIESP partition in Disk Management and use that letter:
+
+```bat
+bcdedit /store BCD /enum ALL
+bcdedit /store BCD /set %RP% device partition=\Device\HarddiskVolumeXX
+```
+
 Make sure the path above is the file you actually replaced: some firmwares
 use `resetphone.efi`, others `resetmyphoneapp.efi`. If the entry exists but
 the volume-down key is not mapped to it, map it (volume-down is
@@ -381,6 +395,8 @@ not described by the DTB; the remaining console is the UART (`ttyMSM0`,
 | BootShim: `Cannot load this LK image` | The file on EFIESP is not an ARM32 **ELF**, or is truncated. Copy `boot/lk_s.elf` again as `emmc_appsboot.mbn`. |
 | BootShim: `LOAD section size inconsistent` | The LK ELF merges `.bss` into the loaded segment (`p_filesz != p_memsz`). Rebuild with `./boot/build-lk.sh`; do not pad the file by hand. |
 | Files replaced, but the phone still boots Windows | The BCD never launches BootShim. Replacing `resetphone.efi` only matters if the selected entry points to it; on desktop Windows 10 the Reset Phone entry and volume-down mapping are usually gone. Enumerate the BCD (`bcdedit /store BCD /enum ALL`) and add a dedicated BootShim entry (4.3, Option B). |
+| Volume-down at boot always boots Windows, no "!" / reset screen | First check the volume-down key works normally in Windows (volume slider). Then restore the stock `resetphone.efi` and retry: if the stock reset screen still does not appear, the boot firmware/BCD is not invoking the reset entry (check `custom:54000002` on `{bootmgr}` and that the entry `path` matches the real file, `resetphone.efi` or `resetmyphoneapp.efi`). If the stock screen appears, the key and BCD are fine and BootShim is being rejected or failing: re-check `testsigning`/`nointegritychecks` on the entry and `{bootmgr}`, secure boot state in WPInternals, and the LK link address (step 1). |
+| Reset app worked before, but with BootShim volume-down just reaches Windows | BootShim is skipped or fails and bootmgr falls back to the default Windows entry. If the boot takes about 5 s longer than normal (BootShim's built-in error delay), BootShim ran and failed: check `emmc_appsboot.mbn` (ELF, 462,772 bytes, EFIESP root, only copy) then retry another `MEMBASE`. If there is no delay, bootmgr never loaded it: `testsigning`/`nointegritychecks` missing on the reset entry or `{bootmgr}`, secure boot still on, or wrong `path`/`device partition=` in BCD. |
 | Entry selected but Windows still starts | BootShim is test-signed: check `testsigning yes` and `nointegritychecks yes` on the entry and on `{bootmgr}` (4.3). |
 | Blue error screen / reboot loop right after selecting BootShim | Bootmgr ran BootShim, BootShim returned an error, and bootmgr displayed its error screen. A persistent `bootsequence` then loops. Restore `BCD.bak` from WPInternals mass storage mode, clear `bootsequence`, and check: `emmc_appsboot.mbn` is the 462,772-byte ELF at the root of EFIESP (SHA-256 `eb8a119d...`), no other volume has a stray `emmc_appsboot.mbn`, and the link address is free (rebuild with another `MEMBASE`, see step 1). Use `custom:54000002` instead of `bootsequence` for the retry. |
 | No fastboot after selecting BootShim | Check `emmc_appsboot.mbn` is an ELF at the root of a FAT volume (EFIESP), and that the entry's `path`/`device partition=` point to the BootShim file. If the UEFI prints an error, it may be invisible on the phone; LK should still enumerate as fastboot. |
