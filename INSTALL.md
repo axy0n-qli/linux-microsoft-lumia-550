@@ -409,6 +409,46 @@ not described by the DTB; the remaining console is the UART (`ttyMSM0`,
 | Kernel resets/panics immediately | Wrong or missing DTB; check the DTB and the `console=`/`rdinit=` command line in `boot-info.txt`. |
 | No display / no UART | The minimal saimaa DTB enables the simple framebuffer at `0x83200000` and UART1 (`ttyMSM0`), but neither has been validated on the phone yet; the full panel driver is still missing. |
 | BootShim log lines appear, then the screen goes black, but `fastboot devices` lists the phone | Expected on the current build: BootShim loaded LK, and LK has no display driver for the 550 yet. LK is running; use fastboot. |
+| `fastboot oem ...` answers `(bootloader) unknown command` | The LK on EFIESP predates the diag commands. Compare the BootShim log's `Payload image size:` (hex) with `stat -c %s boot/lk_s.elf` (decimal), re-copy `img-out/efiesp/emmc_appsboot.mbn` to the root of every FAT volume, and remove any stray older copies. |
+| After a real `fastboot boot` the screen stays black, the phone vanishes from USB, then re-enumerates by itself ~30 s later | The kernel was entered and died early: silent panic (`panic=10` reboot) or watchdog reset. A persistent `{bootmgr} bootsequence` pointing at the BootShim entry brings the phone back to LK automatically. Watch `sudo dmesg -w`: repeating `USB disconnect -> Lumia BootMgr -> 18d1:d00d` cycles confirm a reboot loop; a single transition followed by permanent silence indicates a hard hang instead. |
+
+### Diagnosing a silent boot (LK diag runbook)
+
+The LK in `boot/msm8909-lk2nd` carries diagnostic fastboot OEM commands (see the
+diag commit recorded in this repo). On a freshly started LK, `dryboot` defaults
+to 0; the flag resets whenever LK restarts.
+
+1. `fastboot oem fbstat` - baseline readback of the framebuffer at `0x83200000`
+   (`nonzero=` counts pixels left there by whatever displayed last, e.g. the
+   UEFI splash).
+2. `fastboot oem fillfb 0x00ff00ff` - paint that framebuffer magenta. Magenta
+   on the panel proves the MDSS still scans out this buffer and the address is
+   right. A black panel while `fbstat` afterwards reports `nonzero>0` proves the
+   writes land in RAM but nothing scans them out (panel/backlight off after the
+   handoff).
+3. `fastboot oem disp-on` - runs `target_display_init()` and reports the
+   selected panel name; an empty or unknown panel means this LK has no panel
+   driver for the 550, as expected.
+4. `fastboot oem dryboot 1` + `fastboot boot img-out/boot.img` - LK prepares the
+   final DTB/cmdline but does **not** jump into the kernel;
+   `fastboot get_staged final.dtb` then retrieves the exact DTB for offline
+   inspection (`dtc -I dtb -O dts`). `fastboot oem dryboot 0` resumes real
+   boots. Every boot made while dry-run is active prints `DIAG: dry-run boot
+   prep start`; if that line appears, the kernel was never entered.
+5. `fastboot oem keepdisp 1` before a real boot keeps LK from calling
+   `target_display_shutdown()` - test this to see whether the blank-out at the
+   handoff comes from LK itself.
+
+Display console facts for the current kernel (ermproject `msm8909-linux`,
+6.1-based): `CONFIG_SYSFB_SIMPLEFB` cannot be enabled on ARM (it depends on
+`X86 || EFI`), but it is not needed. This tree's `drivers/of/platform.c`
+explicitly creates a platform device from the `simple-framebuffer` node under
+`/chosen`, the built-in `simpledrm` binds it (`CONFIG_DRM_SIMPLEDRM=y`),
+`CONFIG_DRM_FBDEV_EMULATION=y` provides the fbdev, and `fbcon` takes over
+`console=tty0`. So once the kernel reaches its initcalls, the existing
+`boot.img` already has a full software console path; what can still hide it is
+(a) the kernel dying before initcalls, or (b) nothing scanning the framebuffer
+memory out to the panel - which is what steps 1-3 above measure.
 
 ---
 
