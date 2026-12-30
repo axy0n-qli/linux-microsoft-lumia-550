@@ -408,7 +408,7 @@ not described by the DTB; the remaining console is the UART (`ttyMSM0`,
 | BootShim log shows `Jump to address 0x000C7E...` instead of `0x8FC00000` | Harmless BootShim printf bug (`%x` on a 64-bit variable). The actual allocation is the `Allocate memory at 0x8FC00000` line; the jump target is still `0x8FC00000`. |
 | Kernel resets/panics immediately | Wrong or missing DTB; check the DTB and the `console=`/`rdinit=` command line in `boot-info.txt`. |
 | No display / no UART | The minimal saimaa DTB enables the simple framebuffer at `0x83200000` and UART1 (`ttyMSM0`), but neither has been validated on the phone yet; the full panel driver is still missing. |
-| BootShim log lines appear, then the screen goes black, but `fastboot devices` lists the phone | Expected on the current build: BootShim loaded LK, and LK has no display driver for the 550 yet. LK is running; use fastboot. |
+| BootShim log lines appear, then the screen goes black, but `fastboot devices` lists the phone | Likely cause found by code audit: with an empty panel name, `oem_panel_select()` falls back to an hw-id default (e.g. HX8394D 720p) and `target_display_init()` from `aboot_init()` reprograms MDSS for a panel the Lumia does not have, blanking the UEFI splash at handoff (`fbstat` showing ~no pixels at `0x83200000` matches: MDP now scans that buffer instead of the real one). Mitigation applied in `aboot.c`: display init is skipped unless a panel name is explicitly given; manual probing remains via `fastboot oem disp-on`. Confirm with `fastboot oem lk_log` + `fastboot get_staged` (LK boot log shows which path display init took) — pending hardware validation. |
 | `fastboot oem ...` answers `(bootloader) unknown command` | The LK on EFIESP predates the diag commands. Compare the BootShim log's `Payload image size:` (hex) with `stat -c %s boot/lk_s.elf` (decimal), re-copy `img-out/efiesp/emmc_appsboot.mbn` to the root of every FAT volume, and remove any stray older copies. |
 | After a real `fastboot boot` the screen stays black, the phone vanishes from USB, then re-enumerates by itself ~30 s later | The kernel was entered and died early: silent panic (`panic=10` reboot) or watchdog reset. A persistent `{bootmgr} bootsequence` pointing at the BootShim entry brings the phone back to LK automatically. Watch `sudo dmesg -w`: repeating `USB disconnect -> Lumia BootMgr -> 18d1:d00d` cycles confirm a reboot loop; a single transition followed by permanent silence indicates a hard hang instead. |
 
@@ -418,24 +418,39 @@ The LK in `boot/msm8909-lk2nd` carries diagnostic fastboot OEM commands (see the
 diag commit recorded in this repo). On a freshly started LK, `dryboot` defaults
 to 0; the flag resets whenever LK restarts.
 
-1. `fastboot oem fbstat` - baseline readback of the framebuffer at `0x83200000`
-   (`nonzero=` counts pixels left there by whatever displayed last, e.g. the
-   UEFI splash).
-2. `fastboot oem fillfb 0x00ff00ff` - paint that framebuffer magenta. Magenta
-   on the panel proves the MDSS still scans out this buffer and the address is
-   right. A black panel while `fbstat` afterwards reports `nonzero>0` proves the
-   writes land in RAM but nothing scans them out (panel/backlight off after the
-   handoff).
-3. `fastboot oem disp-on` - runs `target_display_init()` and reports the
+1. `fastboot oem fbstat [addr]` - nonzero census of the framebuffer at `addr`
+   (default `0x83200000`). On real hardware this reported `nonzero=3358` of
+   921600 pixels: the region is essentially empty, so the DTB's assumption
+   that UEFI scans out from `0x83200000` is **wrong for this phone**. The
+   live splash buffer lives somewhere else in DRAM.
+2. `fastboot oem fillfb [color] [addr] [bytes]` - paint candidate memory
+   magenta (defaults preserved for the old behaviour). Painting `0x83200000`
+   changed nothing on screen, confirming step 1: wrong address, not a dead
+   panel. Use this to eyeball-test addresses found by step 3a.
+3. Finding the real framebuffer:
+   a. `fastboot oem scanfb <startHex> <endHex> [minrun]` - walks DRAM word by
+      word and reports every run of >= `minrun` (default 64 = 256 same-color
+      pixels) identical nonzero words: the solid logo squares of the frozen
+      UEFI splash are exactly such runs, ordinary RAM almost never is. Scan
+      e.g. `oem scanfb 0x80000000 0xa0000000` then `... 0xa0000000
+      0xc0000000` (max 512 MiB per call; progress heartbeat every 1 MiB).
+      Cross-check candidates with `fbstat <addr>` (a live splash shows dense
+      content there), then confirm visually with `fillfb <color> <addr>`.
+   b. Once an address is proven, point the kernel at it: update the
+      `simple-framebuffer` node's `reg` in
+      `firmware/dts/qcom-msm8909-msft-lumia-saimaa.dts`, rebuild `boot.img`,
+      and boot. simpledrm/fbcon then own the same buffer MDSS keeps
+      scanning, so the console appears on the frozen-screen session.
+4. `fastboot oem disp-on` - runs `target_display_init()` and reports the
    selected panel name; an empty or unknown panel means this LK has no panel
    driver for the 550, as expected.
-4. `fastboot oem dryboot 1` + `fastboot boot img-out/boot.img` - LK prepares the
+5. `fastboot oem dryboot 1` + `fastboot boot img-out/boot.img` - LK prepares the
    final DTB/cmdline but does **not** jump into the kernel;
    `fastboot get_staged final.dtb` then retrieves the exact DTB for offline
    inspection (`dtc -I dtb -O dts`). `fastboot oem dryboot 0` resumes real
    boots. Every boot made while dry-run is active prints `DIAG: dry-run boot
    prep start`; if that line appears, the kernel was never entered.
-5. `fastboot oem keepdisp 1` before a real boot keeps LK from calling
+6. `fastboot oem keepdisp 1` before a real boot keeps LK from calling
    `target_display_shutdown()` - test this to see whether the blank-out at the
    handoff comes from LK itself.
 
