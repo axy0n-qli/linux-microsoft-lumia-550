@@ -3,4 +3,5 @@
 	url = https://github.com/axy0n-qli/msm8909-lk2nd-microsoft-saimaa.git
 [submodule "kernel/msm8909-linux"]
 	path = kernel/msm8909-linux
-	url = https://github.com/ermproject/msm8909-linux.git
+	url = https://github.com/axy0n-qli/msm8909-linux-microsoft-saimaa.git
+	branch = msm8916/6.1
