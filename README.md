@@ -69,7 +69,7 @@ The project is currently focused on:
 - Minimal root filesystem setup.
 - Boot image generation.
 - SD card boot support.
-- Certainly futur [Nura (PostmarketOS)](https://nura.eco/) and [cheip OS](https://github.com/cheipstudio-cmyk/cheip-os) support.
+- Certainly futur [Nura (PostmarketOS)](https://nura.eco/), [cheip OS](https://github.com/cheipstudio-cmyk/cheip-os) and [Nuxel](https://github.com/illdynamics/nuxel) support.
 
 On physical hardware, the BootShim -> LK -> fastboot chain, the framebuffer relocation, the early boot markers and the `simpledrm`/`fbcon` kernel console are validated; a full userspace boot, USB gadget and telnet shell are still missing.
 
