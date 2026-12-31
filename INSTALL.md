@@ -3,21 +3,19 @@
 > [!WARNING]
 > Experimental. The **BootShim + LK chain is validated on a physical Lumia
 > 550**: BootShim runs from the BCD reset entry, the UEFI splash/BootShim log
-> stays visible while LK runs (display init is skipped unless a panel is
-> explicitly requested), and LK exposes fastboot over USB. **A full Linux
-> boot is not proven yet**: `fastboot oem mdpstat` confirmed on hardware that
-> MDSS scans `0x80400000` (720x1280, stride 2880), and the current LK copies
-> that live scan-out buffer to `0x83200000` and repoints
-> `MDP_DMA_P_BUF_ADDR` before loading the kernel; this relocation is
-> validated on hardware (splash preserved, diagnostic stripes visible). The
-> current `img-out/boot.img` shows the coloured diagnostic stripes, then kernel
-> log lines drawn on the panel through `simpledrm` + `fbcon`, then the screen
-> goes black and the phone disappears from USB (`lsusb` shows no device). A
-> previous diagnostic kernel also drew all 25 stripe colours (markers 0-24
-> through `kernel_init_freeable()`). No initramfs/userspace, USB gadget or
-> telnet shell has been validated yet. Re-copy the rebuilt `emmc_appsboot.mbn`
-> (470,792 bytes / `0x72F08`) to EFIESP. Keep a full backup of the phone and
-> do not erase Windows. I'm not responsible for bricked devices.
+> stays visible while LK runs, and LK exposes fastboot over USB. **The kernel
+> boots fully to userspace and the USB gadget + telnet shell work**:
+> `fastboot boot img-out/boot.img` reaches the BusyBox `/init`, runs `rcS`,
+> `g_ether` (RNDIS) binds and the phone enumerates as
+> `0525:a4a2 Netchip Linux-USB Ethernet/RNDIS Gadget`; `telnet 172.16.42.1`
+> gives a root shell (user `root`, password `root`). The framebuffer
+> relocation is validated on hardware (splash preserved, diagnostic stripes and
+> kernel log lines drawn through `simpledrm`/`fbcon`). **Known cosmetic
+> issue**: after the kernel log lines the panel goes gray — a display/
+> framebuffer issue only, the kernel and userspace are fully alive (proven by
+> telnet). Re-copy the rebuilt `emmc_appsboot.mbn` (470,792 bytes / `0x72F08`)
+> to EFIESP. Keep a full backup of the phone and do not erase Windows. I'm not
+> responsible for bricked devices.
 
 Two things are installed separately:
 
@@ -95,13 +93,19 @@ This produces `img-out/boot.img`: `zImage` with the DTB appended at the end,
 the gzipped `rootfs/` as initramfs, and the addresses LK forces
 (`kernel 0x80008000`, `ramdisk 0x82000000`, `tags 0x81E00000`). `boot.img` is
 the canonical name for every test image; do not rename it, because LK looks
-for that exact name. The current image is 14,409,728 bytes (SHA-256
-`79417f097734c300e226c1e118682a711ce6b50025065365b51bb065e116739c`), using
+for that exact name. The current image is 14,411,776 bytes (SHA-256
+`bb5653223ef1b6b1b536b2781a00f9518932c9f22e1ba503f9fd0f133102aca5`), using
 `kernel/zImage` (5,874,176 bytes, SHA-256
-`d3bacc7e5b8804f71b8492512d961321350721615bfde96337ed7211b7a60d75`) and the
-main `no-map` DTB. `rootfs/boot/zImage` and `rootfs/boot/lk/` are kept in sync
-with `kernel/zImage` and `boot/`, and `kernel/config-microsoft-saimaa.armv7`
-matches the kernel build `.config`.
+`0f10cf1dc7ce3f105d50d306dba3ab84eba8cf75271063ad81096454e984e639`, kernel
+version `6.1.0-saimaa`) and the main `no-map` DTB. `rootfs/boot/zImage` and
+`rootfs/boot/lk/` are kept in sync with `kernel/zImage` and `boot/`, and
+`kernel/config-microsoft-saimaa.armv7` matches the kernel build `.config`.
+
+> Build note (vermagic): the kernel version must match the rootfs modules'
+> vermagic. `scripts/setlocalversion` appends a `+` when HEAD is not on an
+> exact git tag; the kernel tree is anchored with an annotated tag
+> (`saimaa-base`) to keep a clean `6.1.0-saimaa`. Otherwise every `modprobe`
+> fails and the USB gadget never enumerates.
 
 `boot.img` uses the Android boot-image **format**, but the phone is not
 Android: this is simply the container LK parses. BootShim never reads it; it
@@ -365,27 +369,32 @@ It is the fastest way to iterate on the DTB.
 
 Expected on the current hardware test: the boot splash stays visible, coloured
 diagnostic stripes appear, then kernel log lines are drawn through
-`simpledrm`/`fbcon`; the panel then goes black and the phone disappears from
-`lsusb` (no USB gadget yet).
+`simpledrm`/`fbcon`; the panel then goes gray (a known cosmetic issue — the
+kernel and userspace stay fully alive). The phone enumerates on USB as a RNDIS
+gadget (`0525:a4a2 Netchip Linux-USB Ethernet/RNDIS Gadget`) and
+`telnet 172.16.42.1` gives a root shell.
 
 ---
 
 ## 6. Reaching the system
 
 `rootfs/etc/init.d/rcS` loads `g_ether`, sets `usb0` to `172.16.42.1/24` and
-starts `telnetd`:
+starts `telnetd`. **Validated on hardware**: the phone enumerates as a RNDIS
+gadget and a root shell is reachable.
 
 ```sh
+# host side: find the usb interface (e.g. enp0s20f0u3, usb0)
+ip a
 sudo ip addr add 172.16.42.2/24 dev <usb-net-interface>
-telnet 172.16.42.1
+telnet 172.16.42.1        # login: root, password: root
 ```
 
-There is no password on this bring-up image. **This path is not validated
-yet**: on the current hardware test the panel shows kernel log lines and then
-goes black, and `lsusb` lists no Lumia/USB gadget (no `usb0`). If `usb0` never
-appears, USB is not described or probed correctly; the remaining console is
-the UART (`ttyMSM0`, 115200n8, already on the kernel command line), also not
-validated on hardware yet.
+The root password is `root` (set in `rootfs/etc/shadow`). This path works even
+though the panel goes gray after the kernel log lines — the kernel and
+userspace are fully alive. `lsusb` must list
+`0525:a4a2 Netchip Linux-USB Ethernet/RNDIS Gadget`. The remaining console is
+the UART (`ttyMSM0`, 115200n8, already on the kernel command line), not wired
+to a physical connector yet.
 
 ---
 
@@ -437,7 +446,7 @@ validated on hardware yet.
 | No display / no UART | The panel and MDSS are alive: the UEFI splash/BootShim log stays visible while LK runs, and `fastboot oem mdpstat` confirmed the UEFI scan-out is `MDP_DMA_P_BUF_ADDR=0x80400000`, 720x1280, stride 2880 (`config=0x0418213f`), not the DTB's `0x83200000`. The current LK copies that buffer to `0x83200000` and repoints the register before loading the kernel (validated on hardware); diagnostic stripes written at `0x83200000` and kernel log lines through `simpledrm`/`fbcon` now appear on the panel. UART1 (`ttyMSM0`) is still unvalidated; the full panel driver is missing. |
 | BootShim log lines appear, then the screen goes black, but `fastboot devices` lists the phone | Hardware-validated cause: with an empty panel name, `oem_panel_select()` falls back to a hw-id default (e.g. HX8394D 720p) and `target_display_init()` from `aboot_init()` reprogrammed MDSS for a panel the Lumia does not have, blanking the UEFI splash at handoff. Fixed in `aboot.c`: display init is skipped unless a panel name is explicitly given; manual probing remains via `fastboot oem disp-on`. Re-copy the current LK to EFIESP if this still happens. |
 | `fastboot oem ...` answers `(bootloader) unknown command` | The LK on EFIESP predates the diag commands (`oem mdpstat`, `oem movefb`, ...). Compare the BootShim log's `Payload image size:` (hex) with `stat -c %s boot/lk_s.elf` (decimal), re-copy `img-out/efiesp/emmc_appsboot.mbn` (or `img-out/EFIESP.new.img`) to the root of every FAT volume, and remove any stray older copies. |
-| After a real `fastboot boot` the panel shows coloured stripes, then kernel log lines, then goes black; `lsusb` shows no phone | The relocation and framebuffer console work: hardware `mdpstat` gives `MDP_DMA_P_BUF_ADDR=0x80400000` while the zImage is loaded at `0x80008000`, so LK copies the scan-out buffer to `0x83200000` and repoints `MDP_DMA_P_BUF_ADDR` before any kernel/ramdisk `memmove`. With the main `no-map` DTB (current `boot.img`), `simpledrm` maps the framebuffer and `fbcon` draws the kernel log lines on the panel; the full 25-colour diagnostic run previously reached marker 24 (`kernel_init_freeable()`). The later black screen and absent USB gadget are still unexplained; this proves early kernel boot and a working framebuffer console, not initramfs/userspace or USB gadget/telnet. |
+| After a real `fastboot boot` the panel shows coloured stripes, then kernel log lines, then goes **gray**; `lsusb` shows a RNDIS gadget and telnet works | This is the current expected behaviour: the kernel boots fully to userspace and the USB gadget (RNDIS) + telnet shell work. The gray panel is a **cosmetic display issue** (framebuffer/scan-out), not a boot hang — the kernel/userspace are alive (proven by telnet). Diagnose from the telnet shell (`dmesg`, `cat /sys/class/graphics/fb0/`). This symptom used to be a black screen + no USB, caused by a kernel/module vermagic mismatch (every `modprobe` failed); fixed by pinning the kernel version to `6.1.0-saimaa` (tag `saimaa-base`). |
 | After a real `fastboot boot` the screen stays black, the phone vanishes from USB, then re-enumerates by itself ~30 s later | The kernel was entered and died early: silent panic (`panic=10` reboot) or watchdog reset. A persistent `{bootmgr} bootsequence` pointing at the BootShim entry brings the phone back to LK automatically. Watch `sudo dmesg -w`: repeating `USB disconnect -> Lumia BootMgr -> 18d1:d00d` cycles confirm a reboot loop; a single transition followed by permanent silence indicates a hard hang instead. |
 
 ### Diagnosing a silent boot (LK diag runbook)
@@ -507,42 +516,46 @@ explicitly creates a platform device from the `simple-framebuffer` node under
 `/chosen`, the built-in `simpledrm` binds it (`CONFIG_DRM_SIMPLEDRM=y`),
 `CONFIG_DRM_FBDEV_EMULATION=y` provides the fbdev, and `fbcon` takes over
 `console=tty0`. Once the kernel reaches its initcalls this gives a full
-software console path, and hardware now confirms `simpledrm` + `fbcon` draw
-kernel log lines on the panel with the main `no-map` DTB. What remains is the
-black screen after those logs and the missing USB gadget (`lsusb` empty);
-UART1 is still unvalidated.
+software console path, and hardware confirms `simpledrm` + `fbcon` draw
+kernel log lines on the panel with the main `no-map` DTB. The kernel boots
+fully to userspace and the USB gadget (RNDIS) + telnet shell work. The
+remaining display issue is cosmetic: after the kernel log lines the panel goes
+gray (the kernel/userspace are alive, telnet works) — framebuffer/scan-out
+diagnosis is pending. UART1 is still unvalidated on a physical connector.
 
 ---
 
 ## What is still missing
 
-The boot chain is validated on hardware up to LK/fastboot: BootShim prints
-its log, starts LK, the UEFI splash/BootShim log stays visible while LK runs,
-and `fastboot devices` lists the phone. Hardware `mdpstat` identified the
-scan-out buffer as `0x80400000` (720x1280, stride 2880); the current LK copies
-it to the DTB-reserved `0x83200000` and repoints `MDP_DMA_P_BUF_ADDR` before
-loading the kernel, and this relocation is validated on hardware (splash
-preserved, diagnostic stripes visible). On hardware, the current `boot.img`
-shows those coloured stripes, then kernel log lines through
-`simpledrm`/`fbcon`, then the screen goes black and the phone disappears from
-USB (`lsusb` empty). A previous diagnostic kernel wrote its full 25-colour
-stripe set (through `kernel_init_freeable()`). No initramfs/userspace boot,
-USB gadget or telnet shell has been observed yet.
+The boot chain is validated on hardware up to a working Linux userspace:
+BootShim prints its log, starts LK, the UEFI splash stays visible and
+`fastboot devices` lists the phone. `fastboot boot img-out/boot.img` boots the
+kernel fully to userspace — BusyBox `/init`, `rcS` — and the USB gadget (RNDIS,
+`g_ether`) enumerates as `0525:a4a2 Netchip Linux-USB Ethernet/RNDIS Gadget`;
+`telnet 172.16.42.1` (root/root) gives a working shell. The framebuffer
+relocation (LK copies the UEFI scan-out from `0x80400000` to the DTB-reserved
+`0x83200000`) and the `simpledrm`/`fbcon` console (diagnostic stripes + kernel
+log lines) are validated on hardware.
 
-A minimal `qcom-msm8909-msft-lumia-saimaa.dts` is included
-(`firmware/dts/`): it reuses the mainline 6.1 MSM8909/PM8909 platform
-description and declares the simple framebuffer at `0x83200000`, eMMC/SD, USB
-peripheral with PM8909 VBUS detection, RPM regulators and UART1. That address
-is the relocation target LK fills from the real UEFI scan-out buffer
-(`0x80400000`) before the kernel overwrites it. The current `boot.img` uses
-this main `no-map` DTB and the same `zImage` skips diagnostic markers after
-`paging_init()` when the framebuffer is not linearly mapped, so `simpledrm`
-can map it and `fbcon` can take over `console=tty0`; both QEMU and hardware
-confirm that `simpledrm` + `fbcon` bind and draw kernel log lines on the panel.
+A minimal `qcom-msm8909-msft-lumia-saimaa.dts` is included (`firmware/dts/`):
+it reuses the mainline 6.1 MSM8909/PM8909 platform description and declares the
+simple framebuffer at `0x83200000`, eMMC/SD, USB peripheral (`dr_mode =
+"peripheral"`) with PM8909 VBUS detection, RPM regulators and UART1. The
+kernel version is pinned to a clean `6.1.0-saimaa` (annotated tag `saimaa-base`)
+so it matches the rootfs modules' vermagic — without that, every `modprobe`
+fails and the USB gadget does not enumerate.
 
-What is still missing for a usable port: explain the black screen after the
-kernel logs and the missing USB gadget, then add the Lumia 550 panel/touchscreen
-controller, Wi-Fi/Bluetooth firmware and calibration, modem, audio, sensors and
-exact regulator constraints. The LK side now also accepts mainline
-`/memory@...` nodes; copy the rebuilt `emmc_appsboot.mbn` to EFIESP or LK will
-stop before starting the kernel.
+What is still missing for a usable port:
+
+- **Panel display**: after the kernel log lines the screen goes gray
+  (cosmetic). The kernel/userspace are alive (telnet works), so this is a
+  framebuffer/scan-out issue to diagnose from the telnet shell (`dmesg`,
+  `/sys/class/graphics/fb0/`).
+- The Lumia 550 panel/touchscreen controller, Wi-Fi/Bluetooth firmware and
+  calibration, modem, audio, sensors and exact regulator constraints.
+- systemd is not used: the rootfs is a minimal BusyBox initramfs. A full
+  systemd rootfs would require a real filesystem on eMMC/SD (a possible later
+  step).
+
+The LK side now also accepts mainline `/memory@...` nodes; copy the rebuilt
+`emmc_appsboot.mbn` to EFIESP or LK will stop before starting the kernel.

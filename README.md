@@ -3,13 +3,15 @@
 An experimental Linux port for the **Microsoft Lumia 550 (microsoft-saimaa)**, based on the Qualcomm Snapdragon 210 (MSM8909) platform.
 
 > [!WARNING]
-> **Work in Progress — bootloader chain works, Linux userspace not booted yet**
+> **Work in Progress — kernel + userspace boot, USB gadget and telnet shell working; the panel display is a cosmetic issue**
 >
-> This project is currently under active development.
+> This project is under active development.
 >
-> - **BootShim works on a physical Lumia 550**: it prints its log on screen and starts LK.
-> - **LK works on a physical Lumia 550**: the UEFI splash/BootShim log stays visible while LK runs, and LK enumerates over USB as a fastboot device (`fastboot devices` lists it).
-> - **Kernel entry, framebuffer console and early boot are observed, but Linux userspace is not proven yet**: `fastboot oem mdpstat` measured the live UEFI scan-out at `0x80400000`; LK relocates it to the DTB-reserved `0x83200000` before loading the kernel, and this was validated on hardware (the splash stays visible and diagnostic stripes are rendered). On the current `img-out/boot.img`, the panel shows the coloured diagnostic stripes, then kernel log lines through `simpledrm`/`fbcon`, then the screen goes black and the phone disappears from USB (`lsusb` shows no device), so no initramfs/userspace, USB gadget or telnet shell has been observed yet. A previous full-colour diagnostic run also wrote all 25 markers (through `kernel_init_freeable()`).
+> - **BootShim + LK work on a physical Lumia 550**: the UEFI splash stays visible and LK enumerates over USB as a fastboot device (`fastboot devices`).
+> - **The kernel boots fully to userspace**: `fastboot boot img-out/boot.img` reaches the BusyBox `/init`, runs `rcS`, and the system stays up.
+> - **The USB gadget works**: `g_ether` binds to the ChipIDEA controller and the phone enumerates as a RNDIS Ethernet gadget (`0525:a4a2 Netchip Linux-USB Ethernet/RNDIS Gadget`); `telnet 172.16.42.1` gives a root shell (user `root`, password `root`).
+> - **The framebuffer relocation is validated**: LK moves the live UEFI scan-out from `0x80400000` to the DTB-reserved `0x83200000`; the coloured diagnostic stripes and the kernel log lines render through `simpledrm`/`fbcon`.
+> - **Known cosmetic issue**: after the kernel log lines the panel goes gray instead of staying on the console. This is display/framebuffer only — the kernel and userspace are fully alive (proven by the working telnet shell). The panel scan-out is still being investigated.
 > - The kernel, firmware and root filesystem are experimental.
 > - There is no guarantee that any component will work as expected.
 > - I'm not responsible for bricked devices.
@@ -34,32 +36,27 @@ For a detailed explanation of the repository layout, see [STRUCTURE.md](STRUCTUR
 
 ## Current development status
 
-<kbd>Experimental / bootloader validated, kernel console observed, userspace and USB gadget not booted yet</kbd>
+<kbd>Experimental / kernel + userspace boot, USB gadget (RNDIS) and telnet shell working; the panel display is a cosmetic issue</kbd>
 
-Validated on physical hardware:
+Validated on physical hardware (Microsoft Lumia 550):
 
 - BootShim is launched from the Windows BCD reset entry and prints its log.
 - LK starts, keeps the UEFI splash/BootShim log visible, and exposes fastboot over USB (`fastboot devices`).
 - `fastboot oem mdpstat` confirms the live MDSS scan-out: `MDP_DMA_P_BUF_ADDR=0x80400000`, 720x1280, stride 2880, `DMA_P_CONFIG=0x0418213f`.
-- `fastboot oem movefb` and the automatic relocation copy that buffer to `0x83200000` and repoint `MDP_DMA_P_BUF_ADDR`; the boot splash is preserved and diagnostic stripes written by the kernel appear on the panel.
-- The current `img-out/boot.img` (main `no-map` DTB) shows coloured diagnostic stripes, then kernel log lines drawn on the panel through `simpledrm` + `fbcon`, then the screen goes black. After boot the phone is absent from `lsusb`.
-- The earlier full diagnostic run drew all 25 stripe colours (markers 0-24, through `kernel_init_freeable()`), then the screen went black and the phone left USB.
+- `fastboot oem movefb` and the automatic relocation copy that buffer to `0x83200000` and repoint `MDP_DMA_P_BUF_ADDR`; the boot splash is preserved and the kernel's diagnostic stripes appear on the panel.
+- **The kernel boots fully to userspace**: `fastboot boot img-out/boot.img` reaches the BusyBox `/init`, runs `rcS`, and the system stays up.
+- **The USB gadget works**: `g_ether` (RNDIS) binds to the ChipIDEA controller and the phone enumerates as `0525:a4a2 Netchip Linux-USB Ethernet/RNDIS Gadget`. The host gets a `usb0` interface; `rcS` sets `172.16.42.1/24` and starts `telnetd`.
+- **A root shell is reachable**: `telnet 172.16.42.1` (login `root`, password `root`).
 
-Not validated yet:
+Not validated yet / known issues:
 
-- A full Linux boot on the Lumia 550 with the minimal `microsoft-saimaa` DTB (initramfs/userspace shell, telnet, USB gadget, storage).
-- Why the screen goes black after the kernel log lines and why no USB gadget enumerates (`lsusb` stays empty); UART1 (`ttyMSM0`) is also still unvalidated.
-- Kernel drivers, touch, Wi-Fi/Bluetooth, modem, audio and sensors.
+- **Panel display**: after the kernel log lines the screen goes gray (cosmetic). The kernel and userspace are fully alive (telnet works), so this is a framebuffer/scan-out issue, not a boot hang. To be diagnosed from the telnet shell (`dmesg`, `/sys/class/graphics/fb0/`).
+- UART1 (`ttyMSM0`) is the second kernel console but is not wired to a physical connector yet.
+- Kernel drivers, touch, Wi-Fi/Bluetooth, modem, audio, sensors and storage.
 
-Development note: the same `zImage` and initramfs were validated under QEMU
-(`vexpress-a15`). There the kernel unpacks the initramfs, runs `/init`
-(BusyBox) and settles into an idle userspace, and `g_ether` loads (it only
-reports "couldn't find an available UDC" because QEMU has no USB device
-controller). The kernel and root filesystem are therefore not the blocker;
-the remaining Lumia 550 failures (panel going black, absent USB gadget) point
-at the hardware/DTB interaction. The `microsoft-saimaa` DTB deliberately has
-no MDSS/DSI node, so the built-in `drm/msm` MDSS driver does not probe and
-cannot be what blanks the panel.
+Build note (reproducibility): the kernel and the rootfs modules must share the same vermagic. `scripts/setlocalversion` appends a `+` to the version when HEAD is not on an exact git tag, which broke every `modprobe` (kernel `6.1.0-saimaa+` vs modules `6.1.0-saimaa`) — this was what kept the USB gadget from enumerating. The kernel tree is anchored with an annotated tag (`saimaa-base`) so the version is a clean `6.1.0-saimaa`, matching the modules.
+
+Design note: the rootfs is a minimal BusyBox initramfs (booted by LK), not systemd. systemd does not run from an initramfs and would require a full root filesystem on eMMC/SD; that is a possible later step, but BusyBox + `rcS` + telnet is enough for bring-up.
 
 The project is currently focused on:
 
@@ -69,9 +66,10 @@ The project is currently focused on:
 - Minimal root filesystem setup.
 - Boot image generation.
 - SD card boot support.
+- Bringing up the panel display (currently gray).
 - Certainly futur [Nura (PostmarketOS)](https://nura.eco/), [cheip OS](https://github.com/cheipstudio-cmyk/cheip-os) and [Nuxel](https://github.com/illdynamics/nuxel) support.
 
-On physical hardware, the BootShim -> LK -> fastboot chain, the framebuffer relocation, the early boot markers and the `simpledrm`/`fbcon` kernel console are validated; a full userspace boot, USB gadget and telnet shell are still missing.
+On physical hardware, the BootShim -> LK -> fastboot chain, the framebuffer relocation, the kernel boot to userspace, the USB gadget (RNDIS) and the telnet shell are validated; the panel display (gray screen) and the remaining drivers (touch, Wi-Fi/BT, modem, audio, sensors) are not yet up.
 
 ## Contributions
 

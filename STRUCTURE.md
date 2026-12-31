@@ -3,9 +3,9 @@
 This document describes the directory layout of the **Linux for Microsoft Lumia 550** repository and the purpose of its main components.
 
 > [!WARNING]
-> **Work in Progress — bootloader chain works, Linux userspace not booted yet**
+> **Work in Progress — kernel + userspace boot, USB gadget and telnet shell working; the panel display is a cosmetic issue**
 >
-> The project is still under development. BootShim + LK are validated on a physical Microsoft Lumia 550 (BootShim log remains visible, LK fastboot enumerated over USB), the live display scanout is relocated from `0x80400000` to `0x83200000` while keeping the splash, and the current kernel draws its early stripes and kernel log lines on the panel via `simpledrm`/`fbcon` before the screen goes black. The Linux initramfs/userspace and USB gadget have not been proven on hardware yet. Some components may be incomplete, experimental, or subject to change.
+> The project is still under development. BootShim + LK are validated on a physical Microsoft Lumia 550 (BootShim log remains visible, LK fastboot enumerated over USB), the live display scanout is relocated from `0x80400000` to `0x83200000` while keeping the splash, and the kernel draws its early stripes and kernel log lines on the panel via `simpledrm`/`fbcon`. The kernel boots fully to userspace, the USB gadget (RNDIS, `g_ether`) enumerates and a root telnet shell works. After the kernel log lines the panel goes gray — a cosmetic display issue (the kernel and userspace are alive, proven by telnet), still under investigation. Some components may be incomplete, experimental, or subject to change.
 
 ## Repository Overview
 
@@ -121,4 +121,4 @@ The repository layout is subject to change as development progresses.
 
 Directories and scripts may be reorganized, added, or removed as the port evolves.
 
-**Nothing in this structure should be interpreted as confirmation that Linux currently boots or that hardware components are working on the Lumia 550.**
+**Linux boots to userspace on the Lumia 550 and the USB gadget (RNDIS) + telnet shell are validated on physical hardware. The panel display (gray screen after the kernel log lines) and the other hardware components (touch, Wi-Fi/Bluetooth, modem, audio, sensors, storage) are not yet working.**
