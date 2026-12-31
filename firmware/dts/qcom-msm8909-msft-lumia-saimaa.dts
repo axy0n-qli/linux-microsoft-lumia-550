@@ -65,6 +65,10 @@
 
 &usb {
 	status = "okay";
+	/* Force gadget/peripheral role: the Lumia 550 extcon wires only usb_vbus
+	 * (no usb_id), so ci_otg_role() would read OTGSC_ID and may pick HOST,
+	 * hanging ci_role_start(HOST). Peripheral forces CI_ROLE_GADGET. */
+	dr_mode = "peripheral";
 	extcon = <&pm8909_usbin>;
 };
 
