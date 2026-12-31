@@ -5,7 +5,7 @@ This document describes the directory layout of the **Linux for Microsoft Lumia 
 > [!WARNING]
 > **Work in Progress — bootloader chain works, Linux userspace not booted yet**
 >
-> The project is still under development. BootShim + LK are validated on a physical Microsoft Lumia 550 (BootShim log remains visible, LK fastboot enumerated over USB), the live display scanout is relocated from `0x80400000` to `0x83200000` while keeping the splash, and a diagnostic kernel drew all its early-boot stripes on the panel before the screen went black. The Linux initramfs/userspace have not been proven on hardware yet. Some components may be incomplete, experimental, or subject to change.
+> The project is still under development. BootShim + LK are validated on a physical Microsoft Lumia 550 (BootShim log remains visible, LK fastboot enumerated over USB), the live display scanout is relocated from `0x80400000` to `0x83200000` while keeping the splash, and the current kernel draws its early stripes and kernel log lines on the panel via `simpledrm`/`fbcon` before the screen goes black. The Linux initramfs/userspace and USB gadget have not been proven on hardware yet. Some components may be incomplete, experimental, or subject to change.
 
 ## Repository Overview
 
