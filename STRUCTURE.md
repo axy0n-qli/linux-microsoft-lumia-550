@@ -3,9 +3,9 @@
 This document describes the directory layout of the **Linux for Microsoft Lumia 550** repository and the purpose of its main components.
 
 > [!WARNING]
-> **Work in Progress — bootloader chain works, Linux not booted yet**
+> **Work in Progress — bootloader chain works, Linux userspace not booted yet**
 >
-> The project is still under development. BootShim + LK are validated on a physical Microsoft Lumia 550 (BootShim log, LK fastboot enumerated over USB), but the Linux kernel/rootfs have not booted yet. A minimal `microsoft-saimaa` DTB and the LK memory-node fix are included but not validated. Some components may be incomplete, experimental, or subject to change.
+> The project is still under development. BootShim + LK are validated on a physical Microsoft Lumia 550 (BootShim log remains visible, LK fastboot enumerated over USB), the live display scanout is relocated from `0x80400000` to `0x83200000` while keeping the splash, and a diagnostic kernel drew all its early-boot stripes on the panel before the screen went black. The Linux initramfs/userspace have not been proven on hardware yet. Some components may be incomplete, experimental, or subject to change.
 
 ## Repository Overview
 
@@ -46,8 +46,10 @@ Contains firmware-related files and device-specific resources.
 
 - `firmware/dts/qcom-msm8909-msft-lumia-saimaa.dts` + `.dtb` - minimal
   `microsoft-saimaa` device tree (simple framebuffer, eMMC/SD, USB, RPM,
-  UART1), compiled against the mainline 6.1 MSM8909 includes. Not validated
-  on hardware yet.
+  UART1), compiled against the mainline 6.1 MSM8909 includes. `fastboot oem
+  mdpstat` measured the live UEFI scan-out at `0x80400000`; LK copies that
+  scan-out to the DTB's `0x83200000` reserved region and repoints
+  `MDP_DMA_P_BUF_ADDR` before loading the kernel (validated on hardware).
 - `firmware/dts/qcom-msm8909-nokia-*.dtb` - Nokia MSM8909 DTBs kept as
   reference only; the Lumia 550 does not boot with them.
 

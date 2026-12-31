@@ -3,13 +3,13 @@
 An experimental Linux port for the **Microsoft Lumia 550 (microsoft-saimaa)**, based on the Qualcomm Snapdragon 210 (MSM8909) platform.
 
 > [!WARNING]
-> **Work in Progress — bootloader chain works, Linux not booted yet**
+> **Work in Progress — bootloader chain works, Linux userspace not booted yet**
 >
 > This project is currently under active development.
 >
 > - **BootShim works on a physical Lumia 550**: it prints its log on screen and starts LK.
-> - **LK works on a physical Lumia 550**: it starts (black screen, no display driver yet) and enumerates over USB as a fastboot device (`fastboot devices` lists it).
-> - **Booting Linux itself is not proven yet**: a minimal `microsoft-saimaa` device tree is now provided (framebuffer, eMMC/SD, USB, RPM), but no kernel/rootfs boot has been validated on the phone yet.
+> - **LK works on a physical Lumia 550**: the UEFI splash/BootShim log stays visible while LK runs, and LK enumerates over USB as a fastboot device (`fastboot devices` lists it).
+> - **Kernel entry and early boot are observed, but Linux userspace is not proven yet**: `fastboot oem mdpstat` measured the live UEFI scan-out at `0x80400000`; LK now relocates it to the DTB-reserved `0x83200000` before loading the kernel, and this was validated on hardware (the splash stays visible and diagnostic stripes are rendered). A diagnostic kernel wrote its full multi-colour stripe set on the panel, then the screen went black and the phone left USB; no initramfs/userspace or USB gadget has been observed yet.
 > - The kernel, firmware and root filesystem are experimental.
 > - There is no guarantee that any component will work as expected.
 > - I'm not responsible for bricked devices.
@@ -34,17 +34,21 @@ For a detailed explanation of the repository layout, see [STRUCTURE.md](STRUCTUR
 
 ## Current development status
 
-<kbd>Experimental / bootloader validated, Linux not booted yet</kbd>
+<kbd>Experimental / bootloader validated, kernel early boot observed, userspace not booted yet</kbd>
 
 Validated on physical hardware:
 
 - BootShim is launched from the Windows BCD reset entry and prints its log.
-- LK starts and exposes fastboot over USB (`fastboot devices`).
+- LK starts, keeps the UEFI splash/BootShim log visible, and exposes fastboot over USB (`fastboot devices`).
+- `fastboot oem mdpstat` confirms the live MDSS scan-out: `MDP_DMA_P_BUF_ADDR=0x80400000`, 720x1280, stride 2880, `DMA_P_CONFIG=0x0418213f`.
+- `fastboot oem movefb` and the automatic relocation copy that buffer to `0x83200000` and repoint `MDP_DMA_P_BUF_ADDR`; the boot splash is preserved and diagnostic stripes written by the kernel appear on the panel.
+- A diagnostic kernel drew the full multi-colour stripe set (markers 0-24 through `kernel_init_freeable()`), then the screen went black and the phone left USB.
 
 Not validated yet:
 
-- Booting Linux on the Lumia 550 with the new minimal `microsoft-saimaa` DTB.
-- Kernel, display, storage, USB gadget and userspace.
+- A full Linux boot on the Lumia 550 with the minimal `microsoft-saimaa` DTB (initramfs/userspace, USB gadget, storage).
+- A usable display console on hardware: the current `img-out/boot.img` uses the main DTB (`no-map` framebuffer) and the same `zImage` skips the markers that would touch the unmapped framebuffer, allowing `simpledrm`/`fbcon` to bind as tested in QEMU. The next hardware boot of this image still has to confirm it.
+- Kernel drivers, touch, Wi-Fi/Bluetooth, modem, audio and sensors.
 
 The project is currently focused on:
 
@@ -56,7 +60,7 @@ The project is currently focused on:
 - SD card boot support.
 - Certainly futur [Nura (PostmarketOS)](https://nura.eco/) and [cheip OS](https://github.com/cheipstudio-cmyk/cheip-os) support.
 
-Only the BootShim -> LK -> fastboot part has been validated on physical hardware. The minimal saimaa DTB and the LK memory-node fix are in place, but the Linux boot itself has not been validated yet.
+Only the BootShim -> LK -> fastboot chain and the kernel's early boot markers are validated on physical hardware; the framebuffer relocation is now also validated, but no userspace boot or display console has been validated yet.
 
 ## Contributions
 

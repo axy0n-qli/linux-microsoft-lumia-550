@@ -4,7 +4,9 @@
  *
  * Early bring-up device tree, based on the initial Mainline4Lumia description
  * (framebuffer at 0x83200000, eMMC + SD) adapted to the mainline 6.1
- * qcom-msm8909 / qcom-msm8909-pm8909 includes.
+ * qcom-msm8909 / qcom-msm8909-pm8909 includes. LK copies the live UEFI
+ * scan-out buffer (0x80400000) to 0x83200000 before loading the kernel, so
+ * this region is the one MDSS keeps scanning once Linux takes over.
  *
  * Still missing: touchscreen, panel controller, Wi-Fi/BT calibration, modem,
  * camera, sensors and the exact PMIC regulator constraints of the phone.

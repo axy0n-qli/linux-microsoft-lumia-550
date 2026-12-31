@@ -2,13 +2,20 @@
 
 > [!WARNING]
 > Experimental. The **BootShim + LK chain is validated on a physical Lumia
-> 550**: BootShim runs from the BCD reset entry and LK exposes fastboot over
-> USB. **Booting Linux is not proven yet**: a minimal `microsoft-saimaa` DTB
-> is now included, but no kernel/rootfs boot has been validated on the phone
-> yet. Re-copy the rebuilt `emmc_appsboot.mbn` (the previous LK failed to find
-> the mainline `/memory@...` node and stopped before starting the kernel).
-> Keep a full backup of the phone and do not erase Windows. I'm not
-> responsible for bricked devices.
+> 550**: BootShim runs from the BCD reset entry, the UEFI splash/BootShim log
+> stays visible while LK runs (display init is skipped unless a panel is
+> explicitly requested), and LK exposes fastboot over USB. **A full Linux
+> boot is not proven yet**: `fastboot oem mdpstat` confirmed on hardware that
+> MDSS scans `0x80400000` (720x1280, stride 2880), and the current LK copies
+> that live scan-out buffer to `0x83200000` and repoints
+> `MDP_DMA_P_BUF_ADDR` before loading the kernel; this relocation is
+> validated on hardware (splash preserved, diagnostic stripes visible). A
+> diagnostic kernel drew all its stripe colours (markers 0-24 through
+> `kernel_init_freeable()`) then the screen went black and the phone left USB;
+> no initramfs/userspace or USB gadget has been validated yet. Re-copy the
+> rebuilt `emmc_appsboot.mbn` (470,792 bytes / `0x72F08`) to EFIESP. Keep a
+> full backup of the phone and do not erase Windows. I'm not responsible for
+> bricked devices.
 
 Two things are installed separately:
 
@@ -33,7 +40,9 @@ Two things are installed separately:
 
 ## 1. Build the bootloader (optional, binaries are in `boot/`)
 
-`boot/lk_s.elf` is already built and linked at `0x8FC00000`. To rebuild it:
+`boot/lk_s.elf` is already built (470,792 bytes / `0x72F08`, SHA-256
+`19ccb7eebc5338e73f95f7fb4721ab6640b4c404cbb2186595309996dad76201`) and
+linked at `0x8FC00000`. To rebuild it:
 
 ```sh
 ./boot/build-lk.sh
@@ -82,7 +91,15 @@ DTB=firmware/dts/qcom-msm8909-msft-lumia-saimaa.dtb ./build-bootimg.sh
 
 This produces `img-out/boot.img`: `zImage` with the DTB appended at the end,
 the gzipped `rootfs/` as initramfs, and the addresses LK forces
-(`kernel 0x80008000`, `ramdisk 0x82000000`, `tags 0x81E00000`).
+(`kernel 0x80008000`, `ramdisk 0x82000000`, `tags 0x81E00000`). `boot.img` is
+the canonical name for every test image; do not rename it, because LK looks
+for that exact name. The current image is 14,409,728 bytes (SHA-256
+`79417f097734c300e226c1e118682a711ce6b50025065365b51bb065e116739c`), using
+`kernel/zImage` (5,874,176 bytes, SHA-256
+`d3bacc7e5b8804f71b8492512d961321350721615bfde96337ed7211b7a60d75`) and the
+main `no-map` DTB. `rootfs/boot/zImage` and `rootfs/boot/lk/` are kept in sync
+with `kernel/zImage` and `boot/`, and `kernel/config-microsoft-saimaa.armv7`
+matches the kernel build `.config`.
 
 `boot.img` uses the Android boot-image **format**, but the phone is not
 Android: this is simply the container LK parses. BootShim never reads it; it
@@ -399,17 +416,18 @@ not described by the DTB; the remaining console is the UART (`ttyMSM0`,
 | BootShim: `LOAD section size inconsistent` | The LK ELF merges `.bss` into the loaded segment (`p_filesz != p_memsz`). Rebuild with `./boot/build-lk.sh`; do not pad the file by hand. |
 | Files replaced, but the phone still boots Windows | The BCD never launches BootShim. Replacing `resetphone.efi` only matters if the selected entry points to it; on desktop Windows 10 the Reset Phone entry and volume-down mapping are usually gone. Enumerate the BCD (`bcdedit /store BCD /enum ALL`) and add a dedicated BootShim entry (4.3, Option B). |
 | Volume-down at boot always boots Windows, no "!" / reset screen | First check the volume-down key works normally in Windows (volume slider). Then restore the stock `resetphone.efi` and retry: if the stock reset screen still does not appear, the boot firmware/BCD is not invoking the reset entry (check `custom:54000002` on `{bootmgr}` and that the entry `path` matches the real file, `resetphone.efi` or `resetmyphoneapp.efi`). If the stock screen appears, the key and BCD are fine and BootShim is being rejected or failing: re-check `testsigning`/`nointegritychecks` on the entry and `{bootmgr}`, secure boot state in WPInternals, and the LK link address (step 1). |
-| Reset app worked before, but with BootShim volume-down just reaches Windows | BootShim is skipped or fails and bootmgr falls back to the default Windows entry. If the boot takes about 5 s longer than normal (BootShim's built-in error delay), BootShim ran and failed: check `emmc_appsboot.mbn` (ELF, 463,284 bytes, EFIESP root, only copy) then retry another `MEMBASE`. If there is no delay, bootmgr never loaded it: `testsigning`/`nointegritychecks` missing on the reset entry or `{bootmgr}`, secure boot still on, or wrong `path`/`device partition=` in BCD. |
+| Reset app worked before, but with BootShim volume-down just reaches Windows | BootShim is skipped or fails and bootmgr falls back to the default Windows entry. If the boot takes about 5 s longer than normal (BootShim's built-in error delay), BootShim ran and failed: check `emmc_appsboot.mbn` (ELF, same bytes as current `boot/lk_s.elf`, EFIESP root, only copy) then retry another `MEMBASE`. If there is no delay, bootmgr never loaded it: `testsigning`/`nointegritychecks` missing on the reset entry or `{bootmgr}`, secure boot still on, or wrong `path`/`device partition=` in BCD. |
 | Entry selected but Windows still starts | BootShim is test-signed: check `testsigning yes` and `nointegritychecks yes` on the entry and on `{bootmgr}` (4.3). |
-| Blue error screen / reboot loop right after selecting BootShim | Bootmgr ran BootShim, BootShim returned an error, and bootmgr displayed its error screen. A persistent `bootsequence` then loops. Restore `BCD.bak` from WPInternals mass storage mode, clear `bootsequence`, and check: `emmc_appsboot.mbn` is the 463,284-byte ELF at the root of EFIESP (SHA-256 `3b530a06...`), no other volume has a stray `emmc_appsboot.mbn`, and the link address is free (rebuild with another `MEMBASE`, see step 1). Use `custom:54000002` instead of `bootsequence` for the retry. |
+| Blue error screen / reboot loop right after selecting BootShim | Bootmgr ran BootShim, BootShim returned an error, and bootmgr displayed its error screen. A persistent `bootsequence` then loops. Restore `BCD.bak` from WPInternals mass storage mode, clear `bootsequence`, and check: `emmc_appsboot.mbn` is the current LK ELF at the root of EFIESP (470,792 bytes, SHA-256 `19ccb7ee...`), no other volume has a stray `emmc_appsboot.mbn`, and the link address is free (rebuild with another `MEMBASE`, see step 1). Use `custom:54000002` instead of `bootsequence` for the retry. |
 | No fastboot after selecting BootShim | Check `emmc_appsboot.mbn` is an ELF at the root of a FAT volume (EFIESP), and that the entry's `path`/`device partition=` point to the BootShim file. If the UEFI prints an error, it may be invisible on the phone; LK should still enumerate as fastboot. |
 | LK starts but `Unable to load boot.img from ext2` | No ext2 partition with `boot.img` on the SD, or the card is not detected. |
-| BootShim log shows `Payload image size: 0x70FB4` (old size) | BootShim loaded the old LK (462,772 bytes), not the current one (`boot/lk_s.elf`, 463,284 bytes / `0x711B4`, ELF length `0x5055C`). BootShim scans **all** SimpleFileSystem volumes and loads the first `emmc_appsboot.mbn` it finds: replace the copy on EFIESP and remove any stray old `emmc_appsboot.mbn` on other FAT volumes. |
+| BootShim log shows `Payload image size: 0x...` not matching the local LK | BootShim loaded a different LK. The current `boot/lk_s.elf` is 470,792 bytes = `0x72F08` (SHA-256 `19ccb7ee...`). BootShim scans **all** SimpleFileSystem volumes and loads the first `emmc_appsboot.mbn` it finds: replace the copy on EFIESP with `img-out/efiesp/emmc_appsboot.mbn` (or `img-out/EFIESP.new.img`) and remove any stray old copy on other FAT volumes. |
 | BootShim log shows `Jump to address 0x000C7E...` instead of `0x8FC00000` | Harmless BootShim printf bug (`%x` on a 64-bit variable). The actual allocation is the `Allocate memory at 0x8FC00000` line; the jump target is still `0x8FC00000`. |
 | Kernel resets/panics immediately | Wrong or missing DTB; check the DTB and the `console=`/`rdinit=` command line in `boot-info.txt`. |
-| No display / no UART | The minimal saimaa DTB enables the simple framebuffer at `0x83200000` and UART1 (`ttyMSM0`), but neither has been validated on the phone yet; the full panel driver is still missing. |
-| BootShim log lines appear, then the screen goes black, but `fastboot devices` lists the phone | Likely cause found by code audit: with an empty panel name, `oem_panel_select()` falls back to an hw-id default (e.g. HX8394D 720p) and `target_display_init()` from `aboot_init()` reprograms MDSS for a panel the Lumia does not have, blanking the UEFI splash at handoff (`fbstat` showing ~no pixels at `0x83200000` matches: MDP now scans that buffer instead of the real one). Mitigation applied in `aboot.c`: display init is skipped unless a panel name is explicitly given; manual probing remains via `fastboot oem disp-on`. Confirm with `fastboot oem lk_log` + `fastboot get_staged` (LK boot log shows which path display init took) — pending hardware validation. |
-| `fastboot oem ...` answers `(bootloader) unknown command` | The LK on EFIESP predates the diag commands. Compare the BootShim log's `Payload image size:` (hex) with `stat -c %s boot/lk_s.elf` (decimal), re-copy `img-out/efiesp/emmc_appsboot.mbn` to the root of every FAT volume, and remove any stray older copies. |
+| No display / no UART | The panel and MDSS are alive: the UEFI splash/BootShim log stays visible while LK runs, and `fastboot oem mdpstat` confirmed the UEFI scan-out is `MDP_DMA_P_BUF_ADDR=0x80400000`, 720x1280, stride 2880 (`config=0x0418213f`), not the DTB's `0x83200000`. The current LK copies that buffer to `0x83200000` and repoints the register before loading the kernel (validated on hardware); diagnostic stripes written at `0x83200000` appear on the panel. UART1 (`ttyMSM0`) is still unvalidated; the full panel driver is missing. |
+| BootShim log lines appear, then the screen goes black, but `fastboot devices` lists the phone | Hardware-validated cause: with an empty panel name, `oem_panel_select()` falls back to a hw-id default (e.g. HX8394D 720p) and `target_display_init()` from `aboot_init()` reprogrammed MDSS for a panel the Lumia does not have, blanking the UEFI splash at handoff. Fixed in `aboot.c`: display init is skipped unless a panel name is explicitly given; manual probing remains via `fastboot oem disp-on`. Re-copy the current LK to EFIESP if this still happens. |
+| `fastboot oem ...` answers `(bootloader) unknown command` | The LK on EFIESP predates the diag commands (`oem mdpstat`, `oem movefb`, ...). Compare the BootShim log's `Payload image size:` (hex) with `stat -c %s boot/lk_s.elf` (decimal), re-copy `img-out/efiesp/emmc_appsboot.mbn` (or `img-out/EFIESP.new.img`) to the root of every FAT volume, and remove any stray older copies. |
+| After a real `fastboot boot` the phone vanishes from USB and the panel shows diagnostic stripes then goes black | The kernel is being entered and the relocation works: hardware `mdpstat` gives `MDP_DMA_P_BUF_ADDR=0x80400000` while the zImage is loaded at `0x80008000`, so LK copies the scan-out buffer to `0x83200000` and repoints `MDP_DMA_P_BUF_ADDR` before any kernel/ramdisk `memmove`. The full 25-colour diagnostic stripe set was observed on hardware (markers 0-24, through `kernel_init_freeable()`), then the panel went black and USB stayed absent. This proves early kernel boot, not initramfs/userspace or the display console; the current `boot.img` uses the main `no-map` DTB so `simpledrm`/`fbcon` can bind, which still needs a hardware test. |
 | After a real `fastboot boot` the screen stays black, the phone vanishes from USB, then re-enumerates by itself ~30 s later | The kernel was entered and died early: silent panic (`panic=10` reboot) or watchdog reset. A persistent `{bootmgr} bootsequence` pointing at the BootShim entry brings the phone back to LK automatically. Watch `sudo dmesg -w`: repeating `USB disconnect -> Lumia BootMgr -> 18d1:d00d` cycles confirm a reboot loop; a single transition followed by permanent silence indicates a hard hang instead. |
 
 ### Diagnosing a silent boot (LK diag runbook)
@@ -418,6 +436,14 @@ The LK in `boot/msm8909-lk2nd` carries diagnostic fastboot OEM commands (see the
 diag commit recorded in this repo). On a freshly started LK, `dryboot` defaults
 to 0; the flag resets whenever LK restarts.
 
+0. `fastboot oem mdpstat` - dumps the live MDP/MDSS scan-out registers:
+   `DMA_P_BUF_ADDR` (`REG_MDP(0x90008)`), `DMA_P_SIZE`
+   (height<<16 | width), `DMA_P_BUF_Y_STRIDE`, `DMA_P_CONFIG`, DSI enable and
+   timing, and the RGB1 overlay path. Observed on hardware: `intf_sel=0x00000840`,
+   `dma_p config=0x0418213f`, `fb base=0x80400000 720x1280 stride=2880`,
+   `dsi en=0x00000000`, RGB1 empty. The same command now also prints
+   `dma_kick=REG_MDP(0x0c)` (the real `MDP_DMA_P_START`/kick register; the old
+   `dma_start` at `0x44` was a wrong offset).
 1. `fastboot oem fbstat [addr]` - nonzero census of the framebuffer at `addr`
    (default `0x83200000`). On real hardware this reported `nonzero=3358` of
    921600 pixels: the region is essentially empty, so the DTB's assumption
@@ -425,8 +451,16 @@ to 0; the flag resets whenever LK restarts.
    live splash buffer lives somewhere else in DRAM.
 2. `fastboot oem fillfb [color] [addr] [bytes]` - paint candidate memory
    magenta (defaults preserved for the old behaviour). Painting `0x83200000`
-   changed nothing on screen, confirming step 1: wrong address, not a dead
-   panel. Use this to eyeball-test addresses found by step 3a.
+   changed nothing on screen before the scan-out was repointed, confirming
+   step 1: wrong address, not a dead panel. Use this to eyeball-test
+   addresses found by step 3a.
+   `fastboot oem movefb [dst] [bytes] [kick]` - copies the current
+   `MDP_DMA_P_BUF_ADDR` buffer to `dst` (default `0x83200000`, `0x384000`
+   bytes) and repoints the register; `kick` non-zero also writes
+   `REG_MDP(0x0c)=1` (`MDP_DMA_P_START`) to test whether the active DMA needs
+   a kick to latch the new base. The current LK runs this relocation
+   automatically before `memmove()`-ing the kernel/ramdisk in `cmd_boot`,
+   `boot_linux_from_mmc` and `boot_linux_from_flash`.
 3. Finding the real framebuffer:
    a. `fastboot oem scanfb <startHex> <endHex> [minrun]` - walks DRAM word by
       word and reports every run of >= `minrun` (default 64 = 256 same-color
@@ -436,11 +470,13 @@ to 0; the flag resets whenever LK restarts.
       0xc0000000` (max 512 MiB per call; progress heartbeat every 1 MiB).
       Cross-check candidates with `fbstat <addr>` (a live splash shows dense
       content there), then confirm visually with `fillfb <color> <addr>`.
-   b. Once an address is proven, point the kernel at it: update the
-      `simple-framebuffer` node's `reg` in
-      `firmware/dts/qcom-msm8909-msft-lumia-saimaa.dts`, rebuild `boot.img`,
-      and boot. simpledrm/fbcon then own the same buffer MDSS keeps
-      scanning, so the console appears on the frozen-screen session.
+   b. Once an address is proven, the DTS's `simple-framebuffer` at
+      `0x83200000` can be used as a relocation target. The current LK copies
+      the live `MDP_DMA_P_BUF_ADDR` buffer there and repoints the register
+      (`diag_fb_preserve()`, called before the kernel/ramdisk `memmove` in
+      `cmd_boot`, `boot_linux_from_mmc` and `boot_linux_from_flash`);
+      simpledrm/fbcon then own the same buffer MDSS keeps scanning, so the
+      console appears on the frozen-screen session.
 4. `fastboot oem disp-on` - runs `target_display_init()` and reports the
    selected panel name; an empty or unknown panel means this LK has no panel
    driver for the 550, as expected.
@@ -470,13 +506,26 @@ memory out to the panel - which is what steps 1-3 above measure.
 ## What is still missing
 
 The boot chain is validated on hardware up to LK/fastboot: BootShim prints
-its log, starts LK, and `fastboot devices` lists the phone.
+its log, starts LK, the UEFI splash/BootShim log stays visible while LK runs,
+and `fastboot devices` lists the phone. Hardware `mdpstat` identified the
+scan-out buffer as `0x80400000` (720x1280, stride 2880); the current LK copies
+it to the DTB-reserved `0x83200000` and repoints `MDP_DMA_P_BUF_ADDR` before
+loading the kernel, and this relocation is validated on hardware (splash
+preserved, diagnostic stripes visible). The diagnostic kernel wrote its full
+25-colour stripe set (through `kernel_init_freeable()`), then the screen went
+black and the phone left USB; no initramfs/userspace boot or USB gadget has
+been observed yet.
 
-A minimal `qcom-msm8909-msft-lumia-saimaa.dts` is now included
+A minimal `qcom-msm8909-msft-lumia-saimaa.dts` is included
 (`firmware/dts/`): it reuses the mainline 6.1 MSM8909/PM8909 platform
-description and enables the simple framebuffer at `0x83200000`, eMMC/SD, USB
-peripheral with PM8909 VBUS detection, RPM regulators and UART1. It has not
-booted Linux on hardware yet.
+description and declares the simple framebuffer at `0x83200000`, eMMC/SD, USB
+peripheral with PM8909 VBUS detection, RPM regulators and UART1. That address
+is the relocation target LK fills from the real UEFI scan-out buffer
+(`0x80400000`) before the kernel overwrites it. The current `boot.img` uses
+this main `no-map` DTB and the same `zImage` skips diagnostic markers after
+`paging_init()` when the framebuffer is not linearly mapped, so `simpledrm`
+can map it and `fbcon` can take over `console=tty0`; QEMU confirms
+`simpledrm` + `fbcon` bind this way, and the hardware test is still pending.
 
 What is still missing for a usable port: validate this minimal DTB, then add
 the Lumia 550 panel/touchscreen controller, Wi-Fi/Bluetooth firmware and
