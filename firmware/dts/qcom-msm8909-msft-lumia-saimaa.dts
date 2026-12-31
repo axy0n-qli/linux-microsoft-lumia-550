@@ -72,6 +72,17 @@
 	extcon = <&pm8909_usbin>;
 };
 
+/* Detach the A7 PLL (the CPU clock, clock@b016000 / qcom,msm8916-a53pll)
+ * from the APCS syscon regmap. of_syscon_register() runs with check_clk,
+ * so every RPM-SMD IPC access to the APCS regmap would clk_enable() then
+ * clk_disable() the CPU PLL -- risking a CPU glitch/hang around 4.3s.
+ * Without a clocks property, of_clk_get() returns -ENOENT (ignored), the
+ * syscon regmap is still created and the RPM-SMD edge still parses. */
+&apcs {
+	/delete-property/ clocks;
+	/delete-property/ clock-names;
+};
+
 &usb_hs_phy {
 	extcon = <&pm8909_usbin>;
 };
