@@ -3,9 +3,9 @@
 This document describes the directory layout of the **Linux for Microsoft Lumia 550** repository and the purpose of its main components.
 
 > [!WARNING]
-> **Work in Progress — kernel + userspace boot, USB gadget and telnet shell working; the panel display is a cosmetic issue**
+> **Work in Progress — kernel + userspace boot, panel display, USB gadget and telnet shell working**
 >
-> The project is still under development. BootShim + LK are validated on a physical Microsoft Lumia 550 (BootShim log remains visible, LK fastboot enumerated over USB), the live display scanout is relocated from `0x80400000` to `0x83200000` while keeping the splash, and the kernel draws its early stripes and kernel log lines on the panel via `simpledrm`/`fbcon`. The kernel boots fully to userspace, the USB gadget (RNDIS, `g_ether`) enumerates and a root telnet shell works. After the kernel log lines the panel goes gray — a cosmetic display issue (the kernel and userspace are alive, proven by telnet), still under investigation. Some components may be incomplete, experimental, or subject to change.
+> The project is still under development. BootShim + LK are validated on a physical Microsoft Lumia 550 (BootShim log remains visible, LK fastboot enumerated over USB), the live display scanout is relocated from `0x80400000` to `0x83200000` while keeping the splash, and the kernel draws its early stripes and kernel log lines on the panel via `simpledrm`/`fbcon`. The `simple-framebuffer` node claims the MDSS clocks and `MDSS_GDSC` so the display stays alive after Linux's late initcall cleanup (the console remains visible). The kernel boots fully to userspace, the USB gadget (RNDIS, `g_ether`) enumerates and a root telnet shell works. The display still relies on LK's panel/DSI setup; a mainline MDSS/DSI panel driver and the other hardware drivers (touch, Wi-Fi/BT, modem, audio, sensors) are not written yet. Some components may be incomplete, experimental, or subject to change.
 
 ## Repository Overview
 
@@ -49,7 +49,11 @@ Contains firmware-related files and device-specific resources.
   UART1), compiled against the mainline 6.1 MSM8909 includes. `fastboot oem
   mdpstat` measured the live UEFI scan-out at `0x80400000`; LK copies that
   scan-out to the DTB's `0x83200000` reserved region and repoints
-  `MDP_DMA_P_BUF_ADDR` before loading the kernel (validated on hardware).
+  `MDP_DMA_P_BUF_ADDR` before loading the kernel (validated on hardware). The
+  `simple-framebuffer` node also claims the MDSS clocks (`GCC_MDSS_AHB/AXI/
+  BYTE0/ESC0/MDP/PCLK0/VSYNC_CLK`) and `MDSS_GDSC`, so `simpledrm` keeps
+  LK's display scan-out alive across `clk_disable_unused()` and
+  `genpd_power_off_unused()`.
 - `firmware/dts/qcom-msm8909-nokia-*.dtb` - Nokia MSM8909 DTBs kept as
   reference only; the Lumia 550 does not boot with them.
 
@@ -121,4 +125,4 @@ The repository layout is subject to change as development progresses.
 
 Directories and scripts may be reorganized, added, or removed as the port evolves.
 
-**Linux boots to userspace on the Lumia 550 and the USB gadget (RNDIS) + telnet shell are validated on physical hardware. The panel display (gray screen after the kernel log lines) and the other hardware components (touch, Wi-Fi/Bluetooth, modem, audio, sensors, storage) are not yet working.**
+**Linux boots to userspace on the Lumia 550, the panel display/console stays up through `simpledrm`/`fbcon` on LK's relocated scan-out (with the MDSS clocks and `MDSS_GDSC` kept on), and the USB gadget (RNDIS) + telnet shell are validated on physical hardware. A mainline MDSS/DSI panel driver and the other hardware components (touch, Wi-Fi/Bluetooth, modem, audio, sensors, storage) are not yet working.**

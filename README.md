@@ -3,15 +3,14 @@
 An experimental Linux port for the **Microsoft Lumia 550 (microsoft-saimaa)**, based on the Qualcomm Snapdragon 210 (MSM8909) platform.
 
 > [!WARNING]
-> **Work in Progress — kernel + userspace boot, USB gadget and telnet shell working; the panel display is a cosmetic issue**
+> **Work in Progress — kernel + userspace boot, panel display, USB gadget (RNDIS) and telnet shell working**
 >
 > This project is under active development.
 >
 > - **BootShim + LK work on a physical Lumia 550**: the UEFI splash stays visible and LK enumerates over USB as a fastboot device (`fastboot devices`).
 > - **The kernel boots fully to userspace**: `fastboot boot img-out/boot.img` reaches the BusyBox `/init`, runs `rcS`, and the system stays up.
-> - **The USB gadget works**: `g_ether` binds to the ChipIDEA controller and the phone enumerates as a RNDIS Ethernet gadget (`0525:a4a2 Netchip Linux-USB Ethernet/RNDIS Gadget`); `telnet 172.16.42.1` gives a root shell (user `root`, password `root`).
-> - **The framebuffer relocation is validated**: LK moves the live UEFI scan-out from `0x80400000` to the DTB-reserved `0x83200000`; the coloured diagnostic stripes and the kernel log lines render through `simpledrm`/`fbcon`.
-> - **Known cosmetic issue**: after the kernel log lines the panel goes gray instead of staying on the console. This is display/framebuffer only — the kernel and userspace are fully alive (proven by the working telnet shell). The panel scan-out is still being investigated.
+> - **The panel display works**: LK moves the live UEFI scan-out from `0x80400000` to the DTB-reserved `0x83200000`; the DTB makes the `simple-framebuffer` device claim the MDSS clocks and `MDSS_GDSC`, so `simpledrm`/`fbcon` keep the bootloader's scan-out alive and the console stays visible after boot.
+> - **The USB gadget works**: `g_ether` binds to the ChipIDEA controller and the phone enumerates as a RNDIS Ethernet gadget (`0525:a4a2 Netchip Linux-USB Ethernet/RNDIS Gadget`); `telnet 172.16.42.1` gives a root shell (`root`/`root` in `/etc/shadow`; `telnetd` starts `/bin/sh` directly).
 > - The kernel, firmware and root filesystem are experimental.
 > - There is no guarantee that any component will work as expected.
 > - I'm not responsible for bricked devices.
@@ -36,7 +35,7 @@ For a detailed explanation of the repository layout, see [STRUCTURE.md](STRUCTUR
 
 ## Current development status
 
-<kbd>Experimental / kernel + userspace boot, USB gadget (RNDIS) and telnet shell working; the panel display is a cosmetic issue</kbd>
+<kbd>Experimental / kernel + userspace boot, panel display, USB gadget (RNDIS) and telnet shell working</kbd>
 
 Validated on physical hardware (Microsoft Lumia 550):
 
@@ -45,12 +44,13 @@ Validated on physical hardware (Microsoft Lumia 550):
 - `fastboot oem mdpstat` confirms the live MDSS scan-out: `MDP_DMA_P_BUF_ADDR=0x80400000`, 720x1280, stride 2880, `DMA_P_CONFIG=0x0418213f`.
 - `fastboot oem movefb` and the automatic relocation copy that buffer to `0x83200000` and repoint `MDP_DMA_P_BUF_ADDR`; the boot splash is preserved and the kernel's diagnostic stripes appear on the panel.
 - **The kernel boots fully to userspace**: `fastboot boot img-out/boot.img` reaches the BusyBox `/init`, runs `rcS`, and the system stays up.
+- **The panel display works**: the `simple-framebuffer` node claims the MDSS clocks and `MDSS_GDSC` in the DTB, so `simpledrm`/`fbcon` keep LK's scan-out active and the console remains visible after the kernel logs. (The display is still using LK's panel/DSI setup; Linux has no mainline MDSS/DSI panel driver for the 550 yet.)
 - **The USB gadget works**: `g_ether` (RNDIS) binds to the ChipIDEA controller and the phone enumerates as `0525:a4a2 Netchip Linux-USB Ethernet/RNDIS Gadget`. The host gets a `usb0` interface; `rcS` sets `172.16.42.1/24` and starts `telnetd`.
-- **A root shell is reachable**: `telnet 172.16.42.1` (login `root`, password `root`).
+- **A root shell is reachable**: `telnet 172.16.42.1` (`telnetd -l /bin/sh` gives root directly; the root account password is `root` in `/etc/shadow`).
 
 Not validated yet / known issues:
 
-- **Panel display**: after the kernel log lines the screen goes gray (cosmetic). The kernel and userspace are fully alive (telnet works), so this is a framebuffer/scan-out issue, not a boot hang. To be diagnosed from the telnet shell (`dmesg`, `/sys/class/graphics/fb0/`).
+- **Panel driver**: the console relies on the scan-out and panel init done by LK/UEFI; a mainline MDSS/DSI panel driver for the Lumia 550 is not written yet.
 - UART1 (`ttyMSM0`) is the second kernel console but is not wired to a physical connector yet.
 - Kernel drivers, touch, Wi-Fi/Bluetooth, modem, audio, sensors and storage.
 
@@ -66,10 +66,10 @@ The project is currently focused on:
 - Minimal root filesystem setup.
 - Boot image generation.
 - SD card boot support.
-- Bringing up the panel display (currently gray).
+- Bringing up the remaining hardware (touch, Wi-Fi/Bluetooth, modem, audio, sensors, storage) and a real MDSS/DSI panel driver.
 - Certainly futur [Nura (PostmarketOS)](https://nura.eco/), [cheip OS](https://github.com/cheipstudio-cmyk/cheip-os) and [Nuxel](https://github.com/illdynamics/nuxel) support.
 
-On physical hardware, the BootShim -> LK -> fastboot chain, the framebuffer relocation, the kernel boot to userspace, the USB gadget (RNDIS) and the telnet shell are validated; the panel display (gray screen) and the remaining drivers (touch, Wi-Fi/BT, modem, audio, sensors) are not yet up.
+On physical hardware, the BootShim -> LK -> fastboot chain, the framebuffer relocation, the kernel boot to userspace, the panel display/console, the USB gadget (RNDIS) and the telnet shell are validated; the remaining drivers (touch, Wi-Fi/BT, modem, audio, sensors, storage) and a native Linux panel driver are not yet up.
 
 ## Contributions
 
