@@ -7,7 +7,7 @@
  * (online ext4 resize) if the filesystem is smaller than the partition.
  * In the ramdisk image root is not a block device, so it exits silently.
  *
- * The partition layout is the one built by make-sd-image.sh:
+ * The partition layout is the one built by build-img.sh:
  *   p1 /boot ext2 (SAIMAA_BOOT), p2 / ext4 (SAIMAA_ROOT), MBR.
  *
  * Build (static ARM hard-float musl, bundled in rootfs/usr/sbin/growroot):
@@ -93,7 +93,7 @@ static int detect_root_partition(char *disk, size_t disk_len,
 	    (int)sizeof(diskname))
 		return -1;
 
-	/* Only MMC/SD devices; make-sd-image.sh target is mmcblk*. */
+	/* Only MMC/SD devices; build-img.sh target is mmcblk*. */
 	if (strncmp(diskname, "mmcblk", 6) != 0)
 		return 1;
 

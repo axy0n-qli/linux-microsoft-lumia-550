@@ -1,5 +1,5 @@
 #!/bin/sh
-# Unpack a boot.img built by build-bootimg.sh.
+# Unpack a boot.img built by build-img.sh.
 #
 # A boot.img is NOT a filesystem: it is an Android boot image holding the
 # kernel, the (gzipped cpio) initramfs and the command line. "mount" on it
