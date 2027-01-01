@@ -295,6 +295,92 @@ expanded` and `resize2fs ...`), then brings up USB networking and `telnetd`.
 Files changed under `/` now persist on the card; `df -h /` should report the
 card size minus the 32 MiB `/boot` partition.
 
+### 3.4 Boot the phone from the card
+
+**Prerequisite:** BootShim + LK must already be installed on EFIESP (section
+4). If you have not done section 4 yet, do that once first; after that the
+phone can boot from the card as often as needed.
+
+1. **Power off the phone completely** (unplug USB, hold Power until it turns
+   off).
+2. **Insert the microSD card** written in 3.3 into the phone, before powering
+   it on. Check it is seated and the card is not write-protected.
+3. **Start BootShim/LK instead of Windows:**
+   - If you used **Option B with `custom:54000002` (volume-down)**: hold
+     **Volume-down**, press **Power**, and keep holding Volume-down. When the
+     phone vibrates, release **Power** but keep holding **Volume-down** until
+     BootShim/LK starts.
+   - If you used **Option B with `displaybootmenu`**: select
+     **Linux (BootShim)** in the boot menu with the volume keys and validate
+     with Power.
+   - If you reused the **Reset Phone entry** (Option A): use the same key
+     combination that runs the reset app (usually Volume-down + Power).
+
+   You do **not** need to run `fastboot boot` for this: once LK starts, its
+   normal boot path scans the SD card first (`fs_boot.c`), finds the ext2 p1
+   partition and boots `/boot/boot.img` automatically. BootShim prints its log,
+   copies LK, and LK jumps directly to the kernel.
+4. **Watch the boot.** On the phone panel (or via the kernel console) you
+   should see the coloured boot stripes, then the kernel log lines, then:
+   - `Cheip OS bring-up rootfs ...`
+   - `/boot mounted from /dev/mmcblk... (read-only)`
+   - on the first boot on a card larger than 256 MiB: `growroot: ... partition
+     expanded ...` followed by `resize2fs ...` output
+   - `USB networking: 172.16.42.1/24 on usb0` and `bring-up rootfs ready`.
+
+   The phone enumerates on USB as a RNDIS gadget (`0525:a4a2 Netchip
+   Linux-USB Ethernet/RNDIS Gadget`), just like the ramdisk boot.
+5. **Log in over USB.** On the host:
+
+   ```sh
+   lsusb                           # expect 0525:a4a2 Netchip ... RNDIS Gadget
+   ip a                            # find the new interface (usb0 or similar)
+   sudo ip addr add 172.16.42.2/24 dev <usb-net-interface>
+   sudo ip link set <usb-net-interface> up
+   telnet 172.16.42.1              # root shell, no login prompt
+   ```
+
+   On the phone shell, check the real card install:
+
+   ```sh
+   cat /proc/cmdline               # root=PARTUUID=5341494d-02 ... init=/sbin/init
+   mount | grep ' /boot '          # p1 ext2 mounted read-only on /boot
+   ls -l /boot/boot.img            # rootfs-mode boot.img (no initramfs)
+   df -h /                         # first boot: full card capacity (card - ~33 MiB)
+   ls -l /usr/sbin/growroot /usr/sbin/resize2fs
+   ```
+
+6. **Check persistence.** Create a test file, reboot, select BootShim/LK
+   again the same way, and check the file is still there after the second
+   boot:
+
+   ```sh
+   echo hello > /root/persist-test
+   cat /root/persist-test
+   reboot
+   # after the phone has booted the card again:
+   cat /root/persist-test
+   ```
+
+   On the second boot `growroot` is silent because p2 and ext4 already fill
+   the card.
+
+If the phone boots Windows instead, the BootShim entry was not selected (check
+4.3). If LK reports `Unable to load boot.img from ext2`, the card was not
+detected or p1 is not ext2 with `boot.img` at its root (re-check step 3.3).
+If the kernel boots but there is no `/` (panic / `Unable to mount root fs`),
+check that p2 has PARTUUID `5341494d-02` and was written from the current
+image. If the phone boots but telnet does not answer, check the host interface
+IP (`172.16.42.2/24`) and that `lsusb` shows the RNDIS gadget. On a normal
+power-on without selecting BootShim, Windows still starts: selecting the
+BootShim entry is what launches LK and then Linux from the card.
+
+> **Hardware status:** this full SD boot path (LK scanning the card, kernel
+> mounting p2, first-boot `growroot` online resize and persistence across
+> reboot) is documented here but has **not yet been validated on the phone**;
+> only the ramdisk `fastboot boot img-out/boot.img` path is hardware-validated.
+> The MBR rewrite and `resize2fs` were validated offline under `qemu-arm`.
+
 ---
 
 ## 4. Install BootShim + LK on the phone (one time)
@@ -489,18 +575,18 @@ replaced it.
    phone the UEFI console is not visible, so a black/blank screen after the
    splash does not mean it failed — and a blue error screen with no text is
    bootmgr reporting a BootShim error.
-3. LK then exposes **fastboot over USB**. Check it:
+3. If a valid Linux SD card is inserted, LK scans it first on a normal boot
+   (`fs_boot.c`), finds the ext2 `/boot` partition with `boot.img` at its root
+   and boots Linux directly — see **3.4 Boot the phone from the card** for the
+   complete first-boot procedure and checks. No `fastboot boot` command is
+   needed in that case.
 
-   ```sh
-   fastboot devices
-   ```
+   Without a valid SD card, LK instead exposes **fastboot over USB**; check it
+   with `fastboot devices` (then use section 5 to test a boot image).
 
-   LK also scans the SD first on a normal boot (`fs_boot.c`): if the card has
-   a valid ext2 `/boot` partition with `boot.img` at its root, it boots it
-   without going through fastboot.
-
-If the screen stays black, LK may simply have no display driver for the 550;
-`fastboot devices` is the real check.
+If the screen stays black while booting from the card, remember the UEFI
+console is not visible on this phone; check `lsusb` for the RNDIS gadget and
+try `telnet 172.16.42.1`. LK without a display is still running.
 
 ---
 
