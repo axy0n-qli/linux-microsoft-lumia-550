@@ -1,7 +1,14 @@
 # Installing Linux on the Microsoft Lumia 550
 
 > [!WARNING]
-> Experimental. The **BootShim + LK chain is validated on a physical Lumia
+> **Unofficial project — not affiliated with, endorsed by, or supported by
+> Microsoft.** Installing this modifies the phone's boot chain (EFIESP) and
+> writes a full SD card image: a failed flash, a wrong file or a power loss can
+> **brick the device**. Back up your phone and the full eMMC first, keep the
+> stock files, and do not erase Windows without a backup. I'm not responsible
+> for bricked or damaged devices.
+>
+> The **BootShim + LK chain is validated on a physical Lumia
 > 550**: BootShim runs from the BCD reset entry, the UEFI splash/BootShim log
 > stays visible while LK runs, and LK exposes fastboot over USB. **The kernel
 > boots fully to userspace, the panel display/console stays up, and the USB
@@ -132,12 +139,13 @@ Current outputs:
 
 | File | Size | SHA-256 |
 |---|---:|---|
-| `img-out/boot.img` (ramdisk) | 15,874,048 bytes | `2daa51b4d1836cdfa6487b0bba8230331498847dca73a5e568793975ed3e29ce` |
-| `img-out/boot-rootfs.img` (rootfs) | 5,904,384 bytes | `b11ad683492896301cc907b5e3c0f92005bdac0494a0fb45d48f95eaa29bb8f7` |
+| `img-out/boot.img` (ramdisk) | 15,880,192 bytes | `c9e7bb571699882e1f4d90eece45625fad2d43868da7741ac9e64bb1acd72608` |
+| `img-out/boot-rootfs.img` (rootfs) | 5,908,480 bytes | `8d0bcd7ad01b6af6e8f3fa2780af2004b1af6626c65a5c623814b8b4fb5cbf3d` |
 
-Both use `kernel/zImage` (5,874,176 bytes, SHA-256
-`0f10cf1dc7ce3f105d50d306dba3ab84eba8cf75271063ad81096454e984e639`, kernel
-version `6.1.0-saimaa`) and the main `no-map` DTB (SHA-256
+Both use `kernel/zImage` (5,878,272 bytes, SHA-256
+`7ad724c155cc62a0d778aaf704e0794e9612bf8f2bb2102c7cc6ccfce68719c1`, kernel
+version `6.1.0-saimaa`, bootup logo `CONFIG_LOGO` + `CONFIG_LOGO_LINUX_CLUT224`
+enabled) and the main `no-map` DTB (SHA-256
 `2462538d3caea41f26f922da6ede49d07b32564533a42bbd9be88b7dd4605c9e`).
 `rootfs/boot/zImage`, `rootfs/boot/dtbs/` and `rootfs/boot/lk/` are kept in
 sync with `kernel/zImage`, `firmware/dts/` and `boot/`, and
@@ -258,7 +266,7 @@ partition containing `boot-rootfs.img` renamed `boot.img`, creates the ext4
 create root-owned files without `sudo`.
 
 Current output: `img-out/cheip-saimaa-sd.img`, 268,435,456 bytes (256 MiB),
-SHA-256 `c0d526a8675d54b40820b8468c59b6edf31b8faeae85f898eef135a36624dc47`.
+SHA-256 `de93f86cd0e78d9a67f7da293291ac46467cd6b6c1ddbd765e55d6fd81f08426`.
 The image size is fixed by `SIZE_MB`; writing it to a larger card does not
 enlarge the filesystem at write time — the first boot does (`growroot`), see
 above. This image is **checked locally only**: partition table, `e2fsck`,
@@ -722,7 +730,7 @@ connector yet.
 | First boot from the card: no USB, telnet does not answer, boot looks slow | Normal on the first boot of a card larger than 256 MiB: `growroot` + `resize2fs` expand `/` online before `rcS` starts the USB gadget. Wait for `bring-up rootfs ready` on the console (or simply keep waiting a couple of minutes); USB networking and telnet come up afterwards. On later boots the resize is a no-op and the boot is quick. |
 | LK starts but `Unable to load boot.img from ext2` | No ext2 partition with `boot.img` on the SD, or the card is not detected. Check that p1 is ext2 with `boot.img` at its root. |
 | Kernel panics with `VFS: Cannot open root device "PARTUUID=5341494d-02"` or `Unable to mount root fs` | p2 is missing or the card does not have the expected MBR disk signature `0x5341494d` (`PARTUUID=5341494d-02`). Recreate the card with `make-sd-image.sh`; check `sfdisk -l` and whether the kernel sees the card (`dmesg | grep -i mmc`). External `/` boot is hardware-validated (section 3.4), so the card is the suspect, not the kernel: the same kernel boots fine from the ramdisk image. |
-| Card boots into the ramdisk/no persistent root, or an old single-partition image | `/boot/boot.img` on p1 must be the **rootfs-mode** image (`boot-rootfs.img`, 5,904,384 bytes, no initramfs), not the ramdisk `img-out/boot.img`. `make-sd-image.sh` copies the right one; rewrite old cards. |
+| Card boots into the ramdisk/no persistent root, or an old single-partition image | `/boot/boot.img` on p1 must be the **rootfs-mode** image (`boot-rootfs.img`, 5,908,480 bytes, no initramfs), not the ramdisk `img-out/boot.img`. `make-sd-image.sh` copies the right one; rewrite old cards. |
 | `/boot` is empty or not mounted in Linux | `rcS` probes `/dev/mmcblk*p1` for an ext2 filesystem containing `boot.img` and mounts it read-only. Check `dmesg | grep -i mmc` and that p1 is ext2 label `SAIMAA_BOOT`. BusyBox `mount` does not resolve `PARTUUID=`, so `/etc/fstab` alone is not used by `rcS`. |
 | `/` is still 223 MiB on a larger card (`df -h /`) | At boot `rcS` runs `/usr/sbin/growroot`, which rewrites MBR p2 to the card end and resizes ext4 online (`BLKPG_RESIZE_PARTITION`, then `/usr/sbin/resize2fs /dev/mmcblk*p2`). Check the boot console for `growroot:`/`resize2fs` lines, `dmesg | grep -i mmc`, and `sfdisk -l /dev/mmcblk0` (p2 should end at the last sector). If the MBR update succeeded but the live resize failed, a reboot finishes the job; you can also run `/usr/sbin/growroot` manually as root. This first-boot expansion is tested offline under `qemu-arm`, not yet on the phone. |
 | BootShim log shows `Payload image size: 0x...` not matching the local LK | BootShim loaded a different LK. The current `boot/lk_s.elf` is 470,792 bytes = `0x72F08` (SHA-256 `19ccb7ee...`). BootShim scans **all** SimpleFileSystem volumes and loads the first `emmc_appsboot.mbn` it finds: replace the copy on EFIESP with `img-out/efiesp/emmc_appsboot.mbn` (or `img-out/EFIESP.new.img`) and remove any stray old copy on other FAT volumes. |
