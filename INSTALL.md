@@ -14,7 +14,7 @@
 > `0x80400000` to `0x83200000`, and the DTB makes the `simple-framebuffer`
 > device claim the MDSS clocks and `MDSS_GDSC`, so `simpledrm`/`fbcon` keep the
 > bootloader's scan-out alive and the console stays visible after the kernel
-> log lines. Re-copy the rebuilt `emmc_appsboot.mbn` (472,244 bytes / `0x734B4`)
+> log lines. Re-copy the rebuilt `emmc_appsboot.mbn` (471,008 bytes / `0x72FE0`)
 > to EFIESP. Keep a full backup of the phone and do not erase Windows. I'm not
 > responsible for bricked devices.
 >
@@ -22,9 +22,13 @@
 > ext2 `/boot` + ext4 `/`) is generated and checked locally (`e2fsck`,
 > `debugfs`, MBR layout, root-owned files), including the offline test of the
 > first-boot expansion of `/` to the whole card (`growroot` + `resize2fs` under
-> `qemu-arm`). **Booting from the card on physical hardware is not validated
-> yet.** Only the self-contained ramdisk path (`fastboot boot
-> img-out/boot.img`) is validated on the phone.
+> `qemu-arm`). **Booting from the card is validated on physical hardware**:
+> LK scans the card, boots the rootfs-mode `boot.img` from ext2 p1, the kernel
+> mounts ext4 p2 as `/`, and the first-boot `growroot` expansion of `/` to the
+> whole card works. On that first boot the resize takes a while and the USB
+> gadget (RNDIS/telnet) is not up yet — wait for `bring-up rootfs ready`,
+> afterwards everything works. The self-contained ramdisk path (`fastboot boot
+> img-out/boot.img`) is also validated on the phone.
 
 Two things are installed separately:
 
@@ -234,8 +238,9 @@ e2fsprogs 1.47.4 with its `libext2fs`/`libe2p`/`libcom_err` libraries in
 > `growroot --mbr-only` expanded p2 from 456,704 to 2,029,568 sectors (p1 and
 > the disk id unchanged) and `qemu-arm rootfs/usr/sbin/resize2fs` grew the
 > ext4 filesystem from 228,352 to 1,014,784 blocks with `e2fsck -fn` clean. The
-> live `BLKPG_RESIZE_PARTITION` + online resize path on the phone has not run
-> yet because SD boot is not hardware-validated.
+> live `BLKPG_RESIZE_PARTITION` + online resize path has now run on the phone
+> as well (hardware-validated on the first boot of a card larger than
+> 256 MiB); it takes a while and the USB gadget is not up yet during it.
 
 ### 3.2 Generate the image
 
@@ -259,7 +264,7 @@ enlarge the filesystem at write time — the first boot does (`growroot`), see
 above. This image is **checked locally only**: partition table, `e2fsck`,
 labels (`blkid`), `/boot/boot.img` byte-identical to
 `img-out/boot-rootfs.img`, and `/` file ownership via `debugfs`. First boot
-from the card on the phone is not validated yet.
+from the card on the phone is validated on hardware (section 3.4).
 
 You can inspect it without mounting (no `sudo` needed):
 
@@ -330,6 +335,15 @@ phone can boot from the card as often as needed.
 
    The phone enumerates on USB as a RNDIS gadget (`0525:a4a2 Netchip
    Linux-USB Ethernet/RNDIS Gadget`), just like the ramdisk boot.
+
+   > **First boot on a card larger than 256 MiB:** `growroot` rewrites the
+   > MBR and `resize2fs` grows the ext4 `/` online. This takes a while (the
+   > bigger the card, the longer) and during it the phone has not started the
+   > USB gadget yet: `lsusb` may show nothing and telnet does not answer.
+   > That is normal — wait for the `bring-up rootfs ready` console line (or
+   > simply keep waiting). Once the resize finishes, USB networking and
+   > telnet come up normally. On later boots `growroot` is a no-op and the
+   > boot is quick.
 5. **Log in over USB.** On the host:
 
    ```sh
@@ -375,11 +389,12 @@ IP (`172.16.42.2/24`) and that `lsusb` shows the RNDIS gadget. On a normal
 power-on without selecting BootShim, Windows still starts: selecting the
 BootShim entry is what launches LK and then Linux from the card.
 
-> **Hardware status:** this full SD boot path (LK scanning the card, kernel
-> mounting p2, first-boot `growroot` online resize and persistence across
-> reboot) is documented here but has **not yet been validated on the phone**;
-> only the ramdisk `fastboot boot img-out/boot.img` path is hardware-validated.
-> The MBR rewrite and `resize2fs` were validated offline under `qemu-arm`.
+> **Hardware status:** validated on the phone — LK scans the card, boots the
+> rootfs-mode `boot.img` from p1, the kernel mounts ext4 p2 as `/`, and the
+> first-boot `growroot` online resize expands `/` to the whole card. During
+> that resize the boot takes a while and the USB gadget is not up yet; after
+> it, RNDIS + telnet work as usual. The earlier offline checks (MBR rewrite
+> and `resize2fs` under `qemu-arm`) are superseded by this hardware run.
 
 ---
 
@@ -591,7 +606,8 @@ replaced it.
    > LK log showed `DBG normal_boot fb=1 rec=0` on a cold boot). Fixed in LK:
    > RESIN is no longer treated as volume-down on msm8909, so the volume-down
    > entry now reaches the card boot; fastboot remains the fallback when no
-   > bootable card/eMMC image is found. Hardware validation pending.
+   > bootable card/eMMC image is found. Hardware-validated: the phone boots
+   > Linux from the card this way.
 
 If the screen stays black while booting from the card, remember the UEFI
 console is not visible on this phone; check `lsusb` for the RNDIS gadget and
@@ -615,7 +631,9 @@ the SD controller, `/boot` partition or persistent ext4 `/`.
 
 `fastboot boot img-out/boot-rootfs.img` is the rootfs-mode image (no
 initramfs): it requires a card carrying p2 with PARTUUID `5341494d-02`, i.e.
-the card generated in step 3, and that path is not hardware-validated yet.
+the card generated in step 3 — the same image is hardware-validated when LK
+boots it from the card (section 3.4), although this `fastboot boot` invocation
+itself is not separately validated.
 If `fastboot boot` returns, the phone reboots into whatever the eMMC/SD boot
 path finds. It is the fastest way to iterate on the DTB.
 
@@ -700,9 +718,10 @@ connector yet.
 | Entry selected but Windows still starts | BootShim is test-signed: check `testsigning yes` and `nointegritychecks yes` on the entry and on `{bootmgr}` (4.3). |
 | Blue error screen / reboot loop right after selecting BootShim | Bootmgr ran BootShim, BootShim returned an error, and bootmgr displayed its error screen. A persistent `bootsequence` then loops. Restore `BCD.bak` from WPInternals mass storage mode, clear `bootsequence`, and check: `emmc_appsboot.mbn` is the current LK ELF at the root of EFIESP (470,792 bytes, SHA-256 `19ccb7ee...`), no other volume has a stray `emmc_appsboot.mbn`, and the link address is free (rebuild with another `MEMBASE`, see step 1). Use `custom:54000002` instead of `bootsequence` for the retry. |
 | No fastboot after selecting BootShim | Check `emmc_appsboot.mbn` is an ELF at the root of a FAT volume (EFIESP), and that the entry's `path`/`device partition=` point to the BootShim file. If the UEFI prints an error, it may be invisible on the phone; LK should still enumerate as fastboot. |
-| Volume-down boot always lands in fastboot, never boots the SD card | Hardware-validated cause: volume-down is wired to the PMIC RESIN pin; LK reported `KEY_VOLUMEDOWN` from RESIN (`pm8x41_resin_status()`) and `aboot_init()` skipped the normal boot path (`DBG normal_boot fb=1 rec=0` in the LK log, cold boot). Fixed in LK (`msm8909: do not report PMIC RESIN as volume-down`): re-copy the current LK to EFIESP. The current LK also traces the decision (`DBG keystatus`, `DBG aboot after_keys`, `DBG hard_reboot`, `DBG aboot after_mode`); read them with `fastboot oem lk_log` followed by `fastboot get_staged lklog.txt` (4 KiB circular buffer, most recent boot only). |
+| Volume-down boot always lands in fastboot, never boots the SD card | Hardware-validated cause: volume-down is wired to the PMIC RESIN pin; LK reported `KEY_VOLUMEDOWN` from RESIN (`pm8x41_resin_status()`) and `aboot_init()` skipped the normal boot path (`DBG normal_boot fb=1 rec=0` in the LK log, cold boot). Fixed in LK (`msm8909: do not report PMIC RESIN as volume-down`): re-copy the current LK to EFIESP. The LK log of the last boot is readable with `fastboot oem lk_log` followed by `fastboot get_staged lklog.txt` (4 KiB circular buffer, most recent boot only). |
+| First boot from the card: no USB, telnet does not answer, boot looks slow | Normal on the first boot of a card larger than 256 MiB: `growroot` + `resize2fs` expand `/` online before `rcS` starts the USB gadget. Wait for `bring-up rootfs ready` on the console (or simply keep waiting a couple of minutes); USB networking and telnet come up afterwards. On later boots the resize is a no-op and the boot is quick. |
 | LK starts but `Unable to load boot.img from ext2` | No ext2 partition with `boot.img` on the SD, or the card is not detected. Check that p1 is ext2 with `boot.img` at its root. |
-| Kernel panics with `VFS: Cannot open root device "PARTUUID=5341494d-02"` or `Unable to mount root fs` | p2 is missing or the card does not have the expected MBR disk signature `0x5341494d` (`PARTUUID=5341494d-02`). Recreate the card with `make-sd-image.sh`; check `sfdisk -l` and whether the kernel sees the card (`dmesg | grep -i mmc`). External `/` boot is not hardware-validated yet: first confirm the kernel works with the ramdisk image. |
+| Kernel panics with `VFS: Cannot open root device "PARTUUID=5341494d-02"` or `Unable to mount root fs` | p2 is missing or the card does not have the expected MBR disk signature `0x5341494d` (`PARTUUID=5341494d-02`). Recreate the card with `make-sd-image.sh`; check `sfdisk -l` and whether the kernel sees the card (`dmesg | grep -i mmc`). External `/` boot is hardware-validated (section 3.4), so the card is the suspect, not the kernel: the same kernel boots fine from the ramdisk image. |
 | Card boots into the ramdisk/no persistent root, or an old single-partition image | `/boot/boot.img` on p1 must be the **rootfs-mode** image (`boot-rootfs.img`, 5,904,384 bytes, no initramfs), not the ramdisk `img-out/boot.img`. `make-sd-image.sh` copies the right one; rewrite old cards. |
 | `/boot` is empty or not mounted in Linux | `rcS` probes `/dev/mmcblk*p1` for an ext2 filesystem containing `boot.img` and mounts it read-only. Check `dmesg | grep -i mmc` and that p1 is ext2 label `SAIMAA_BOOT`. BusyBox `mount` does not resolve `PARTUUID=`, so `/etc/fstab` alone is not used by `rcS`. |
 | `/` is still 223 MiB on a larger card (`df -h /`) | At boot `rcS` runs `/usr/sbin/growroot`, which rewrites MBR p2 to the card end and resizes ext4 online (`BLKPG_RESIZE_PARTITION`, then `/usr/sbin/resize2fs /dev/mmcblk*p2`). Check the boot console for `growroot:`/`resize2fs` lines, `dmesg | grep -i mmc`, and `sfdisk -l /dev/mmcblk0` (p2 should end at the last sector). If the MBR update succeeded but the live resize failed, a reboot finishes the job; you can also run `/usr/sbin/growroot` manually as root. This first-boot expansion is tested offline under `qemu-arm`, not yet on the phone. |

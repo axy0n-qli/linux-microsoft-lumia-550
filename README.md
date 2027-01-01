@@ -11,8 +11,8 @@ An experimental Linux port for the **Microsoft Lumia 550 (microsoft-saimaa)**, b
 > - **The kernel boots fully to userspace**: `fastboot boot img-out/boot.img` reaches the BusyBox `/init`, runs `rcS`, and the system stays up.
 > - **The panel display works**: LK moves the live UEFI scan-out from `0x80400000` to the DTB-reserved `0x83200000`; the DTB makes the `simple-framebuffer` device claim the MDSS clocks and `MDSS_GDSC`, so `simpledrm`/`fbcon` keep the bootloader's scan-out alive and the console stays visible after boot.
 > - **The USB gadget works**: `g_ether` binds to the ChipIDEA controller and the phone enumerates as a RNDIS Ethernet gadget (`0525:a4a2 Netchip Linux-USB Ethernet/RNDIS Gadget`); `telnet 172.16.42.1` gives a root shell (`root`/`root` in `/etc/shadow`; `telnetd` starts `/bin/sh` directly).
-> - **The two-partition microSD install is generated and validated locally**: `./make-sd-image.sh` builds p1 `/boot` ext2 (label `SAIMAA_BOOT`, holding the rootfs-mode `boot.img`) and p2 `/` ext4 (label `SAIMAA_ROOT`, full rootfs). The rootfs-mode boot image mounts `/` with `root=PARTUUID=5341494d-02 rootfstype=ext4 rootwait rw init=/sbin/init`. On first boot `rcS` runs `growroot` to expand p2 and the ext4 `/` to fill the whole SD card (tested offline under `qemu-arm` on a 1 GiB image copy: MBR p2 rewrite + `resize2fs` growth, `e2fsck` clean). The image passes local `e2fsck`/`debugfs`/MBR checks, but **booting from the card on physical hardware is not validated yet**.
-> - **The cause of the SD card not booting was found and fixed in LK**: on the Lumia 550 volume-down is wired to the PMIC RESIN pin, so every key-based boot (volume-down + power, the BootShim entry) made LK report "volume-down pressed" and jump straight to fastboot, skipping the microSD boot entirely (LK log: `DBG normal_boot fb=1 rec=0` on a cold boot). LK no longer interprets RESIN as volume-down; hardware validation of the card boot is pending.
+> - **The two-partition microSD install is generated and validated locally**: `./make-sd-image.sh` builds p1 `/boot` ext2 (label `SAIMAA_BOOT`, holding the rootfs-mode `boot.img`) and p2 `/` ext4 (label `SAIMAA_ROOT`, full rootfs). The rootfs-mode boot image mounts `/` with `root=PARTUUID=5341494d-02 rootfstype=ext4 rootwait rw init=/sbin/init`. On first boot `rcS` runs `growroot` to expand p2 and the ext4 `/` to fill the whole SD card (tested offline under `qemu-arm` on a 1 GiB image copy: MBR p2 rewrite + `resize2fs` growth, `e2fsck` clean). The image passes local `e2fsck`/`debugfs`/MBR checks, and **booting from the card is validated on physical hardware**: LK scans the card, boots the rootfs-mode `boot.img` from ext2 p1, the kernel mounts ext4 p2 as `/`, and the first-boot `growroot` expansion of `/` to the whole card works (that resize takes a while and the USB gadget is not up yet during it; afterwards RNDIS + telnet work).
+> - **The cause of the SD card not booting was found and fixed in LK**: on the Lumia 550 volume-down is wired to the PMIC RESIN pin, so every key-based boot (volume-down + power, the BootShim entry) made LK report "volume-down pressed" and jump straight to fastboot, skipping the microSD boot entirely (LK log: `DBG normal_boot fb=1 rec=0` on a cold boot). LK no longer interprets RESIN as volume-down; the card boot now works on hardware (validated).
 > - The kernel, firmware and root filesystem are experimental.
 > - There is no guarantee that any component will work as expected.
 > - I'm not responsible for bricked devices.
@@ -46,13 +46,13 @@ Validated on physical hardware (Microsoft Lumia 550):
 - `fastboot oem mdpstat` confirms the live MDSS scan-out: `MDP_DMA_P_BUF_ADDR=0x80400000`, 720x1280, stride 2880, `DMA_P_CONFIG=0x0418213f`.
 - `fastboot oem movefb` and the automatic relocation copy that buffer to `0x83200000` and repoint `MDP_DMA_P_BUF_ADDR`; the boot splash is preserved and the kernel's diagnostic stripes appear on the panel.
 - **The kernel boots fully to userspace**: `fastboot boot img-out/boot.img` reaches the BusyBox `/init`, runs `rcS`, and the system stays up.
+- **The phone boots from the microSD card**: with the card inserted, the volume-down BootShim entry reaches LK's normal boot path, which finds the rootfs-mode `boot.img` on ext2 p1 and boots it; the kernel mounts ext4 p2 as `/`, and `neofetch` over telnet reports `Linux 6.1.0-saimaa` with the persistent root. On first boot on a larger card, `growroot` expands `/` to the whole card; during that resize the USB gadget is not up yet — wait for `bring-up rootfs ready`, then RNDIS + telnet work.
 - **The panel display works**: the `simple-framebuffer` node claims the MDSS clocks and `MDSS_GDSC` in the DTB, so `simpledrm`/`fbcon` keep LK's scan-out active and the console remains visible after the kernel logs. (The display is still using LK's panel/DSI setup; Linux has no mainline MDSS/DSI panel driver for the 550 yet.)
 - **The USB gadget works**: `g_ether` (RNDIS) binds to the ChipIDEA controller and the phone enumerates as `0525:a4a2 Netchip Linux-USB Ethernet/RNDIS Gadget`. The host gets a `usb0` interface; `rcS` sets `172.16.42.1/24` and starts `telnetd`.
 - **A root shell is reachable**: `telnet 172.16.42.1` (`telnetd -l /bin/sh` gives root directly; the root account password is `root` in `/etc/shadow`).
 
 Not validated yet / known issues:
 
-- **microSD two-partition boot/hardware storage**: the SD image is generated and checked locally (MBR layout, ext2 `/boot` + ext4 `/`, `e2fsck`, root-owned files), and the first-boot expansion of `/` to the card's full capacity (`growroot` + bundled `resize2fs`) is tested offline under `qemu-arm` on a 1 GiB image copy, but the card has not been booted on the phone yet. The `/boot` mount from p1, the live online resize and persistent `/` on p2 are therefore unverified on hardware.
 - **Panel driver**: the console relies on the scan-out and panel init done by LK/UEFI; a mainline MDSS/DSI panel driver for the Lumia 550 is not written yet.
 - UART1 (`ttyMSM0`) is the second kernel console but is not wired to a physical connector yet.
 - Kernel drivers, touch, Wi-Fi/Bluetooth, modem, audio and sensors.
@@ -68,11 +68,10 @@ The project is currently focused on:
 - Device tree integration.
 - Minimal root filesystem setup.
 - Boot image generation.
-- SD card boot support.
 - Bringing up the remaining hardware (touch, Wi-Fi/Bluetooth, modem, audio, sensors, storage) and a real MDSS/DSI panel driver.
 - Certainly futur [Nura (PostmarketOS)](https://nura.eco/), [cheip OS](https://github.com/cheipstudio-cmyk/cheip-os) and [Nuxel](https://github.com/illdynamics/nuxel) support.
 
-On physical hardware, the BootShim -> LK -> fastboot chain, the framebuffer relocation, the kernel boot to userspace, the panel display/console, the USB gadget (RNDIS) and the telnet shell are validated via the ramdisk image. The two-partition microSD image (including first-boot `growroot` expansion to the whole card) is generated and checked locally; booting it on the phone is still to be validated. The remaining drivers (touch, Wi-Fi/BT, modem, audio, sensors, storage) and a native Linux panel driver are not yet up.
+On physical hardware, the BootShim -> LK -> fastboot chain, the framebuffer relocation, the kernel boot to userspace, the panel display/console, the USB gadget (RNDIS) and the telnet shell are validated via the ramdisk image. The two-partition microSD image boots on the phone and is validated on hardware, including the first-boot `growroot` expansion of `/` to the whole card. The remaining drivers (touch, Wi-Fi/BT, modem, audio, sensors, storage) and a native Linux panel driver are not yet up.
 
 ## Contributions
 
