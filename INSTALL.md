@@ -14,7 +14,7 @@
 > `0x80400000` to `0x83200000`, and the DTB makes the `simple-framebuffer`
 > device claim the MDSS clocks and `MDSS_GDSC`, so `simpledrm`/`fbcon` keep the
 > bootloader's scan-out alive and the console stays visible after the kernel
-> log lines. Re-copy the rebuilt `emmc_appsboot.mbn` (470,792 bytes / `0x72F08`)
+> log lines. Re-copy the rebuilt `emmc_appsboot.mbn` (472,244 bytes / `0x734B4`)
 > to EFIESP. Keep a full backup of the phone and do not erase Windows. I'm not
 > responsible for bricked devices.
 >
@@ -584,6 +584,15 @@ replaced it.
    Without a valid SD card, LK instead exposes **fastboot over USB**; check it
    with `fastboot devices` (then use section 5 to test a boot image).
 
+   > **Hardware note:** LK used to go straight to fastboot on *every*
+   > volume-down boot and never try the card. On the Lumia 550 volume-down is
+   > wired to the PMIC RESIN pin, so holding volume-down to launch BootShim
+   > also made LK report `KEY_VOLUMEDOWN` and skip the normal boot path (the
+   > LK log showed `DBG normal_boot fb=1 rec=0` on a cold boot). Fixed in LK:
+   > RESIN is no longer treated as volume-down on msm8909, so the volume-down
+   > entry now reaches the card boot; fastboot remains the fallback when no
+   > bootable card/eMMC image is found. Hardware validation pending.
+
 If the screen stays black while booting from the card, remember the UEFI
 console is not visible on this phone; check `lsusb` for the RNDIS gadget and
 try `telnet 172.16.42.1`. LK without a display is still running.
@@ -691,6 +700,7 @@ connector yet.
 | Entry selected but Windows still starts | BootShim is test-signed: check `testsigning yes` and `nointegritychecks yes` on the entry and on `{bootmgr}` (4.3). |
 | Blue error screen / reboot loop right after selecting BootShim | Bootmgr ran BootShim, BootShim returned an error, and bootmgr displayed its error screen. A persistent `bootsequence` then loops. Restore `BCD.bak` from WPInternals mass storage mode, clear `bootsequence`, and check: `emmc_appsboot.mbn` is the current LK ELF at the root of EFIESP (470,792 bytes, SHA-256 `19ccb7ee...`), no other volume has a stray `emmc_appsboot.mbn`, and the link address is free (rebuild with another `MEMBASE`, see step 1). Use `custom:54000002` instead of `bootsequence` for the retry. |
 | No fastboot after selecting BootShim | Check `emmc_appsboot.mbn` is an ELF at the root of a FAT volume (EFIESP), and that the entry's `path`/`device partition=` point to the BootShim file. If the UEFI prints an error, it may be invisible on the phone; LK should still enumerate as fastboot. |
+| Volume-down boot always lands in fastboot, never boots the SD card | Hardware-validated cause: volume-down is wired to the PMIC RESIN pin; LK reported `KEY_VOLUMEDOWN` from RESIN (`pm8x41_resin_status()`) and `aboot_init()` skipped the normal boot path (`DBG normal_boot fb=1 rec=0` in the LK log, cold boot). Fixed in LK (`msm8909: do not report PMIC RESIN as volume-down`): re-copy the current LK to EFIESP. The current LK also traces the decision (`DBG keystatus`, `DBG aboot after_keys`, `DBG hard_reboot`, `DBG aboot after_mode`); read them with `fastboot oem lk_log` followed by `fastboot get_staged lklog.txt` (4 KiB circular buffer, most recent boot only). |
 | LK starts but `Unable to load boot.img from ext2` | No ext2 partition with `boot.img` on the SD, or the card is not detected. Check that p1 is ext2 with `boot.img` at its root. |
 | Kernel panics with `VFS: Cannot open root device "PARTUUID=5341494d-02"` or `Unable to mount root fs` | p2 is missing or the card does not have the expected MBR disk signature `0x5341494d` (`PARTUUID=5341494d-02`). Recreate the card with `make-sd-image.sh`; check `sfdisk -l` and whether the kernel sees the card (`dmesg | grep -i mmc`). External `/` boot is not hardware-validated yet: first confirm the kernel works with the ramdisk image. |
 | Card boots into the ramdisk/no persistent root, or an old single-partition image | `/boot/boot.img` on p1 must be the **rootfs-mode** image (`boot-rootfs.img`, 5,904,384 bytes, no initramfs), not the ramdisk `img-out/boot.img`. `make-sd-image.sh` copies the right one; rewrite old cards. |
