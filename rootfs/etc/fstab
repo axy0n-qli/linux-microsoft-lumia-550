@@ -5,3 +5,7 @@ devtmpfs	/dev		devtmpfs	mode=0755	0	0
 devpts		/dev/pts	devpts	defaults	0	0
 tmpfs		/run		tmpfs	mode=0755	0	0
 tmpfs		/tmp		tmpfs	defaults	0	0
+# Two-partition microSD install: p1 is the ext2 /boot partition (LK boot.img).
+# rcS also mounts it read-only by probing /dev/mmcblk*p1 (BusyBox mount does
+# not resolve PARTUUID= by itself).
+PARTUUID=5341494d-01	/boot		ext2	ro,noatime	0	2

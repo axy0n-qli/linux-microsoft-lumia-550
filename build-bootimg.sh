@@ -17,18 +17,23 @@
 # tree appended to the kernel, not a QCDT table, so this script:
 #
 #   1. appends the DTB to zImage (CONFIG_ARM_APPENDED_DTB=y),
-#   2. packs rootfs/ into a gzipped newc initramfs,
-#   3. wraps both in a boot container with the addresses LK forces
+#   2. wraps the kernel in a boot container with the addresses LK forces
 #      (kernel 0x80008000, ramdisk 0x82000000, tags 0x81E00000),
-#   4. stages boot/BootShim.efi + boot/lk_s.elf in img-out/efiesp/, ready to
+#   3. in the default ramdisk mode, also packs rootfs/ into a gzipped newc
+#      initramfs (self-contained boot.img, bootable from fastboot or SD),
+#   4. in rootfs mode, omits the initramfs and passes
+#      root=PARTUUID=<disk-id>-02 rootfstype=ext4 rootwait rw so the kernel
+#      mounts the ext4 / partition of the SD card directly,
+#   5. stages boot/BootShim.efi + boot/lk_s.elf in img-out/efiesp/, ready to
 #      copy to the EFIESP partition (step 4 of INSTALL.md).
 #
 # Booting boot.img from EFIESP directly is not possible: EFIESP is FAT and this
-# LK only has an ext2 driver. Use the ext2 microSD (make-sd-image.sh) or
-# `fastboot boot img-out/boot.img` while LK is running.
+# LK only has an ext2 driver. Use the ext2 /boot partition on the microSD
+# (make-sd-image.sh) or `fastboot boot img-out/boot.img` while LK is running.
 #
 # Usage:
-#   ./build-bootimg.sh                       # DTB auto-detected below
+#   ./build-bootimg.sh                       # ramdisk boot.img (DTB auto)
+#   MODE=rootfs ./build-bootimg.sh           # boot-rootfs.img (external /)
 #   DTB=path/to/qcom-msm8909-microsoft-saimaa.dtb ./build-bootimg.sh
 #
 # A board DTB for microsoft-saimaa is shipped in firmware/dts. If it is
@@ -40,11 +45,24 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOTFS="$DIR/rootfs"
 KERNEL="$DIR/kernel/zImage"
 OUT="${OUT:-$DIR/img-out}"
-NAME="${NAME:-boot.img}"
+MODE="${MODE:-ramdisk}"
+ROOT_PARTUUID="${ROOT_PARTUUID:-5341494d-02}"
 MODDIR="$ROOTFS/lib/modules/$(ls "$ROOTFS/lib/modules" | head -n 1)"
 
 log() { echo "build-bootimg: $*" >&2; }
 die() { echo "build-bootimg: error: $*" >&2; exit 1; }
+
+case "$MODE" in
+ramdisk)
+	NAME="${NAME:-boot.img}"
+	;;
+rootfs)
+	NAME="${NAME:-boot-rootfs.img}"
+	;;
+*)
+	die "unknown MODE '$MODE' (expected ramdisk or rootfs)"
+	;;
+esac
 
 # BootShim copies only the LOAD segment that starts at the ELF entry point, and
 # it copies p_memsz bytes from the file. A segment with p_filesz != p_memsz
@@ -70,10 +88,12 @@ check_bootshim_payload() {
 
 [ -f "$KERNEL" ] || die "kernel/zImage not found"
 [ -d "$ROOTFS" ] || die "rootfs/ not found"
-[ -x "$ROOTFS/init" ] || die "rootfs/init is not executable"
-[ -d "$MODDIR" ] || die "no modules under rootfs/lib/modules"
+if [ "$MODE" = ramdisk ]; then
+	[ -x "$ROOTFS/init" ] || die "rootfs/init is not executable"
+	[ -d "$MODDIR" ] || die "no modules under rootfs/lib/modules"
+	command -v cpio >/dev/null || die "cpio not installed"
+fi
 command -v mkbootimg >/dev/null || die "mkbootimg not installed"
-command -v cpio >/dev/null || die "cpio not installed"
 command -v readelf >/dev/null || die "readelf not installed (binutils)"
 
 # --- device tree ------------------------------------------------------------
@@ -118,28 +138,35 @@ PY
 
 cat "$KERNEL" "$DTB" > "$WORK/zImage-dtb"
 
-# newc cpio, root-owned, reproducible enough for a bring-up image.
-# .gitkeep/.gitignore only exist so git keeps the empty directories: they must
-# not ship in the image (the directories themselves are still packed).
-( cd "$ROOTFS" && LC_ALL=C find . \
-	\( -name .gitkeep -o -name .gitignore -o -name .git \) -prune -o \
-	-print0 | cpio --null -o -H newc --owner 0:0 2>/dev/null ) \
-	| gzip -9 > "$WORK/initramfs.cpio.gz"
-
-CMDLINE="${CMDLINE:-console=tty0 console=ttyMSM0,115200n8 loglevel=7 ignore_loglevel rdinit=/init panic=10}"
-
 mkdir -p "$OUT"
-mkbootimg \
+
+set -- \
 	--kernel "$WORK/zImage-dtb" \
-	--ramdisk "$WORK/initramfs.cpio.gz" \
 	--base 0x80000000 \
 	--kernel_offset 0x00008000 \
 	--ramdisk_offset 0x02000000 \
 	--tags_offset 0x01e00000 \
 	--pagesize 2048 \
-	--header_version 0 \
-	--cmdline "$CMDLINE" \
-	-o "$OUT/$NAME"
+	--header_version 0
+
+if [ "$MODE" = ramdisk ]; then
+	# newc cpio, root-owned, reproducible enough for a bring-up image.
+	# .gitkeep/.gitignore only exist so git keeps the empty directories: they
+	# must not ship in the image (the directories themselves are still packed).
+	( cd "$ROOTFS" && LC_ALL=C find . \
+		\( -name .gitkeep -o -name .gitignore -o -name .git \) -prune -o \
+		-print0 | cpio --null -o -H newc --owner 0:0 2>/dev/null ) \
+		| gzip -9 > "$WORK/initramfs.cpio.gz"
+	CMDLINE="${CMDLINE:-console=tty0 console=ttyMSM0,115200n8 loglevel=7 ignore_loglevel rdinit=/init panic=10}"
+	set -- "$@" --ramdisk "$WORK/initramfs.cpio.gz"
+else
+	# No initramfs: the kernel mounts the ext4 / partition directly. The
+	# PARTUUID is the MBR disk signature (0x5341494d) + partition number 2,
+	# matching make-sd-image.sh.
+	CMDLINE="${CMDLINE:-console=tty0 console=ttyMSM0,115200n8 loglevel=7 ignore_loglevel root=PARTUUID=$ROOT_PARTUUID rootfstype=ext4 rootwait rw init=/sbin/init panic=10}"
+fi
+
+mkbootimg "$@" --cmdline "$CMDLINE" -o "$OUT/$NAME"
 
 # --- EFIESP install payload -------------------------------------------------
 # The UEFI runs resetphone.efi (BootShim) on volume-down; BootShim then loads
@@ -158,14 +185,23 @@ else
 	EFIESP_INFO="not staged (boot/BootShim.efi or boot/lk_s.elf missing)"
 fi
 
-cat > "$OUT/boot-info.txt" <<EOF
+if [ "$MODE" = ramdisk ]; then
+	INFO="$OUT/boot-info.txt"
+	ROOTFS_INFO="$ROOTFS (BusyBox + bash, modules, initramfs)"
+else
+	INFO="$OUT/boot-rootfs-info.txt"
+	ROOTFS_INFO="external / (no initramfs): root=PARTUUID=$ROOT_PARTUUID rootfstype=ext4"
+fi
+
+cat > "$INFO" <<EOF
+mode:     $MODE
 chain:    UEFI -> resetphone.efi (BootShim) -> emmc_appsboot.mbn (LK) -> boot.img
 kernel:   $KERNEL + appended $DTB
-rootfs:   $ROOTFS (BusyBox + bash, modules, initramfs)
+rootfs:   $ROOTFS_INFO
 cmdline:  $CMDLINE
-boot.img: $OUT/$NAME ($(wc -c < "$OUT/$NAME") bytes), load it from ext2 or fastboot
+image:    $OUT/$NAME ($(wc -c < "$OUT/$NAME") bytes), LK expects the name boot.img
 efiesp:   $EFIESP_INFO
 EOF
 
-log "wrote $OUT/$NAME"
-cat "$OUT/boot-info.txt" >&2
+log "wrote $OUT/$NAME ($MODE mode)"
+cat "$INFO" >&2

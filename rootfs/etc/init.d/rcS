@@ -17,6 +17,22 @@ mountpoint -q /dev/pts || mount -t devpts devpts /dev/pts 2>/dev/null
 mountpoint -q /run || mount -t tmpfs -o mode=0755 tmpfs /run
 mountpoint -q /tmp || mount -t tmpfs tmpfs /tmp
 
+# Real SD installs keep boot.img on a small ext2 /boot partition (p1). Mount
+# it read-only when it is found (BusyBox mount cannot resolve PARTUUID=, so
+# probe the p1 block devices; the eMMC p1 is FAT and fails the ext2 mount).
+if ! mountpoint -q /boot; then
+	for d in /dev/mmcblk*p1; do
+		[ -b "$d" ] || continue
+		if mount -t ext2 -o ro,noatime "$d" /boot 2>/dev/null; then
+			if [ -f /boot/boot.img ]; then
+				echo "/boot mounted from $d (read-only)"
+				break
+			fi
+			umount /boot 2>/dev/null
+		fi
+	done
+fi
+
 # Modules that are safe and useful on any MSM8909 board. modprobe reads
 # /lib/modules/$(uname -r)/modules.dep, so unmet dependencies fail quietly.
 for m in qcom_glink qcom_glink_smem qcom_smd_rpm qcom_glink_rpm \

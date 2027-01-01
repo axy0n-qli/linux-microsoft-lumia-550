@@ -52,10 +52,15 @@ else:
     print("kernel has no appended DTB")
 PY
 
-mkdir -p "$OUT/rootfs"
-( cd "$OUT/rootfs" && gzip -dc "$OUT/ramdisk" | cpio -idm --no-absolute-filenames 2>/dev/null )
+if [ -s "$OUT/ramdisk" ]; then
+	mkdir -p "$OUT/rootfs"
+	( cd "$OUT/rootfs" && gzip -dc "$OUT/ramdisk" | cpio -idm --no-absolute-filenames 2>/dev/null )
+	RAMDISK_INFO="$OUT/ramdisk -> $OUT/rootfs"
+else
+	RM_INITRAMFS=1
+	RAMDISK_INFO="none (rootfs mode: kernel mounts the external / partition)"
+fi
 
 echo "unpacked $IMG"
 echo "  kernel + dtb : $OUT/zImage $OUT/appended.dtb"
-echo "  ramdisk      : $OUT/ramdisk"
-echo "  rootfs       : $OUT/rootfs"
+echo "  ramdisk      : $RAMDISK_INFO"
