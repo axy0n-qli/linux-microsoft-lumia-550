@@ -41,7 +41,7 @@
 #                        initramfs, root=PARTUUID=5341494d-02 rootfstype=ext4
 #                        rootwait rw init=/sbin/init. Stored as /boot/boot.img
 #                        on the microSD (p1).
-#   cheip-saimaa-sd.img  two-partition MBR microSD installation:
+#   saimaa-sd.img  two-partition MBR microSD installation:
 #                        p1 /boot ext2 (SAIMAA_BOOT) holding boot-rootfs.img
 #                        as boot.img, p2 / ext4 (SAIMAA_ROOT) with the full
 #                        rootfs. Deterministic disk signature 0x5341494d ->
@@ -222,7 +222,7 @@ case " $VARIANTS " in
 esac
 ROOTFS="$DIR/rootfs/$ROOTFS_VARIANT"
 [ -d "$ROOTFS" ] || die "rootfs variant '$ROOTFS_VARIANT' not found ($ROOTFS)"
-SD_IMG="$OUT/cheip-saimaa-sd.img"
+SD_IMG="$OUT/saimaa-sd.img"
 
 case "$SIZE_MB" in
 ''|*[!0-9]*) die "SIZE_MB must be an integer (MiB)" ;;
