@@ -14,6 +14,7 @@
 
 /dts-v1/;
 
+#include <dt-bindings/clock/qcom,gcc-msm8909.h>
 #include "qcom-msm8909-pm8909.dtsi"
 
 / {
@@ -40,6 +41,21 @@
 			height = <1280>;
 			stride = <(720 * 4)>;
 			format = "x8r8g8b8";
+
+			/* LK leaves MDSS/DSI scanning this buffer, but Linux
+			 * clk_disable_unused() and genpd_power_off_unused() shut
+			 * down the unused MDSS clocks and MDSS_GDSC at late_init
+			 * (right after the kernel log lines, ~4.3s), killing the
+			 * display. Claim the clocks and the power domain from the
+			 * simple-framebuffer device so simpledrm keeps them on. */
+			clocks = <&gcc GCC_MDSS_AHB_CLK>,
+				 <&gcc GCC_MDSS_AXI_CLK>,
+				 <&gcc GCC_MDSS_BYTE0_CLK>,
+				 <&gcc GCC_MDSS_ESC0_CLK>,
+				 <&gcc GCC_MDSS_MDP_CLK>,
+				 <&gcc GCC_MDSS_PCLK0_CLK>,
+				 <&gcc GCC_MDSS_VSYNC_CLK>;
+			power-domains = <&gcc MDSS_GDSC>;
 		};
 	};
 
