@@ -149,7 +149,7 @@ Current outputs:
 
 | File | Size | SHA-256 |
 |---|---:|---|
-| `img-out/boot.img` (ramdisk) | 15,884,288 bytes | `9fe47b398d074d5074e4233fb4d56b0dfe41307caeab2c1c92242b53f299507a` |
+| `img-out/boot.img` (ramdisk) | 15,884,288 bytes | `2027642598ff4e345978b8d1fc88bb45072292f304894e54ea5a4f5c6d1d033c` |
 | `img-out/boot-rootfs.img` (rootfs) | 5,908,480 bytes | `8d0bcd7ad01b6af6e8f3fa2780af2004b1af6626c65a5c623814b8b4fb5cbf3d` |
 
 Both use `kernel/zImage` (5,878,272 bytes, SHA-256
@@ -277,7 +277,7 @@ partition containing `boot-rootfs.img` renamed `boot.img`, creates the ext4
 create root-owned files without `sudo`.
 
 Current output: `img-out/cheip-saimaa-sd.img`, 268,435,456 bytes (256 MiB),
-SHA-256 `f64246c7c054ba4ccf1cc278cd33cf31de6dbde6e3ba04926cd8d26be53fcb02`
+SHA-256 `69bbe188f648330e349ceaf61a233fe95b34a863895d6aa01c64b6133e1f4b7b`
 (`minimal` variant; the `alpine` variant has a different p2 and image hash).
 The image size is fixed by `SIZE_MB`; writing it to a larger card does not
 enlarge the filesystem at write time — the first boot does (`growroot`), see
@@ -694,7 +694,12 @@ telnet 172.16.42.1        # login: root or user, password root
 ```
 
 Both accounts (`root` and `user`) have the password `root` (set in
-`rootfs/<variant>/etc/shadow`). `lsusb` must list
+`rootfs/<variant>/etc/shadow`, canonical 9-field lines). Note: the `alpine`
+variant ships **without `/etc/securetty`** on purpose — BusyBox `login`
+rejects root logins on any tty that is not listed there, and `pts/*` (telnet)
+can never be listed, so root over telnet would be rejected before the
+password prompt. With the file absent, `root` and `user` both log in over
+telnet and on the console. `lsusb` must list
 `0525:a4a2 Netchip Linux-USB Ethernet/RNDIS Gadget`. The panel display stays on
 the console at the same time. The remaining console is the UART (`ttyMSM0`,
 115200n8, already on the kernel command line), not wired to a physical
@@ -745,6 +750,7 @@ connector yet.
 | No fastboot after selecting BootShim | Check `emmc_appsboot.mbn` is an ELF at the root of a FAT volume (EFIESP), and that the entry's `path`/`device partition=` point to the BootShim file. If the UEFI prints an error, it may be invisible on the phone; LK should still enumerate as fastboot. |
 | Volume-down boot always lands in fastboot, never boots the SD card | Hardware-validated cause: volume-down is wired to the PMIC RESIN pin; LK reported `KEY_VOLUMEDOWN` from RESIN (`pm8x41_resin_status()`) and `aboot_init()` skipped the normal boot path (`DBG normal_boot fb=1 rec=0` in the LK log, cold boot). Fixed in LK (`msm8909: do not report PMIC RESIN as volume-down`): re-copy the current LK to EFIESP. The LK log of the last boot is readable with `fastboot oem lk_log` followed by `fastboot get_staged lklog.txt` (4 KiB circular buffer, most recent boot only). |
 | First boot from the card: no USB, telnet does not answer, boot looks slow | Normal on the first boot of a card larger than 256 MiB: `growroot` + `resize2fs` expand `/` online before `rcS` starts the USB gadget. Wait for `bring-up rootfs ready` on the console (or simply keep waiting a couple of minutes); USB networking and telnet come up afterwards. On later boots the resize is a no-op and the boot is quick. |
+| `Login incorrect` for root over telnet (alpine variant, images older than the securetty fix) | BusyBox `login` checks `/etc/securetty` for root logins; the file never lists `pts/*`, so telnet (pts) logins as root are rejected before the password prompt. `rootfs/alpine` now ships without `/etc/securetty` (absent = allow); rewrite old cards with `./build-img.sh`. The `root`/`user` shadow lines were also fixed to canonical 9-field entries (the old ones claimed `max=7`, i.e. an expired password). |
 | LK starts but `Unable to load boot.img from ext2` | No ext2 partition with `boot.img` on the SD, or the card is not detected. Check that p1 is ext2 with `boot.img` at its root. |
 | Kernel panics with `VFS: Cannot open root device "PARTUUID=5341494d-02"` or `Unable to mount root fs` | p2 is missing or the card does not have the expected MBR disk signature `0x5341494d` (`PARTUUID=5341494d-02`). Recreate the card with `build-img.sh`; check `sfdisk -l` and whether the kernel sees the card (`dmesg | grep -i mmc`). External `/` boot is hardware-validated (section 3.4), so the card is the suspect, not the kernel: the same kernel boots fine from the ramdisk image. |
 | Card boots into the ramdisk/no persistent root, or an old single-partition image | `/boot/boot.img` on p1 must be the **rootfs-mode** image (`boot-rootfs.img`, 5,908,480 bytes, no initramfs), not the ramdisk `img-out/boot.img`. `build-img.sh` copies the right one; rewrite old cards. |
