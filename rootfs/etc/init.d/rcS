@@ -33,6 +33,13 @@ if ! mountpoint -q /boot; then
 	done
 fi
 
+# First boot on a larger SD card: expand MBR p2 (/ ext4) to the end of the
+# card and resize the ext4 filesystem online. No-op on the ramdisk image
+# (root is not a block device) and once the partition already fills the card.
+if [ -x /usr/sbin/growroot ]; then
+	/usr/sbin/growroot || true
+fi
+
 # Modules that are safe and useful on any MSM8909 board. modprobe reads
 # /lib/modules/$(uname -r)/modules.dep, so unmet dependencies fail quietly.
 for m in qcom_glink qcom_glink_smem qcom_smd_rpm qcom_glink_rpm \

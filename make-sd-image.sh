@@ -17,6 +17,11 @@
 # The script also rebuilds the self-contained ramdisk image img-out/boot.img
 # (kernel + DTB + initramfs) used by `fastboot boot` for card-less tests.
 #
+# The image is only as large as SIZE_MB (256 MiB by default). On first boot,
+# rootfs/usr/sbin/growroot rewrites the MBR p2 size to the end of the actual
+# card and resizes the mounted ext4 root online, so the root filesystem uses
+# all free space on any card >= the image size.
+#
 # Usage:
 #   ./make-sd-image.sh              # writes img-out/cheip-saimaa-sd.img
 #   SIZE_MB=512 ./make-sd-image.sh  # larger /
@@ -92,6 +97,10 @@ debugfs -R 'stat sbin/init' "$WORK/root-part.img" 2>/dev/null |
 	grep -q 'Type: symlink' || die "/sbin/init missing from / partition"
 debugfs -R 'stat etc/shadow' "$WORK/root-part.img" 2>/dev/null |
 	grep -q 'User: *0' || die "/etc/shadow is not owned by root in / partition"
+debugfs -R 'stat usr/sbin/growroot' "$WORK/root-part.img" 2>/dev/null |
+	grep -q 'Type: regular' || die "growroot missing from / partition"
+debugfs -R 'stat usr/sbin/resize2fs' "$WORK/root-part.img" 2>/dev/null |
+	grep -q 'Type: regular' || die "resize2fs missing from / partition"
 
 # --- assemble the disk image ------------------------------------------------
 BOOT_START=2048
@@ -114,6 +123,7 @@ log "partition table:"
 sfdisk -d "$IMG" | sed 's/^/  /' >&2
 log "wrote $IMG ($(du -h "$IMG" | cut -f1))"
 log "layout: p1 /boot ext2 SAIMAA_BOOT ${BOOT_MB} MiB, p2 / ext4 SAIMAA_ROOT ${ROOT_MB} MiB"
+log "first boot: growroot expands p2 and the ext4 root to fill the whole card"
 log "root cmdline: root=PARTUUID=$ROOT_PARTUUID rootfstype=ext4 rootwait rw init=/sbin/init"
 log "artifacts:"
 log "  $OUT/boot.img         ramdisk boot image (fastboot boot / card-less test)"

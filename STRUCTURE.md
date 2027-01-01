@@ -5,7 +5,7 @@ This document describes the directory layout of the **Linux for Microsoft Lumia 
 > [!WARNING]
 > **Work in Progress — kernel + userspace boot, panel display, USB gadget and telnet shell working**
 >
-> The project is still under development. BootShim + LK are validated on a physical Microsoft Lumia 550 (BootShim log remains visible, LK fastboot enumerated over USB), the live display scanout is relocated from `0x80400000` to `0x83200000` while keeping the splash, and the kernel draws its early stripes and kernel log lines on the panel via `simpledrm`/`fbcon`. The `simple-framebuffer` node claims the MDSS clocks and `MDSS_GDSC` so the display stays alive after Linux's late initcall cleanup (the console remains visible). The kernel boots fully to userspace, the USB gadget (RNDIS, `g_ether`) enumerates and a root telnet shell works. A two-partition microSD installation is generated and checked locally (p1 `/boot` ext2 with the rootfs-mode `boot.img`, p2 `/` ext4 with the rootfs); booting from the card on physical hardware is not validated yet. The display still relies on LK's panel/DSI setup; a mainline MDSS/DSI panel driver and the other hardware drivers (touch, Wi-Fi/BT, modem, audio, sensors, storage) are not written yet. Some components may be incomplete, experimental, or subject to change.
+> The project is still under development. BootShim + LK are validated on a physical Microsoft Lumia 550 (BootShim log remains visible, LK fastboot enumerated over USB), the live display scanout is relocated from `0x80400000` to `0x83200000` while keeping the splash, and the kernel draws its early stripes and kernel log lines on the panel via `simpledrm`/`fbcon`. The `simple-framebuffer` node claims the MDSS clocks and `MDSS_GDSC` so the display stays alive after Linux's late initcall cleanup (the console remains visible). The kernel boots fully to userspace, the USB gadget (RNDIS, `g_ether`) enumerates and a root telnet shell works. A two-partition microSD installation is generated and checked locally (p1 `/boot` ext2 with the rootfs-mode `boot.img`, p2 `/` ext4 with the rootfs, expanded on first boot to fill the whole card by `growroot` + bundled `resize2fs`, tested offline under `qemu-arm`); booting from the card on physical hardware is not validated yet. The display still relies on LK's panel/DSI setup; a mainline MDSS/DSI panel driver and the other hardware drivers (touch, Wi-Fi/BT, modem, audio, sensors, storage) are not written yet. Some components may be incomplete, experimental, or subject to change.
 
 ## Repository Overview
 
@@ -24,6 +24,7 @@ linux-microsoft-lumia-550/
 ├── build-bootimg.sh
 ├── make-sd-image.sh
 ├── unpack-bootimg.sh
+├── growroot.c
 └── device.json
 ```
 
@@ -68,7 +69,7 @@ The kernel is intended for the Qualcomm MSM8909 platform.
 
 Contains the root filesystem used to provide the initial Linux userspace environment.
 
-The current root filesystem is minimal and experimental. It is used in two ways: packed into the self-contained ramdisk `img-out/boot.img` (initramfs, PID 1 = `/init`), or copied to the ext4 `/` partition of the two-partition microSD image (`make-sd-image.sh`) where the kernel starts `/sbin/init` -> `/bin/busybox` (BusyBox init reads `/etc/inittab` and runs `/etc/init.d/rcS`). It includes BusyBox `sh`, Alpine armhf `bash` 5.3.9 with its musl/readline/ncurses libraries and `/usr/bin/env`, and `neofetch`.
+The current root filesystem is minimal and experimental. It is used in two ways: packed into the self-contained ramdisk `img-out/boot.img` (initramfs, PID 1 = `/init`), or copied to the ext4 `/` partition of the two-partition microSD image (`make-sd-image.sh`) where the kernel starts `/sbin/init` -> `/bin/busybox` (BusyBox init reads `/etc/inittab` and runs `/etc/init.d/rcS`). It includes BusyBox `sh`, Alpine armhf `bash` 5.3.9 with its musl/readline/ncurses libraries and `/usr/bin/env`, `neofetch`, the static `usr/sbin/growroot` helper, and Alpine armhf `usr/sbin/resize2fs` 1.47.4 with `libext2fs`/`libe2p`/`libcom_err` in `usr/lib`. On a real SD install `rcS` runs `growroot`, which expands MBR p2 and the mounted ext4 `/` to the full card capacity on first boot (no-op on the ramdisk).
 
 ## Main Files
 
@@ -83,6 +84,7 @@ The current root filesystem is minimal and experimental. It is used in two ways:
 | `build-bootimg.sh` | Builds the boot containers (`img-out/boot.img` ramdisk by default; `MODE=rootfs` -> `img-out/boot-rootfs.img` with no initramfs and `root=PARTUUID=...`), and stages `img-out/efiesp/` (BootShim + LK) for the EFI install. |
 | `make-sd-image.sh` | Builds the two-partition MBR microSD installation image: p1 `/boot` ext2 (`SAIMAA_BOOT`) with the rootfs-mode `boot.img`, p2 `/` ext4 (`SAIMAA_ROOT`) with the full rootfs. |
 | `unpack-bootimg.sh` | Extracts kernel/DTB/ramdisk (or reports no ramdisk for rootfs-mode images) for inspection or development. |
+| `growroot.c` | Source of the static armhf first-boot helper `rootfs/usr/sbin/growroot`: rewrites MBR p2 to the end of the SD card, calls `BLKPG_RESIZE_PARTITION` and execs `resize2fs` to grow `/` online. Supports `--mbr-only <image> <partno>` for offline testing. |
 
 ## Build Scripts
 
@@ -94,7 +96,7 @@ The script relies on external tools and device-specific configuration. A suitabl
 
 ### `make-sd-image.sh`
 
-Creates the two-partition MBR microSD installation (`img-out/cheip-saimaa-sd.img`, default 256 MiB). LK's `fs_boot.c` only reads ext2 and looks for `boot.img` at a partition root, so p1 `/boot` is ext2 (label `SAIMAA_BOOT`, 32 MiB) holding the rootfs-mode boot image as `boot.img`; p2 `/` is ext4 (label `SAIMAA_ROOT`) populated from `rootfs/`. The script uses a deterministic MBR disk signature `0x5341494d` so p2's PARTUUID is `5341494d-02`, rebuilds both boot images, verifies both partitions with `e2fsck`/`debugfs`, and can optionally write the result to a card with `--write` (destructive). Writing an image directly to a physical device can erase existing data.
+Creates the two-partition MBR microSD installation (`img-out/cheip-saimaa-sd.img`, default 256 MiB). LK's `fs_boot.c` only reads ext2 and looks for `boot.img` at a partition root, so p1 `/boot` is ext2 (label `SAIMAA_BOOT`, 32 MiB) holding the rootfs-mode boot image as `boot.img`; p2 `/` is ext4 (label `SAIMAA_ROOT`) populated from `rootfs/`. The script uses a deterministic MBR disk signature `0x5341494d` so p2's PARTUUID is `5341494d-02`, rebuilds both boot images, verifies both partitions with `e2fsck`/`debugfs`, and can optionally write the result to a card with `--write` (destructive). The image stays 256 MiB; on first boot the bundled `growroot` + `resize2fs` expand p2 and the ext4 `/` to fill the whole card. Writing an image directly to a physical device can erase existing data.
 
 ### `unpack-bootimg.sh`
 
@@ -122,4 +124,4 @@ The repository layout is subject to change as development progresses.
 
 Directories and scripts may be reorganized, added, or removed as the port evolves.
 
-**Linux boots to userspace on the Lumia 550, the panel display/console stays up through `simpledrm`/`fbcon` on LK's relocated scan-out (with the MDSS clocks and `MDSS_GDSC` kept on), and the USB gadget (RNDIS) + telnet shell are validated on physical hardware via the ramdisk image. The two-partition microSD image (ext2 `/boot` + ext4 `/`) is generated and checked locally; booting it from a card on the phone is still pending. A mainline MDSS/DSI panel driver and the other hardware components (touch, Wi-Fi/Bluetooth, modem, audio, sensors, storage) are not yet working.**
+**Linux boots to userspace on the Lumia 550, the panel display/console stays up through `simpledrm`/`fbcon` on LK's relocated scan-out (with the MDSS clocks and `MDSS_GDSC` kept on), and the USB gadget (RNDIS) + telnet shell are validated on physical hardware via the ramdisk image. The two-partition microSD image (ext2 `/boot` + ext4 `/`, with first-boot `growroot` expansion to the full card tested offline under `qemu-arm`) is generated and checked locally; booting it from a card on the phone is still pending. A mainline MDSS/DSI panel driver and the other hardware components (touch, Wi-Fi/Bluetooth, modem, audio, sensors, storage) are not yet working.**
