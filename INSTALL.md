@@ -23,9 +23,18 @@ WCNSS subsystem with iris compatible `qcom,wcn3610`, and `rcS` loads `rpmpd`,
 firmware as `lib/firmware/wcnss.mdt` — extracted from the stock Windows image
 (the `qcwcnss8909.mbn` of the `MMO.QCWCNSS` package on the phone's SSD, which
 is NTFS-compressed; the Lumia's TrustZone only accepts firmware it trusts, so
-the community WCN3620 set was rejected with `-5`). Scanning works out of the
-box; connect with `wpa_supplicant` (alpine variant) using your SSID/PSK. The
-per-device NV calibration is not required by this firmware.
+the community WCN3620 set was rejected with `-5`). Validated on hardware:
+association with a WPA2-PSK network, a DHCP lease and internet access
+(`ping 8.8.8.8`). The chip is 2.4 GHz only — connect to a 2.4 GHz SSID (a
+5 GHz-only SSID is invisible to it). Connect with:
+
+```sh
+printf 'ctrl_interface=/var/run/wpa_supplicant\nupdate_config=1\nnetwork={\nssid="SSID"\npsk="PASSPHRASE"\n}\n' > /etc/wpa_supplicant.conf
+wpa_supplicant -Dnl80211 -i wlan0 -B -c /etc/wpa_supplicant.conf
+udhcpc -i wlan0
+```
+
+The per-device NV calibration is not required by this firmware.
 
 Two things are installed, in this order:
 

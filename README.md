@@ -49,7 +49,7 @@ Validated on physical hardware (Microsoft Lumia 550):
 - **The panel display works**: the `simple-framebuffer` node claims the MDSS clocks and `MDSS_GDSC` in the DTB, so `simpledrm`/`fbcon` keep LK's scan-out active and the console remains visible after the kernel logs. (The display is still using LK's panel/DSI setup; Linux has no mainline MDSS/DSI panel driver for the 550 yet.)
 - **The USB gadget works**: `g_ether` (RNDIS) binds to the ChipIDEA controller and the phone enumerates as `0525:a4a2 Netchip Linux-USB Ethernet/RNDIS Gadget`. The host gets a `usb0` interface; `rcS` sets `172.16.42.1/24` and starts `telnetd`.
 - **A shell is reachable**: `telnet 172.16.42.1` (login as `root` or `user`, password `root`).
-- **Wi-Fi works**: the Qualcomm WCN3610 (WCNSS/pronto subsystem) is brought up by the backported wcn36xx driver with the phone's own stock WCNSS firmware (`lib/firmware/wcnss.mdt`); `wlan0` scans real access points. Connect with `wpa_supplicant` (alpine variant).
+- **Wi-Fi works**: the Qualcomm WCN3610 (WCNSS/pronto subsystem) is brought up by the backported wcn36xx driver with the phone's own stock WCNSS firmware (`lib/firmware/wcnss.mdt`); `wlan0` associates with a WPA2 network, gets a DHCP lease and reaches the internet (validated on hardware; 2.4 GHz band only). Connect with `wpa_supplicant` (both variants).
 
 Not implemented yet / known limitations:
 
@@ -71,7 +71,7 @@ The project is currently focused on:
 - Bringing up the remaining hardware (touch, Bluetooth, modem, audio, sensors, storage) and a real MDSS/DSI panel driver.
 - Certainly futur [Nura (PostmarketOS)](https://nura.eco/), [cheip OS](https://github.com/cheipstudio-cmyk/cheip-os) and [Nuxel](https://github.com/illdynamics/nuxel) support.
 
-On physical hardware, the BootShim -> LK -> fastboot chain, the framebuffer relocation, the kernel boot to userspace, the panel display/console, the USB gadget (RNDIS), the telnet shell and the microSD card boot (including the first-boot `growroot` expansion of `/` to the whole card) are validated, and Wi-Fi (the WCN3610 on the WCNSS subsystem) scans access points with the phone's own stock firmware. The remaining drivers (touch, Bluetooth, modem, audio, sensors, storage) and a native Linux panel driver are not yet up.
+On physical hardware, the BootShim -> LK -> fastboot chain, the framebuffer relocation, the kernel boot to userspace, the panel display/console, the USB gadget (RNDIS), the telnet shell and the microSD card boot (including the first-boot `growroot` expansion of `/` to the whole card) are validated, and Wi-Fi (the WCN3610 on the WCNSS subsystem) associates with a WPA2 network, gets a DHCP lease and reaches the internet with the phone's own stock firmware. The remaining drivers (touch, Bluetooth, modem, audio, sensors, storage) and a native Linux panel driver are not yet up.
 
 ## Contributions
 
