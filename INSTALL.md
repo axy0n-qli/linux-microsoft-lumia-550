@@ -330,9 +330,9 @@ Current outputs (regenerate with `./build-img.sh`):
 
 | File | Size | SHA-256 |
 |---|---:|---|
-| `img-out/boot.img` (ramdisk) | 38,977,536 bytes | `ced874ab6cfdf6168d53885b665e647855648aa6ebf1d6d6fb7e283b7347da9a` |
+| `img-out/boot.img` (ramdisk) | 41,947,136 bytes | `957e4d40c38a4e7c231e4171b2639ae8ee96c70eb692d4222d9bdf5f04cefb26` |
 | `img-out/boot-rootfs.img` (rootfs) | 5,908,480 bytes | `f5521c1aaa277908d072cdcaba53851f5e6c8a0a14218c583dd13cffcdbe2627` |
-| `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `75402d78c81abe49d668e9a8e155d113756a7f0f7444e5172c2d5583ed091f23` |
+| `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `4b0d97b510a28929a5e4ef58be6b48d99db0a8bad46e36ac968827b777e6a84c` |
 
 (The `alpine` variant produces a different SD image hash; `boot-rootfs.img`
 depends only on the kernel/DTB, not on the rootfs variant.) Both boot images
