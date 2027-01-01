@@ -1,0 +1,11 @@
+# /etc/inittab for BusyBox init.
+# Alpine ships an openrc-based inittab, but openrc is not part of the
+# minirootfs; the Lumia 550 boot uses plain BusyBox init like rootfs/minimal.
+::sysinit:/etc/init.d/rcS
+::askfirst:/bin/sh
+
+tty0::respawn:/bin/sh
+ttyMSM0::respawn:/bin/sh -l
+
+::ctrlaltdel:/sbin/reboot
+::shutdown:/bin/umount -a -r

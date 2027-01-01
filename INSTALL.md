@@ -15,8 +15,8 @@
 > gadget + telnet shell work**: `fastboot boot img-out/boot.img` reaches the
 > BusyBox `/init`, runs `rcS`, `g_ether` (RNDIS) binds and the phone enumerates
 > as `0525:a4a2 Netchip Linux-USB Ethernet/RNDIS Gadget`; `telnet
-> 172.16.42.1` gives a root shell (`telnetd` runs `/bin/sh` directly; the root
-> account password is `root` in `/etc/shadow`). The framebuffer relocation and
+> 172.16.42.1` gives a login prompt (accounts `root` and `user`, password
+> `root`). The framebuffer relocation and
 > display are validated on hardware: LK moves the live UEFI scan-out from
 > `0x80400000` to `0x83200000`, and the DTB makes the `simple-framebuffer`
 > device claim the MDSS clocks and `MDSS_GDSC`, so `simpledrm`/`fbcon` keep the
@@ -109,8 +109,16 @@ You then have:
 ## 2. Build the boot images
 
 `./build-img.sh` builds every install artifact: both boot-container modes,
-the EFIESP payload and the two-partition SD image (section 3). Run
-`./build-img.sh boot` to build only the boot images + EFIESP payload.
+the EFIESP payload and the two-partition SD image (section 3). Run it without
+arguments for the interactive menu (rootfs variant — `minimal` or `alpine` —
+image size, build/flash choice and target device), or `./build-img.sh boot` to
+build only the boot images + EFIESP payload non-interactively.
+
+Two rootfs variants ship under `rootfs/`: `minimal` (BusyBox + `bash` +
+`neofetch`, the bring-up default) and `alpine` (Alpine Linux v3.25 armv7
+minirootfs, same kernel). Select one with `-r minimal|alpine` (or in the
+menu); both have the `root` and `user` accounts with the password `root` and
+boot with telnetd on 172.16.42.1.
 
 | Mode | Output | Purpose |
 |---|---|---|
@@ -141,7 +149,7 @@ Current outputs:
 
 | File | Size | SHA-256 |
 |---|---:|---|
-| `img-out/boot.img` (ramdisk) | 15,884,288 bytes | `76ee46afeb5a3bd893b4349992865d7adbe06fa4eff340deb0ad3b82f8a65dd9` |
+| `img-out/boot.img` (ramdisk) | 15,884,288 bytes | `9fe47b398d074d5074e4233fb4d56b0dfe41307caeab2c1c92242b53f299507a` |
 | `img-out/boot-rootfs.img` (rootfs) | 5,908,480 bytes | `8d0bcd7ad01b6af6e8f3fa2780af2004b1af6626c65a5c623814b8b4fb5cbf3d` |
 
 Both use `kernel/zImage` (5,878,272 bytes, SHA-256
@@ -149,7 +157,7 @@ Both use `kernel/zImage` (5,878,272 bytes, SHA-256
 version `6.1.0-saimaa`, bootup logo `CONFIG_LOGO` + `CONFIG_LOGO_LINUX_CLUT224`
 enabled) and the main `no-map` DTB (SHA-256
 `2462538d3caea41f26f922da6ede49d07b32564533a42bbd9be88b7dd4605c9e`).
-`rootfs/boot/zImage`, `rootfs/boot/dtbs/` and `rootfs/boot/lk/` are kept in
+`rootfs/minimal/boot/zImage`, `rootfs/minimal/boot/dtbs/` and `rootfs/minimal/boot/lk/` are kept in
 sync with `kernel/zImage`, `firmware/dts/` and `boot/`, and
 `kernel/config-microsoft-saimaa.armv7` matches the kernel build `.config`.
 Details are written to `img-out/boot-info.txt` (ramdisk) and
@@ -204,7 +212,7 @@ filesystem. To inspect either image:
 | Partition | Start | Size (defaults) | FS | Label | PARTUUID | Content |
 |---|---|---|---|---|---|---|
 | p1 `/boot` | sector 2048 (1 MiB) | 32 MiB (`BOOT_MB=32`) | **ext2** | `SAIMAA_BOOT` | `5341494d-01` | `boot.img` at partition root = rootfs-mode image (no initramfs); marked bootable |
-| p2 `/` | sector 67584 | 223 MiB initially (`SIZE_MB=256` total); **expanded on first boot to the end of the card** | **ext4** | `SAIMAA_ROOT` | `5341494d-02` | complete `rootfs/` (BusyBox + bash/neofetch, modules, `/sbin/init -> /bin/busybox`), root-owned |
+| p2 `/` | sector 67584 | 223 MiB initially (`SIZE_MB=256` total); **expanded on first boot to the end of the card** | **ext4** | `SAIMAA_ROOT` | `5341494d-02` | complete rootfs variant (`minimal`: BusyBox + bash/neofetch; `alpine`: Alpine Linux v3.25; both: modules, `/sbin/init -> /bin/busybox`, `root`/`user` accounts), root-owned |
 
 **Why `/boot` is ext2 and not FAT32:** LK's `app/aboot/fs_boot.c` has no FAT
 driver and cannot read an EFI-style FAT32 partition. It mounts **ext2**
@@ -246,7 +254,7 @@ e2fsprogs 1.47.4 with its `libext2fs`/`libe2p`/`libcom_err` libraries in
 
 > **Validated locally only:** on a copy of the image enlarged to 1 GiB,
 > `growroot --mbr-only` expanded p2 from 456,704 to 2,029,568 sectors (p1 and
-> the disk id unchanged) and `qemu-arm rootfs/usr/sbin/resize2fs` grew the
+> the disk id unchanged) and `qemu-arm rootfs/minimal/usr/sbin/resize2fs` grew the
 > ext4 filesystem from 228,352 to 1,014,784 blocks with `e2fsck -fn` clean. The
 > live `BLKPG_RESIZE_PARTITION` + online resize path has now run on the phone
 > as well (hardware-validated on the first boot of a card larger than
@@ -256,19 +264,21 @@ e2fsprogs 1.47.4 with its `libext2fs`/`libe2p`/`libcom_err` libraries in
 
 ```sh
 ./build-img.sh                     # everything -> img-out/cheip-saimaa-sd.img (+ boot images)
+./build-img.sh -r alpine           # everything with the Alpine rootfs
 SIZE_MB=512 ./build-img.sh         # larger root partition
 BOOT_MB=64 SIZE_MB=512 ./build-img.sh
 ```
 
 `./build-img.sh` builds both boot images, creates the ext2 `/boot`
 partition containing `boot-rootfs.img` renamed `boot.img`, creates the ext4
-`/` partition from `rootfs/`, checks both filesystems with `e2fsck` and
+`/` partition from the selected rootfs variant (`rootfs/<variant>/`), checks both filesystems with `e2fsck` and
 `debugfs` (including root ownership of `/etc/shadow` and the presence of
 `growroot`/`resize2fs`), and assembles the MBR image. It uses `fakeroot` to
 create root-owned files without `sudo`.
 
 Current output: `img-out/cheip-saimaa-sd.img`, 268,435,456 bytes (256 MiB),
-SHA-256 `5554130ce57152d2bf0591632895d595ef54c8b7237383c78edbd5a90c56792f`.
+SHA-256 `f64246c7c054ba4ccf1cc278cd33cf31de6dbde6e3ba04926cd8d26be53fcb02`
+(`minimal` variant; the `alpine` variant has a different p2 and image hash).
 The image size is fixed by `SIZE_MB`; writing it to a larger card does not
 enlarge the filesystem at write time — the first boot does (`growroot`), see
 above. This image is **checked locally only**: partition table, `e2fsck`,
@@ -361,7 +371,7 @@ phone can boot from the card as often as needed.
    ip a                            # find the new interface (usb0 or similar)
    sudo ip addr add 172.16.42.2/24 dev <usb-net-interface>
    sudo ip link set <usb-net-interface> up
-   telnet 172.16.42.1              # root shell, no login prompt
+   telnet 172.16.42.1              # login: root or user, password root
    ```
 
    On the phone shell, check the real card install:
@@ -652,34 +662,39 @@ boot splash stays visible, coloured diagnostic stripes appear, then kernel log
 lines are drawn through `simpledrm`/`fbcon`, and the panel stays on the console
 (the MDSS clocks and `MDSS_GDSC` are kept enabled by the simple-framebuffer
 device). The phone enumerates on USB as a RNDIS gadget (`0525:a4a2 Netchip
-Linux-USB Ethernet/RNDIS Gadget`) and `telnet 172.16.42.1` gives a root shell.
+Linux-USB Ethernet/RNDIS Gadget`) and `telnet 172.16.42.1` gives a login
+prompt (`root`/`user`, password `root`).
 
 ---
 
 ## 6. Reaching the system
 
-`rootfs/etc/init.d/rcS` mounts `/boot` read-only when the two-partition SD
-card is present, loads `g_ether`, sets `usb0` to `172.16.42.1/24` and starts
-`telnetd`. **Validated on hardware (ramdisk boot)**: the phone enumerates as a
-RNDIS gadget and a root shell is reachable.
+The rootfs `rcS` (`rootfs/<variant>/etc/init.d/rcS`) mounts `/boot` read-only
+when the two-partition SD card is present, loads `g_ether`, sets `usb0` to
+`172.16.42.1/24` and starts `telnetd` with a login prompt. **Validated on
+hardware (ramdisk boot)**: the phone enumerates as a RNDIS gadget and a shell
+is reachable.
 
 With the real SD install, `/` is the persistent ext4 p2 and `/boot` is p1
 mounted read-only. On first boot `rcS` runs `growroot` so `/` takes all the
-free space on the card. The rootfs bundles BusyBox `sh` plus Alpine armhf
-`bash` 5.3.9 (musl/readline/ncurses libraries, `/usr/bin/env`), `neofetch`,
-and `growroot`/`resize2fs` (with e2fsprogs libraries), so `bash` scripts,
-`neofetch` and online filesystem growth work from the SD root.
+free space on the card. The `minimal` rootfs bundles BusyBox `sh` plus Alpine
+armhf `bash` 5.3.9 (musl/readline/ncurses libraries, `/usr/bin/env`),
+`neofetch`, and `growroot`/`resize2fs` (with e2fsprogs libraries), so `bash`
+scripts, `neofetch` and online filesystem growth work from the SD root. The
+`alpine` rootfs is an Alpine Linux v3.25 userspace (busybox, `apk`, the same
+kernel modules and `growroot`/`resize2fs`); its busybox has no telnetd
+applet, so it ships a static busybox (`usr/lib/busybox-static`) providing
+`telnetd`.
 
 ```sh
 # host side: find the usb interface (e.g. enp0s20f0u3, usb0)
 ip a
 sudo ip addr add 172.16.42.2/24 dev <usb-net-interface>
-telnet 172.16.42.1        # direct root shell (telnetd -l /bin/sh)
+telnet 172.16.42.1        # login: root or user, password root
 ```
 
-`rcS` starts `telnetd -l /bin/sh`, so the shell is already root (no login
-prompt). The root account password is `root` (set in `rootfs/etc/shadow`) for
-programs that use `login`. `lsusb` must list
+Both accounts (`root` and `user`) have the password `root` (set in
+`rootfs/<variant>/etc/shadow`). `lsusb` must list
 `0525:a4a2 Netchip Linux-USB Ethernet/RNDIS Gadget`. The panel display stays on
 the console at the same time. The remaining console is the UART (`ttyMSM0`,
 115200n8, already on the kernel command line), not wired to a physical
@@ -829,8 +844,8 @@ BootShim prints its log, starts LK, the UEFI splash stays visible and
 `fastboot devices` lists the phone. `fastboot boot img-out/boot.img` boots the
 kernel fully to userspace — BusyBox `/init`, `rcS` — and the USB gadget (RNDIS,
 `g_ether`) enumerates as `0525:a4a2 Netchip Linux-USB Ethernet/RNDIS Gadget`;
-`telnet 172.16.42.1` gives a direct root shell (`telnetd -l /bin/sh`; root
-password is `root` in `/etc/shadow`). The framebuffer relocation (LK copies
+`telnet 172.16.42.1` gives a login prompt (accounts `root` and `user`,
+password `root`). The framebuffer relocation (LK copies
 the UEFI scan-out from `0x80400000` to the DTB-reserved `0x83200000`), the
 `simpledrm`/`fbcon` console (diagnostic stripes + kernel log lines) and the
 panel staying alive after boot are validated on hardware: the

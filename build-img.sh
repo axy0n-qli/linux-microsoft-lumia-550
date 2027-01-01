@@ -20,6 +20,18 @@
 # with the addresses LK forces (kernel 0x80008000, ramdisk 0x82000000, tags
 # 0x81E00000).
 #
+# Rootfs variants (rootfs/<variant>, selected with -r or in the menu):
+#
+#   minimal   BusyBox + bash + neofetch userspace (the default, bring-up)
+#   alpine    Alpine Linux v3.25 (armv7 minirootfs) userspace, same kernel;
+#             adds the "user" account next to root (both password "root"),
+#             the 6.1.0-saimaa modules, growroot/resize2fs and a static
+#             busybox providing telnetd (the Alpine busybox has no telnetd)
+#
+# Both variants boot with telnetd on 172.16.42.1 (login: root or user,
+# password "root") and run growroot on first boot to expand / to the whole
+# card.
+#
 # Artifacts (in img-out/ by default):
 #
 #   boot.img             ramdisk boot image: kernel + appended DTB + gzipped
@@ -44,16 +56,18 @@
 #                        Nothing here is flashed: the payload is only laid out.
 #
 # Usage:
-#   ./build-img.sh              # everything (default)
-#   ./build-img.sh boot         # boot images + EFIESP staging only
+#   ./build-img.sh              # interactive menu (variant, size, build/flash)
+#   ./build-img.sh boot         # boot images + EFIESP payload only
 #   ./build-img.sh sd           # everything, same as the default
-#   ./build-img.sh --write      # everything, then write the SD image to
-#                               # DISK=/dev/sdX (DESTRUCTIVE, asks first)
+#   ./build-img.sh -r alpine    # everything with the Alpine rootfs
+#   ./build-img.sh -r alpine -s 512 -b 64
+#   DISK=/dev/sdX ./build-img.sh --write      # build + flash (asks first)
+#   ./build-img.sh -w /dev/sdX                # same, device as argument
 #
 # Environment:
 #   OUT=dir            output directory (default: img-out)
 #   DTB=file.dtb       device tree blob (default: firmware/dts/*saimaa*.dtb,
-#                      then rootfs/boot/dtbs/, auto-detected)
+#                      then the rootfs dtbs, auto-detected)
 #   ROOT_PARTUUID=id   PARTUUID of / (default: 5341494d-02)
 #   SIZE_MB=n          SD image size in MiB (default: 256)
 #   BOOT_MB=n          /boot partition size in MiB (default: 32)
@@ -64,34 +78,151 @@
 set -eu
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
-ROOTFS="$DIR/rootfs"
 KERNEL="$DIR/kernel/zImage"
 OUT="${OUT:-$DIR/img-out}"
-ROOT_PARTUUID="${ROOT_PARTUUID:-5341494d-02}"
+ROOTFS_VARIANT="${ROOTFS_VARIANT:-}"
 SIZE_MB="${SIZE_MB:-256}"
 BOOT_MB="${BOOT_MB:-32}"
 DISK_ID_HEX="5341494d"
-SD_IMG="$OUT/cheip-saimaa-sd.img"
+ROOT_PARTUUID="${ROOT_PARTUUID:-5341494d-02}"
+VARIANTS="minimal alpine"
 
 log() { echo "build-img: $*" >&2; }
 die() { echo "build-img: error: $*" >&2; exit 1; }
 
-# --- arguments ------------------------------------------------------------------
+usage() {
+	cat >&2 <<'EOF'
+usage: ./build-img.sh [target] [options]
+
+Builds the Lumia 550 install artifacts: boot images (ramdisk + rootfs),
+the EFIESP payload (BootShim + LK) and the two-partition SD image.
+Run without arguments for the interactive menu (rootfs variant, size,
+build/flash choice and target device).
+
+Targets (positional, non-interactive):
+  boot    boot images + EFIESP payload only
+  sd      everything (same as the default)
+  all     everything (default)
+
+Options:
+  -r, --rootfs minimal|alpine   rootfs variant (default: minimal)
+  -s, --size MB                 SD image size in MiB (default: 256)
+  -b, --boot-mb MB              /boot partition size in MiB (default: 32)
+  -o, --out DIR                 output directory (default: img-out)
+  -w, --write [DEV]             build everything, then flash the SD image
+                                to DEV (asks for confirmation; DISK= works
+                                too)
+  -m, --menu                    force the interactive menu
+  -h, --help                    this help
+EOF
+}
+
+# --- arguments --------------------------------------------------------------------
+ORIG_ARGC=$#
 TARGET=all
 WRITE=0
-for arg in "$@"; do
-	case "$arg" in
-	boot|sd|all) TARGET="$arg" ;;
-	--write) WRITE=1 ;;
-	-h|--help)
-		echo "usage: ./build-img.sh [boot|sd|all] [--write]" >&2
-		echo "  builds the boot images (ramdisk + rootfs), the EFIESP payload" >&2
-		echo "  and the two-partition SD image; see the header of this script." >&2
-		exit 0
+WRITE_DEV="${DISK:-}"
+MENU=0
+while [ $# -gt 0 ]; do
+	case "$1" in
+	boot|sd|all) TARGET="$1"; shift ;;
+	-r|--rootfs) [ $# -ge 2 ] || die "$1 needs a value"; ROOTFS_VARIANT="$2"; shift 2 ;;
+	-s|--size) [ $# -ge 2 ] || die "$1 needs a value"; SIZE_MB="$2"; shift 2 ;;
+	-b|--boot-mb) [ $# -ge 2 ] || die "$1 needs a value"; BOOT_MB="$2"; shift 2 ;;
+	-o|--out) [ $# -ge 2 ] || die "$1 needs a value"; OUT="$2"; shift 2 ;;
+	-t|--target) [ $# -ge 2 ] || die "$1 needs a value"; TARGET="$2"; shift 2 ;;
+	-w|--write)
+		WRITE=1
+		case "${2:-}" in
+		'') ;;
+		-*) ;;
+		*) WRITE_DEV="$2"; shift ;;
+		esac
+		shift
 		;;
-	*) die "unknown argument '$arg' (expected boot, sd, all or --write)" ;;
+	-m|--menu) MENU=1; shift ;;
+	-h|--help) usage; exit 0 ;;
+	*) usage; die "unknown argument '$1'" ;;
 	esac
 done
+
+# --- interactive menu ---------------------------------------------------------------
+list_devices() {
+	echo "Available block devices:"
+	if command -v lsblk >/dev/null 2>&1; then
+		lsblk -dn -p -o NAME,SIZE,TYPE,MODEL 2>/dev/null |
+			awk '$3 == "disk" { print "  " $0 }'
+	else
+		for d in /sys/block/*; do
+			name="${d#/sys/block/}"
+			case "$name" in loop*|ram*|zram*|dm-*|sr*) continue ;; esac
+			sectors=$(cat "$d/size" 2>/dev/null || echo 0)
+			printf "  /dev/%s  %s MiB\n" "$name" $((sectors / 2048))
+		done
+	fi
+}
+
+run_menu() {
+	echo "=== build-img.sh : Lumia 550 image builder ==="
+	echo
+	echo "Rootfs variant:"
+	echo "  1) minimal  (BusyBox + bash + neofetch)   [default]"
+	echo "  2) alpine   (Alpine Linux v3.25 userspace)"
+	printf "Choice [1]: "
+	read -r ans
+	case "$ans" in
+	2|alpine) ROOTFS_VARIANT=alpine ;;
+	*) ROOTFS_VARIANT=minimal ;;
+	esac
+	echo
+	echo "What to build?"
+	echo "  1) everything: boot images + EFIESP payload + SD image   [default]"
+	echo "  2) boot images + EFIESP payload only (no SD image)"
+	echo "  3) everything, then flash the SD image to a card"
+	printf "Choice [1]: "
+	read -r ans
+	case "$ans" in
+	2) TARGET=boot ;;
+	3) TARGET=all; WRITE=1 ;;
+	*) TARGET=all ;;
+	esac
+	if [ "$TARGET" != boot ]; then
+		echo
+		printf "SD image size in MiB [256]: "
+		read -r ans
+		case "$ans" in
+		''|*[!0-9]*) ;;
+		*) SIZE_MB="$ans" ;;
+		esac
+		printf "/boot partition size in MiB [32]: "
+		read -r ans
+		case "$ans" in
+		''|*[!0-9]*) ;;
+		*) BOOT_MB="$ans" ;;
+		esac
+	fi
+	if [ "$WRITE" = 1 ]; then
+		echo
+		list_devices
+		printf "Device to flash (e.g. /dev/sdb): "
+		read -r ans
+		WRITE_DEV="$ans"
+	fi
+}
+
+if [ "$MENU" = 1 ] || [ "$ORIG_ARGC" -eq 0 ]; then
+	run_menu
+fi
+
+# --- validate -------------------------------------------------------------------------
+ROOTFS_VARIANT="${ROOTFS_VARIANT:-minimal}"
+case " $VARIANTS " in
+*" $ROOTFS_VARIANT "*) ;;
+*) die "unknown rootfs variant '$ROOTFS_VARIANT' (expected: $VARIANTS)" ;;
+esac
+ROOTFS="$DIR/rootfs/$ROOTFS_VARIANT"
+[ -d "$ROOTFS" ] || die "rootfs variant '$ROOTFS_VARIANT' not found ($ROOTFS)"
+SD_IMG="$OUT/cheip-saimaa-sd.img"
 
 case "$SIZE_MB" in
 ''|*[!0-9]*) die "SIZE_MB must be an integer (MiB)" ;;
@@ -104,13 +235,19 @@ ROOT_MB=$((SIZE_MB - 1 - BOOT_MB))
 [ "$ROOT_MB" -ge 64 ] || die "SIZE_MB too small: need at least 1 + BOOT_MB + 64 MiB"
 
 [ -f "$KERNEL" ] || die "kernel/zImage not found"
-[ -d "$ROOTFS" ] || die "rootfs/ not found"
-[ -x "$ROOTFS/init" ] || die "rootfs/init is not executable"
+# PID 1 entry point: a real script (minimal) or a symlink chain ending in
+# /bin/busybox (alpine: init -> sbin/init -> /bin/busybox, an absolute link
+# that only resolves inside the target rootfs, hence the -L case).
+if [ ! -x "$ROOTFS/init" ] && [ ! -L "$ROOTFS/init" ]; then
+	die "$ROOTFS/init is missing or not executable"
+fi
+[ -x "$ROOTFS/bin/busybox" ] || die "$ROOTFS/bin/busybox missing or not executable"
 MODDIR="$ROOTFS/lib/modules/$(ls "$ROOTFS/lib/modules" | head -n 1)"
-[ -d "$MODDIR" ] || die "no modules under rootfs/lib/modules"
+[ -d "$MODDIR" ] || die "no modules under $ROOTFS/lib/modules"
 for c in mkbootimg readelf python3 cpio; do
 	command -v "$c" >/dev/null || die "$c not installed"
 done
+log "rootfs variant: $ROOTFS_VARIANT ($ROOTFS)"
 
 # BootShim copies only the LOAD segment that starts at the ELF entry point, and
 # it copies p_memsz bytes from the file. A segment with p_filesz != p_memsz
@@ -134,9 +271,9 @@ check_bootshim_payload() {
 	'
 }
 
-# --- device tree ----------------------------------------------------------------
+# --- device tree ------------------------------------------------------------------------
 # Prefer a board-specific DTB (saimaa). If none is present, fall back to any
-# DTB placed in firmware/dts or rootfs/boot/dtbs (the Nokia ones are kept as
+# DTB placed in firmware/dts or the rootfs dtbs (the Nokia ones are kept as
 # reference only: the 550 will not boot with them).
 if [ -z "${DTB:-}" ]; then
 	for c in \
@@ -177,11 +314,11 @@ cat "$KERNEL" "$DTB" > "$WORK/zImage-dtb"
 
 mkdir -p "$OUT"
 
-# --- boot images ------------------------------------------------------------------
+# --- boot images ------------------------------------------------------------------------
 # build_bootimg <ramdisk|rootfs>: assemble one boot container. The ramdisk mode
-# packs rootfs/ into a gzipped newc initramfs (self-contained, bootable from
-# fastboot or SD); the rootfs mode omits it and points the kernel at the ext4
-# / partition of the SD card.
+# packs the selected rootfs/ into a gzipped newc initramfs (self-contained,
+# bootable from fastboot or SD); the rootfs mode omits it and points the kernel
+# at the ext4 / partition of the SD card.
 build_bootimg() {
 	build_mode="$1"
 	case "$build_mode" in
@@ -225,16 +362,17 @@ build_bootimg() {
 	fi
 	cat > "$info" <<EOF
 mode:     $build_mode
+variant:  $ROOTFS_VARIANT ($ROOTFS)
 chain:    UEFI -> resetphone.efi (BootShim) -> emmc_appsboot.mbn (LK) -> boot.img
 kernel:   $KERNEL + appended $DTB
 rootfs:   $rootfs_info
 cmdline:  $cmdline
 image:    $OUT/$name ($(wc -c < "$OUT/$name") bytes), LK expects the name boot.img
 EOF
-	log "wrote $OUT/$name ($build_mode mode)"
+	log "wrote $OUT/$name ($build_mode mode, $ROOTFS_VARIANT rootfs)"
 }
 
-# --- EFIESP install payload -------------------------------------------------------
+# --- EFIESP install payload ---------------------------------------------------------------
 stage_efiesp() {
 	# The UEFI runs resetphone.efi (BootShim) on volume-down; BootShim then
 	# loads emmc_appsboot.mbn from the root of the same FAT volume. Stage both
@@ -252,7 +390,7 @@ stage_efiesp() {
 	fi
 }
 
-# --- two-partition SD image ---------------------------------------------------------
+# --- two-partition SD image -------------------------------------------------------------------
 build_sd_image() {
 	for c in mke2fs sfdisk fakeroot e2fsck debugfs; do
 		command -v "$c" >/dev/null || die "$c is required (needed for the SD image)"
@@ -270,7 +408,7 @@ build_sd_image() {
 
 	# partition 2: ext4 /, populated with the complete rootfs
 	mkdir -p "$WORK/sd-root"
-	cp -a "$DIR/rootfs/." "$WORK/sd-root/"
+	cp -a "$ROOTFS/." "$WORK/sd-root/"
 	find "$WORK/sd-root" \( -name .gitkeep -o -name .gitignore \) -type f -delete
 	# /init is the PID 1 of the initramfs image; a real root uses /sbin/init
 	# (BusyBox init, which runs /etc/init.d/rcS from /etc/inittab).
@@ -322,7 +460,12 @@ EOF
 	log "root cmdline: root=PARTUUID=$ROOT_PARTUUID rootfstype=ext4 rootwait rw init=/sbin/init"
 }
 
-# --- main -----------------------------------------------------------------------------
+# --- main --------------------------------------------------------------------------------------
+if [ "$WRITE" = 1 ] && [ "$TARGET" = boot ]; then
+	log "--write needs the SD image; building everything instead of 'boot'"
+	TARGET=all
+fi
+
 case "$TARGET" in
 boot)
 	build_bootimg ramdisk
@@ -335,15 +478,18 @@ sd|all)
 	stage_efiesp
 	build_sd_image
 	;;
+*)
+	die "unknown target '$TARGET' (expected boot, sd or all)"
+	;;
 esac
 
 if [ "$WRITE" = 1 ]; then
-	[ -n "${DISK:-}" ] || die "set DISK=/dev/sdX for --write"
-	echo "This erases EVERYTHING on $DISK." >&2
+	[ -n "$WRITE_DEV" ] || die "no flash device: use --write DEV or DISK=/dev/sdX"
+	echo "This erases EVERYTHING on $WRITE_DEV." >&2
 	printf "Type the device name again to continue: " >&2
 	read -r answer
-	[ "$answer" = "$DISK" ] || { echo "cancelled" >&2; exit 1; }
-	sudo dd if="$SD_IMG" of="$DISK" bs=4M conv=fsync status=progress
+	[ "$answer" = "$WRITE_DEV" ] || { echo "cancelled" >&2; exit 1; }
+	sudo dd if="$SD_IMG" of="$WRITE_DEV" bs=4M conv=fsync status=progress
 	sync
 	log "done; put the card in the phone"
 fi
