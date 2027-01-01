@@ -94,8 +94,8 @@ This produces `img-out/boot.img`: `zImage` with the DTB appended at the end,
 the gzipped `rootfs/` as initramfs, and the addresses LK forces
 (`kernel 0x80008000`, `ramdisk 0x82000000`, `tags 0x81E00000`). `boot.img` is
 the canonical name for every test image; do not rename it, because LK looks
-for that exact name. The current image is 14,411,776 bytes (SHA-256
-`7036ae8fecf93a9a236d74d8fb39d6fc8d1594ccd6189dff516673c644634a1c`), using
+for that exact name. The current image is 15,613,952 bytes (SHA-256
+`938ffeb0044e8e3fde384ce35fdfd606915a8d8fd21334ebd32ea3c7420ee3b5`), using
 `kernel/zImage` (5,874,176 bytes, SHA-256
 `0f10cf1dc7ce3f105d50d306dba3ab84eba8cf75271063ad81096454e984e639`, kernel
 version `6.1.0-saimaa`) and the main `no-map` DTB (SHA-256
@@ -572,7 +572,9 @@ What is still missing for a usable port:
   panel driver for the Lumia 550 is not written yet.
 - The Lumia 550 panel/touchscreen controller, Wi-Fi/Bluetooth firmware and
   calibration, modem, audio, sensors and exact regulator constraints.
-- systemd is not used: the rootfs is a minimal BusyBox initramfs. A full
+- systemd is not used: the rootfs is a minimal BusyBox + `bash` initramfs
+  (`bash` and its musl/readline/ncurses libraries are bundled so bash scripts
+  such as `neofetch` run). A full
   systemd rootfs would require a real filesystem on eMMC/SD (a possible later
   step).
 

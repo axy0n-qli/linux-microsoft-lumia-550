@@ -56,7 +56,7 @@ Not validated yet / known issues:
 
 Build note (reproducibility): the kernel and the rootfs modules must share the same vermagic. `scripts/setlocalversion` appends a `+` to the version when HEAD is not on an exact git tag, which broke every `modprobe` (kernel `6.1.0-saimaa+` vs modules `6.1.0-saimaa`) — this was what kept the USB gadget from enumerating. The kernel tree is anchored with an annotated tag (`saimaa-base`) so the version is a clean `6.1.0-saimaa`, matching the modules.
 
-Design note: the rootfs is a minimal BusyBox initramfs (booted by LK), not systemd. systemd does not run from an initramfs and would require a full root filesystem on eMMC/SD; that is a possible later step, but BusyBox + `rcS` + telnet is enough for bring-up.
+Design note: the rootfs is a minimal BusyBox + `bash` initramfs (booted by LK), not systemd. `bash` (with its musl/readline/ncurses libraries) and `neofetch` are included. systemd does not run from an initramfs and would require a full root filesystem on eMMC/SD; that is a possible later step, but BusyBox + `rcS` + telnet is enough for bring-up.
 
 The project is currently focused on:
 

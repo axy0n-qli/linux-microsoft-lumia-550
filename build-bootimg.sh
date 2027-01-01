@@ -161,7 +161,7 @@ fi
 cat > "$OUT/boot-info.txt" <<EOF
 chain:    UEFI -> resetphone.efi (BootShim) -> emmc_appsboot.mbn (LK) -> boot.img
 kernel:   $KERNEL + appended $DTB
-rootfs:   $ROOTFS (BusyBox + modules, initramfs)
+rootfs:   $ROOTFS (BusyBox + bash, modules, initramfs)
 cmdline:  $CMDLINE
 boot.img: $OUT/$NAME ($(wc -c < "$OUT/$NAME") bytes), load it from ext2 or fastboot
 efiesp:   $EFIESP_INFO
