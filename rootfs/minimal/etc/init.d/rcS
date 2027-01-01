@@ -44,7 +44,7 @@ fi
 # /lib/modules/$(uname -r)/modules.dep, so unmet dependencies fail quietly.
 for m in qcom_glink qcom_glink_smem qcom_smd_rpm qcom_glink_rpm \
 	 qcom_pil_info qcom_common qcom_q6v5 qcom_sysmon qmi_helpers \
-	 mdt_loader; do
+	 mdt_loader qcom_wcnss_pil wcn36xx; do
 	modprobe "$m" 2>/dev/null
 done
 

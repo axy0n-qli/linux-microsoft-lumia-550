@@ -195,3 +195,21 @@
 		regulator-max-microvolt = <2700000>;
 	};
 };
+
+/* Wi-Fi: Qualcomm WCN3610 (2.4 GHz WLAN/BT) on the WCNSS/pronto subsystem.
+ *
+ * The base msm8909 dtsi defines the whole subtree: the "pronto" remoteproc
+ * (reg CCU/DXE/PMU + the wcnss_mem/mba_mem reserved regions), the iris RF
+ * child node and the wcnss-wlan node that the wcn36xx driver binds to;
+ * qcom-msm8909-pm8909.dtsi already supplies the iris regulators (pm8909
+ * l5/l7/l9/l10) and the &smd_rpm_regulators block above sets their voltages.
+ * Enable the subsystem and select the WCN3610 (the kernel needs the
+ * qcom,wcn3610 support added to wcn36xx and qcom_wcnss_iris).
+ */
+&wcnss {
+	status = "okay";
+
+	iris {
+		compatible = "qcom,wcn3610";
+	};
+};

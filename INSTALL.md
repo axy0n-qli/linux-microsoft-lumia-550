@@ -15,6 +15,15 @@ of `/` to the whole card, the RNDIS USB gadget and the telnet login
 (`root`/`user`, password `root`). The card-less ramdisk path (`fastboot boot
 img-out/boot.img`) is validated too.
 
+**Wi-Fi (bring-up, not yet hardware-validated):** the Lumia 550 uses a
+Qualcomm WCN3610 2.4 GHz WLAN/BT combo on the WCNSS/pronto subsystem. The
+kernel carries backported WCN3610 support (wcn36xx + qcom_wcnss_iris), the
+DTB enables the WCNSS subsystem with iris compatible `qcom,wcn3610`, and the
+alpine rootfs ships `wpa_supplicant`/`wpa_cli` plus a first WCNSS firmware
+set (`lib/firmware/wcnss.*`, `lib/firmware/wlan/prima/`). Testing on the
+phone is the next step; the firmware and the per-device NV calibration
+should ultimately come from the phone's own eMMC.
+
 Two things are installed, in this order:
 
 1. **the bootloader on the phone** — one time (section 2): BootShim + LK on
@@ -321,16 +330,17 @@ Current outputs (regenerate with `./build-img.sh`):
 
 | File | Size | SHA-256 |
 |---|---:|---|
-| `img-out/boot.img` (ramdisk) | 15,884,288 bytes | `732ba31836b355f5b182aa86e2bc425a7d932a4cb7ed4de9d00d7deb97c25cc9` |
-| `img-out/boot-rootfs.img` (rootfs) | 5,908,480 bytes | `8d0bcd7ad01b6af6e8f3fa2780af2004b1af6626c65a5c623814b8b4fb5cbf3d` |
-| `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `4df4e643ad59d7627a9b7951f042533e2a81efde857c155369dd9c9aa0d48c3a` |
+| `img-out/boot.img` (ramdisk) | 37,244,928 bytes | `c10f21089e1f1b214ab4afc8e994ae2833437f75e1c333fcacac486b350439a0` |
+| `img-out/boot-rootfs.img` (rootfs) | 5,908,480 bytes | `f5521c1aaa277908d072cdcaba53851f5e6c8a0a14218c583dd13cffcdbe2627` |
+| `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `3899fa6bf2f8fb148876aee945b3a51bfe7760d93827fb12a23a5b0d3f83c1b3` |
 
 (The `alpine` variant produces a different SD image hash; `boot-rootfs.img`
 depends only on the kernel/DTB, not on the rootfs variant.) Both boot images
 use `kernel/zImage` (5,878,272 bytes, SHA-256
-`7ad724c155cc62a0d778aaf704e0794e9612bf8f2bb2102c7cc6ccfce68719c1`, kernel
+`4c5e3b756637d1cf3dea4032a6c36ee5e232f279dcf263341bc7edbd53e3b271`, kernel
 version `6.1.0-saimaa`, bootup logo enabled) and the `no-map` DTB (SHA-256
-`2462538d3caea41f26f922da6ede49d07b32564533a42bbd9be88b7dd4605c9e`).
+`0eab82ec2edea4e653fda998efed891d6517da0a972bddc676c74e26f46eff0e`, Wi-Fi
+WCNSS subsystem enabled).
 
 `boot.img` uses the Android boot-image **format**, but the phone is not
 Android: this is simply the container LK parses. Do **not** try to mount it;
@@ -640,6 +650,12 @@ the panel console, the RNDIS gadget and the telnet login.
 
 What is still missing for a usable port:
 
+- **Wi-Fi**: bring-up in progress — kernel (wcn36xx WCN3610 backport), DTB
+  (WCNSS subsystem + `qcom,wcn3610` iris) and an initial firmware set are in
+  place; hardware testing is pending. The WCNSS firmware and the per-device
+  NV calibration (`WCNSS_qcom_wlan_nv.bin`) should ultimately be extracted
+  from the phone's own eMMC (NON-HLOS/modem partition); the shipped set is a
+  community WCN3620 one (same chip family).
 - **Native display driver**: the display still uses the scan-out and panel/DSI
   init performed by LK/UEFI, kept alive by `simpledrm`; a mainline MDSS/DSI
   panel driver for the Lumia 550 is not written yet.

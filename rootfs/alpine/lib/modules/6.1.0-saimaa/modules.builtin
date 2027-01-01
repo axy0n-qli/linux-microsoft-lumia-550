@@ -121,6 +121,7 @@ kernel/drivers/clk/qcom/gcc-mdm9615.ko
 kernel/drivers/clk/qcom/gcc-msm8909.ko
 kernel/drivers/clk/qcom/gcc-msm8960.ko
 kernel/drivers/clk/qcom/gcc-msm8974.ko
+kernel/drivers/clk/qcom/a53-pll.ko
 kernel/drivers/clk/qcom/a7-pll.ko
 kernel/drivers/clk/qcom/clk-rpm.ko
 kernel/drivers/clk/qcom/clk-smd-rpm.ko
