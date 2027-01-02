@@ -1,0 +1,12 @@
+[Unit]
+Description=Lumia 550: USB Ethernet gadget (RNDIS) on usb0
+After=systemd-modules-load.service systemd-udevd.service
+Wants=systemd-modules-load.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/saimaa-usb
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,45 @@
+#!/bin/sh
+# Lumia 550: bring up the USB Ethernet gadget (RNDIS on usb0).
+#
+# On a freshly flashed phone there is no other access path than the
+# panel, so this script also reports its status on the console: read
+# the "saimaa-usb:" lines on the screen to see what happened.
+
+log() { echo "saimaa-usb: $*" > /dev/console 2>/dev/null; }
+
+# Wait for the USB device controller (UDC) to show up (max ~30 s).
+i=0
+while [ -z "$(ls /sys/class/udc/ 2>/dev/null)" ]; do
+	i=$((i + 1))
+	if [ "$i" -gt 60 ]; then
+		log "FAIL: no UDC in /sys/class/udc after 30 s"
+		exit 1
+	fi
+	sleep 0.5
+done
+log "UDC present: $(ls /sys/class/udc/)"
+
+# (Re)load the RNDIS gadget. A reload also retries the bind when an
+# earlier load left the gadget unbound.
+modprobe -r g_ether 2>/dev/null
+if ! modprobe g_ether; then
+	log "FAIL: modprobe g_ether failed"
+	exit 1
+fi
+
+# Wait for usb0 to appear (max ~20 s).
+i=0
+while [ ! -e /sys/class/net/usb0 ]; do
+	i=$((i + 1))
+	if [ "$i" -gt 40 ]; then
+		log "FAIL: usb0 did not appear (gadget not bound?)"
+		exit 1
+	fi
+	sleep 0.5
+done
+
+ip link set usb0 up 2>/dev/null
+ip addr add 172.16.42.1/24 dev usb0 2>/dev/null
+
+log "OK: usb0 up at 172.16.42.1 (ssh root@172.16.42.1)"
+exit 0

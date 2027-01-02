@@ -387,7 +387,7 @@ Current outputs (regenerate with `./build-img.sh`):
 | `img-out/boot.img` (ramdisk) | 43,917,312 bytes | `6923380f9f2a90bfaf24df0aabcd8cfb1b2f331a95a79d94a9c9ae718db558f7` |
 | `img-out/boot-rootfs.img` (rootfs) | 6,027,264 bytes | `92e34429280df81cf7b390dc803d926e20e76e0794ebe60d045684533060e3e9` |
 | `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `4ee850fd300a67f73ffcb4e15e7b26670350969a92ffff183b237a22fd80912b` |
-| `img-out/saimaa-sd-nuxel.img` ([nuxel](https://github.com/illdynamics/nuxel)) | 1,073,741,824 bytes | `e8b813b14723f7402b442dff79e0ed97d61bf0eb32ff6c036732726890a5da4d` |
+| `img-out/saimaa-sd-nuxel.img` ([nuxel](https://github.com/illdynamics/nuxel)) | 1,073,741,824 bytes | `09d5f6dab59d048b93f27ba7afa1815cce2ddc9b17c3d75063b02de741e17a22` |
 
 (The `alpine` variant produces a different SD image hash; `boot-rootfs.img`
 depends only on the kernel/DTB, not on the rootfs variant.) Both boot images
