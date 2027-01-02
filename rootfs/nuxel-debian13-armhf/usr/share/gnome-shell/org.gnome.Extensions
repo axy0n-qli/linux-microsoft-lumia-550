@@ -1,0 +1,10 @@
+import {programInvocationName, programArgs} from 'system';
+
+imports.package.init({
+    name: 'gnome-shell',
+    version: '48.7',
+    prefix: '/usr',
+    libdir: '/usr/lib',
+});
+const {main} = await import(`${imports.package.moduledir}/main.js`);
+await main([programInvocationName, ...programArgs]);

@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/lib
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/arm-linux-gnueabihf/libgck-2.so.2.4.0
+/usr/share
+/usr/share/doc
+/usr/share/doc/libgck-2-2
+/usr/share/doc/libgck-2-2/changelog.Debian.gz
+/usr/share/doc/libgck-2-2/copyright
+/usr/lib/arm-linux-gnueabihf/libgck-2.so.2

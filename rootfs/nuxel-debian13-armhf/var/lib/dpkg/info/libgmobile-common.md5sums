@@ -1,0 +1,5 @@
+930a78833678fa010a5789fd4cd13b1c  usr/lib/udev/hwdb.d/61-gmobile-wakeup.hwdb
+f597338ba535ec7d0ba00b3dc7aaa1e9  usr/lib/udev/rules.d/61-gmobile.rules
+eaf1dc9f9f99071de8ba2a6279eef2b0  usr/share/doc/libgmobile-common/changelog.Debian.gz
+fd632281f6f5b087555dbece6a132920  usr/share/doc/libgmobile-common/copyright
+1b2714246578c99b295fe3fd3266d6ff  usr/share/man/man5/gmobile.udev.5.gz

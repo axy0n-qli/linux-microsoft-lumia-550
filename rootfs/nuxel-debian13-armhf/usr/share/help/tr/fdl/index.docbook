@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<!--
+     The GNU Free Documentation License 1.1 in DocBook
+     Markup by Eric Baudais <baudais@okstate.edu>
+     Maintained by the GNOME Documentation Project
+     http://developer.gnome.org/projects/gdp
+     Version: 1.0.1
+     Last Modified: Dec 16, 2000
+-->
+<article id="index" lang="tr">
+   <articleinfo>
+    <title>GNU Özgür Belgelendirme Lisansı</title>
+      <releaseinfo>Sürüm 1.1, Mart 2000</releaseinfo>
+      
+      <copyright><year>2000</year><holder>Free Software Foundation, Inc.</holder></copyright>
+
+      <author><surname>Özgür Yazılım Vakfı</surname></author>
+
+      <publisher role="maintainer">
+        <publishername>GNOME Belgelendirme Projesi</publishername>
+      </publisher>
+
+      <revhistory>
+        <revision><revnumber>1.1</revnumber> <date>2000-03</date></revision>
+      </revhistory>
+      
+      <legalnotice id="legalnotice">
+	<para><address>Free Software Foundation, Inc. 
+             <street>51 Franklin Street, Fifth Floor</street>, 
+             <city>Boston</city>, 
+             <state>MA</state> <postcode>02110-1301</postcode>
+	    <country>USA</country></address>. Bu lisans belgesinin tam kopyasının herkes tarafından koplayalanması ve dağıtımı serbest olup, değiştirilmesi yasaktır.</para>
+      </legalnotice>
+
+      <abstract role="description"><para>İşbu lisansın amacı bir kılavuzu, kaynak kitabı ya da yazılı diğer belgeleri <quote>özgür</quote> kılmak; yani herkesin bu belgeleri değiştirerek ya da değştirmeden, ticari ya da gayri ticari amaçlarla kopyalama ya da yeniden dağıtma özgürlüğünü garanti altına almaktır. İkinci olarak, işbu lisans yazar ve yayımcının çalışmalarından dolayı takdir görürken başkası tarafından yapılan değişikliklerden sorumlu tutulmamalarını sağlamayı hedefler.</para></abstract>
+    </articleinfo>
+      
+
+  <sect1 id="fdl-preamble" label="0">
+    <title>GİRİŞ</title>
+    <para>İşbu lisansın amacı bir kılavuzu, kaynak kitabı ya da yazılı diğer belgeleri <quote>özgür</quote> kılmak; yani herkesin bu belgeleri değiştirerek ya da değştirmeden, ticari ya da gayri ticari amaçlarla kopyalama ya da yeniden dağıtma özgürlüğünü garanti altına almaktır. İkinci olarak, işbu lisans yazar ve yayımcının çalışmalarından dolayı takdir görürken başkası tarafından yapılan değişikliklerden sorumlu tutulmamalarını sağlamayı hedefler.</para>
+    
+    <para>İşbu lisans <quote>telif müsadeli</quote> olup, bu belgeden türetilen çalışmaların da aynı şeklide özgür olması anlamına gelir. Özgür yazılım için tasarlanmış telif müsadeli GNU Genel Kamu Lisansı’nı tamamlar niteliktedir.</para>
+    
+    <para>İşbu lisansı özgür yazılım ürünleri için hazırlanan kılavuzlarda kullanmak için tasarladık; çü­nkü özgür yazılım özgür belgelendirmeye gerek duyar: bir özgür program, yazılımın sahip olduğu özgürlükleri içeren kılavuzları beraberinde getirmelidir. Ancak işbu lisans, yazılım kılavuzlarıyla sınırlı değildir; konusuna ya da basılı olup olmadığına bakılmaksızın her türlü metinsel çalışma için kullanılabilir. İşbu lisansın özellikle açıklama ya da kaynak amacıyla hazırlanan çalışmalar için kullanılması önerilir.</para>
+  </sect1>
+  <sect1 id="fdl-section1" label="1">
+    <title>UYGULANABİLİRLİK VE TANIMLAMALAR</title>
+    <para id="fdl-document">İşbu lisans; telif hakkı sahibi tarafından bu lisansın hükümleri uyarınca dağıtılabileceği belirtilen bir uyarı içeren kılavuz ya da diğer çalışmalara uygulanır. Aşağıda belirtilen <quote>Belge</quote> kavramı bu kılavuz ya da çalışmaları kasteder. Kamuoyundaki herkes lisans sahibidir ve bu lisans sahiplerine işbu belgede <quote>siz</quote> olarak hitap edilecektir.</para>
+    
+    <para id="fdl-modified">Belgenin <quote>Değiştirilmiş Sürümü</quote>; ya tam kopyasını ya da yapılan değişikliklerle ve/veya başka bir dile yapılan çevirisiye birlikte, belgeyi ya da bir parçasını içeren çalışmadır.</para>
+	
+    <para id="fdl-secondary"><quote>İkincil Kısım</quote>; özellikle <link linkend="fdl-document">Belgenin</link> yazarının ya da yayıncının belge konusuyla (ya da ilgili konularla) ilişkisinden bahseden ya da belgenin konusuyla doğrudan ilgili olmayan bir içeriğe sahip, belgenin eki ya da ön bölümleri adı verilen kısımları kasteder. (Örneğin, eğer belge bir matematik kitabının bir parçasıysa, İkincil Kısım matematikle ilgili bir açıklama içermeyebilir.) Bahsedilen ilişki, konuyla ya da benzer hususlarla ilgili tarihsel bir mesele, ya da yasal, ticari, felsefi, etnik ya da politik duruşa dair bir mesele olabilir.</para>
+
+    <para id="fdl-invariant"><quote>Değişmeyen Kısımlar</quote>; <link linkend="fdl-document">Belgenin</link> işbu lisans altında yayımlandığını belirten uyarıda değişmeyen kısımlar olarak başlıkları tayin edilen bazı <link linkend="fdl-secondary">İkincil Kısımları</link> kasteder.</para>
+    
+    <para id="fdl-cover-texts"><quote>Kapak Metinleri</quote>, <link linkend="fdl-document">Belgenin</link> işbu lisans altında çıkarıldığını belirten uyarıda Ön Kapak Yazıları ya da Arka Kapak Yazıları olarak sıralanan, metnin bazı kısa paragraflardır.</para>
+	
+    <para id="fdl-transparent">Metnin <quote>Transparan</quote> kopyaları; makine tarafından okunabilir, açıklamaları genel kamuya açık, içeriği genel metin düzenleyiciler ya da (piksellerle oluşturulmuş resimler için) genel boyama programları ya da ( çizimler için) yaygın çizim düzenleyiciler tarafından doğrudan ve açıkça görüntülenebilir ve düzenlenebilir biçimde sunulan; metin formatlayıcılar için girdi olarak ya da otomatik çeviri bakımından metin formatlayıcılar için çeşitli biçimlerde girdiler olarak uygun kopyadır. Biçimlendirmesi okuycular tarafından daha sonra yapılacak değişiklikleri bozmak ya da engellemek için tasarlanmış başka <quote>Transparan</quote> biçimlerde yapıldıysa, bunlar <quote>Transparan</quote> sayılmaz. <quote>Transparan</quote> olmayan kopyalara <quote>Opak</quote> denir.</para>
+    
+    <para>Transparan kopyalar için uygun örnekler arasında düz, biçimlendirmesiz ASCII, Textinfo veri formatı, LaTeX veri formatı, ya da kamuya açık DTD kullanan SGML veya XML, insan eliyle düzeltmeye elverişli tasarlanmış standatlara uygun temel HTML sayılabilir. Opak biçimlere örnekler arasında PostScript, PDF, sadece patentli kelime işlemciler tarafından okunup düzenlenebilen patentli biçimler, DTD’nin ve/veya işleme araçlarının genelde uygun bulunmadığı SGML ya da XML, ve sadece çıktı amaçlı bazı kelime işlemciler tarafından üretilen makine tarafından oluşturulmuş HTML bulunur.</para>
+    
+    <para id="fdl-title-page"><quote>Baş Sayfa</quote>, basılı bir kitap için baştaki sayfa ve işbu lisansın baş sayfada görünmesini zorunlu kıldığı materyali okunaklı bir şekilde içermesi için gereken sonraki sayfalardır.Bir baş sayfası olmayan biçimlerdeki çalışmalar için <quote>Baş Sayfa</quote>, metin gövdesinden önce çalışmanın başlığının yanında en göze çarpan metindir.</para>
+  </sect1>
+    
+  <sect1 id="fdl-section2" label="2">
+    <title>BİREBİR KOPYALAMAK</title>
+    <para>İşbu lisansın, telif hakkı uyarılarının ve lisansın <link linkend="fdl-document">Belgeye</link> uygulandığını belirten lisans uyarılarının sonraki kopyalarda yer alması şartıyla; ve ayrıca işbu lisansın koşulları üzerine başka koşullar eklememeniz koşuluyla; belgeyi her ortamda ticari ya da gayriticari olarak birebir kopyalayabilir ve dağıtabilirsiniz. Kopyaladığınız ya da dağıtımını yaptığınız belgelerin okunmasını ya da daha sonra kopyalanmasını engelleyecek ya da denetleyecek teknik önlemlere başvuramazsınız. Ancak, kopyaların karşılığında ücret kabul edebilirsiniz. Yeterince çok sayıda kopya dağıtırsanız, <link linkend="fdl-section3">Bölüm 3</link>′te yer alan koşullara uymanız gerekir.</para>
+    
+    <para>Bunun yanında yukarıda belirtilen koşullar dahilinde kopyaları ödünç verebilir, kamuya açık olarak gösterebilirsiniz.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section3" label="3">
+    <title>ADETLE KOPYALAMAK</title>
+    <para>Eğer <link linkend="fdl-document">Belgenin</link> basılı kopyalarını 100 adetten fazla yayımlarsanız ve belgenin lisans uyarısı <link linkend="fdl-cover-texts">Kapak Metinleri</link> gerektiriyorsa, tüm bu kapak metinlerini açıkça ve okunaklı olarak taşıyan kapakları kopyalara iliştirmeniz gerekir; ön kapakta ön kapak metinleri, arka kapakta arka kapak metinleri olacak şekilde düzenlenmelidir. Her iki kapak da sizin yayıcı olduğunuza dair açık ve okunaklı bir ibare içermelidir. Ön kapak başlığın tüm kelimelerini aynı ölçüde göze çarpan ve görünen şekilde içermelidir. Kapaklara ilaveten diğer materyalleri de ekleyebilirsiniz. Kopyalarda değişiklik yapmak kapaklarla sınırlı olup, <link linkend="fdl-document">Belge</link> başlığının tamamını içerdikleri ve şartları yerine getirdikleri sürece bu kopyalar diğer açılardan birebir kopya sayılırlar.</para>
+    
+    <para>Eğer herbir kapak için gerek görülen metinler okunaklı bir şekilde yerleştirmek için fazlaysa, ilk baştakileri mevcut kapağa (kabul edilebilir ölçüde sığacak şekilde) iliştirdikten sonra geri kalanı devamındaki yakın sayfalara yerleştirmelisiniz.</para>
+    
+    <para>Eğer <link linkend="fdl-document">Belgenin</link> <link linkend="fdl-transparent">Opak</link> kopyalarını 100 adetten fazla yayımlarsanız ya da dağıtırsanız, herbir opak kopyayla birlikte makine tarafından okunabilir bir <link linkend="fdl-transparent">Transparan</link> kopya iliştirmeli ya da fazladan eklenmiş bir materyal içermeyen, genel ağ kullanıcısının kamu standartı ağ protokolleri kullanarak, anonim olarak ve ücret ödemeden indirmeye yetkisinin olduğu bir transparan kopyanın bulunduğu kamuya açık bilgisayar ağı konumunu opak kopyada belirtmelisiniz. Eğer ikinci koşulu uyguladıysanız; opak kopyaları çok adette dağıtmaya başlarken transparan kopyanın belirtilen konumda en azından opak kopyayı (doğrudan ya da aracılarınız veya bayiler yoluyla) dağıtmanızdan bir yıl sonra da ulaşılabilirliğinden emin olmak adına dikkatli adımlar atmalısınız.</para>
+    
+    <para>Fazla adette yeniden dağıtım yapmadan önce <link linkend="fdl-document">Belgenin</link> güncel halini size sağlayabilme fırsatı vermek adına belgenin yazarlarıyla iletişime geçmeniz zorunlu olmamakla birlikte önerilir.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section4" label="4">
+    <title>DEĞİŞİKLİKLER</title>
+    <para>Kesinlikle işbu lisans altında yayımlamak koşuluyla, <link linkend="fdl-document">Belgenin</link> yerini doldurabilecek <link linkend="fdl-modified">Değiştirilmiş Sürümleri</link>, dağıtımı ve değiştirilmesi için gereken lisansı kopyaya sahip olacaklara vererek yukarıda bölüm <link linkend="fdl-section2">2</link> ve <link linkend="fdl-section3">3</link>′teki koşullar altında kopyalayabilir ya da dağıtabilirsiniz. Buna ek olarak, aşağıdaki koşullar değiştirilmiş sürüm için yerine getirmek zorundasınız:</para>
+    
+    <itemizedlist mark="upper-alpha">
+      <listitem>
+	  <para><link linkend="fdl-title-page">Baş Sayfada</link> (ya da varsa kapaklarda) <link linkend="fdl-document">Belgeden</link> ve önceki diğer sürümlerden (eğer mevcutlarsa belgenin Geçmiş kısmında listelenmelidirler) farklı bir başlık kullanmalısınız. Eğer özgün metnin yayımcısı size bu hakkı tanıyorsa önceki sürümlerin başlığını aynen muhafaza edebilirsiniz.</para>
+      </listitem>
+      
+      <listitem>
+	  <para><link linkend="fdl-title-page">Baş Sayfada</link>, <link linkend="fdl-modified">Değiştirilmiş Sürümdeki</link> değişikliklerin yazılmasından sorumlu bir ya da daha fazla kişi veya kuruluşun adını, <link linkend="fdl-document">Belgenin</link> esas yazarlarından en az beşinin (beşten az kişiyse hepsinin) de isminin yer alacağı şekilde yazarlar olarak listeleyiniz.</para>
+      </listitem>
+      
+      <listitem>
+	  <para><link linkend="fdl-modified">Değiştirilmiş Sürümün</link> yayımcısının adını yayımcı olarak <link linkend="fdl-title-page">Baş Sayfada</link> belirtiniz.</para>
+      </listitem>
+      
+      <listitem>
+	  <para><link linkend="fdl-document">Belgenin</link> tüm lisans uyarılarını muhafaza ediniz.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Diğer lisans uyarılarını takip eden sayfalara yaptığınız değişiklikler için de uygun lisans uyarıları ekleyiniz.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Lisans uyarılarının hemen ardından, işbu lisans gereğince kamuya <link linkend="fdl-modified">Değiştirilmiş Sürümün</link> kullanım hakkını verdiğinize dair aşağıdaki ekte gösterildiği şekilde bir uyarı ekleyiniz.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Değiştirilmiş Sürümün lisans uyarısında, <link linkend="fdl-document">belgenin</link> lisans uyarısında sunulan <link linkend="fdl-invariant">Değişmeyen Kısımların</link> tam listesini ve gerekli <link linkend="fdl-cover-texts">Kapak Metinlerini</link> koruyunuz.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>İşbu Lisansın değiştrilmemiş bir kopyasını ekleyiniz.</para>
+      </listitem>
+      
+      <listitem>
+	  <para><quote>Geçmiş</quote> olarak adlandırılan kısmı ve başlığını muhafaza ediniz, ve bu kısma en azından <link linkend="fdl-modified">Değiştirilmiş Sürümün</link> başlığını, yılını, yeni yazarları ve yayımcısını belirten bir maddeyi <link linkend="fdl-title-page">Baş Sayfada</link> sunulduğu gibi ekleyiniz. Eğer <link linkend="fdl-document">Belgede</link> <quote>Geçmiş</quote> adında bir kısım yer almıyorsa, baş sayfada yer aldığı gibi belgenin başlığı, yılı, yazarları ve yayımcısı bilgilerini içerecek şekilde böyle bir kısım oluşturunuz, daha sonra önceki cümlede belirtildiği üzere Değiştirilmiş Sürüm bilgisini ekleyiniz.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Eğer mevcutsa <link linkend="fdl-document">Belgenin</link> içinde <link linkend="fdl-transparent">Transparan</link> kopyasına kamu tarafından erişim sağlanan ağ konumunu muhafaza ediniz, ve aynı şekilde belgenin dayandığı önceki sürümlere erişim sağlayan ağ konumlarını da muhafaza ediniz. Bu bilgiler <quote>Geçmiş</quote> kısmında konumlandırılmış olabilir. Belgenin kendisinden en az dört yıl önce yayımlanmış ya da sürümün yayımcısı tarafından izin verilmiş bir çalışmanın ağ konumunu çıkarabilirsiniz.</para>
+      </listitem>
+      
+      <listitem>
+	  <para><quote>Referanslar</quote> ya da <quote>İthaflar</quote> olarak adlandırılan kısımda, ilgili kısmın başlığını koruyunuz, ve bahsi geçen kısımda verilen her bir katkı sağlayan referansın ve/veya ithafın içeriğini ve niteliğini koruyunuz.</para>
+      </listitem>
+      
+      <listitem>
+	  <para><link linkend="fdl-document">Belgenin</link> tüm <link linkend="fdl-invariant">Değişmeyen Kısımlarını</link> başlık ve metinleri değişmeden muhafaza ediniz. Bölüm numaraları veya eşdeğerleri bölüm başlığının birer parçası olarak kabul edilmezler.</para>
+      </listitem>
+      
+      <listitem>
+	  <para><quote>Onaylar</quote> adında bir kısım yer alıyorsa bu kısmı siliniz. Böyle bir kısım <link linkend="fdl-modified">Değiştirilmiş Sürümlerde</link> yer almayabilir.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Var olan bir kısmı <quote>Onaylar</quote> olarak yeniden adlandırmayınız, ya da herhangi bir <link linkend="fdl-invariant">Değişmeyen Kısmın</link> ismiyle çakıştırmayınız.</para>
+      </listitem>
+    </itemizedlist>
+    
+    <para>Eğer <link linkend="fdl-modified">Değiştirilmiş Sürüm</link> <link linkend="fdl-secondary">İkincil Kısımlar</link> olarak nitelendirilen ve belgeden kopyalanmış herhangi bir materyal içermeyen yeni ön bölüm kısımları ve ekler içeriyorsa, bu kısımların bir kısmını ya da tümünü sabit olarak tanımlama seçeneğiniz mevcuttur. Bunu yapmak için, Değiştrilmiş Sürümün lisans uyarısının <link linkend="fdl-invariant">Değişmeyen Kısımlar</link> listesine başlıklarını ekleyiniz. Bu başlıklar diğer herhangi bölüm başlıklarından farklı olmalıdır.</para>
+    
+    <para><link linkend="fdl-modified">Değiştirimiş Sürümünüzün</link> çeşitli kısımlarından onaylar dışında bir şey içermediği takdirde, <quote>Onaylar</quote> başlıklı bir kısım ekleyebilirsiniz; örneğin emsal değerlendirme ya da metnin bir kuruluş tarafından bir standardın yetkili açıklaması olarak kabul edilme açıklamalarıysa yukarıdaki durum uygulanır.</para>
+    
+    <para><link linkend="fdl-cover-texts">Ön Kapak Metni</link> olarak en fazla beş kelimelik, <link linkend="fdl-cover-texts">Arka Kapak Metni</link> olarak da en fazla 25 kelimelik birer metni <link linkend="fdl-modified">Değiştirilmiş Sürümdeki</link> <link linkend="fdl-cover-texts">Başlık Metinleri</link> listesinin sonuna ekleyebilirsiniz. Ön Kapak Metni ve arka kapak metni olarak sadece birer metin yapılan sözleşmelere göre eklenebilir. Eğer <link linkend="fdl-document">Belge</link> aynı kapak için daha önce tarafınızdan ya da adına icraatte bulunduğunuz kuruluş tarafından sözleşme gereği eklenmiş bir kapak metni içeriyorsa, bir başkasını ekleyemezsiniz; ancak bir öncekini ekleyen yayımcının açıkça izin vermesi durumunda yenisiyle değiştirebilirsiniz.</para>
+    
+    <para><link linkend="fdl-document">Belgenin</link> yazar(lar)ı ve yayımcı(lar)ı işbu lisans uyarınca herhangi bir <link linkend="fdl-modified">Değiştirilmiş Sürüm</link> üzerinde onaylarını kanıtlamak ya da ifade etmek amacıyla isimlerinin reklam amaçlı kullanılmasına izin vermezler.</para>
+  </sect1>
+    
+  <sect1 id="fdl-section5" label="5">
+    <title>BELGELERİ BİRLEŞTİRME</title>
+    <para>Değiştirilmiş Sürümler için yukarıda <link linkend="fdl-section4">Bölüm 4</link>′te belirlenen koşullar uyarınca, tüm özgün <link linkend="fdl-document">belgelerin</link> <link linkend="fdl-invariant">Değişmeyen Kısımlarınının</link> birleşimini değiştirmeden eklemeniz ve lisans uyarısında birleştirilmiş çalışmanızın değişmeyen kısımları olarak listelemeniz koşuluyla, belgenizi bu lisansla piyasaya sunulmuş diğer belgelerle birleştirebilirsiniz.</para>
+    
+    <para>Birleştirilmiş çalışmanın bu lisansın sadece bir kopyasını içermesi yeterlidir, birden çok eşdeğer <link linkend="fdl-invariant">Değişmeyen Kısım</link> yerine sadece bir değişmeyen kısım konulabilir. Eğer aynı isimde fakat farklı içerikte birden fazla değişmeyen kısım varsa, bu şekildeki kısımların herbirine, sonuna eklemek suretiyle parantez içinde kendine özgü bir başlık, özgün yazarının ismini ya da biliniyorsa o kısmın yayımcısını, veya kendine özgü bir numara ekleyiniz. Aynı düzenlemeyi birleştirilmiş çalışmanın lisans uyarısındaki değişmeyen kısımlar listesindeki kısım başlıklarında da yapınız.</para>
+    
+    <para>Birleştirilmiş çalışmada, çeşitli özgün metinlerde <quote>Geçmiş</quote> olarak adlandırılmış kısımları tek bir <quote>Geçmiş</quote> başlıklı kısımda toplamalısınız; <quote>Refeanslar</quote> adlı kısımları ve <quote>İthaflar</quote> adlı kısımları da aynı şekilde birleştiriniz. <quote>Onaylar</quote> adı verilen tüm kısımları silmelisiniz.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section6" label="6">
+    <title>BELGELERİN DERLEMESİ</title>
+    <para>İşbu lisansın diğer her hususta herbir <link linkend="fdl-document">Belge</link> için birebir kopyalama koşullarını yerine getirdiğiniz sürece, belgeyi bu lisans altında piyasaya sürülen diğer belgelerle birlikte derleyebilir,ve işbu lisansın çeşitli belgelerdeki kişisel kopyalarını derlemede yer alan bir kopyayla değiştirebilirsiniz.</para>
+    
+    <para>İşbu lisansın bir kopyasını çıkarılmış belgeye iliştirmeniz ve belgenin birebir kopyalarında diğer tüm hususlarda işbu lisansı takip etmeniz koşuluyla; böyle bir derlemeden tek bir belgeyi çıkarabilir, işbu lisans altında bireysel olarak dağıtabilirsiniz.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section7" label="7">
+    <title>BAĞIMSIZ ÇALIŞMALARLA BİRLEŞTİRME</title>
+    <para>Bir <link linkend="fdl-document">belgenin</link> ya da türevlerinin depolama birimi ya da dağıtım ortamında diğer ayrı ve bağımsız belge ya da çalışmalarla derlemesi, derleme için bir derleme lisansı öne sürülmediği sürece bir bütün olarak belgenin <link linkend="fdl-modified">Değiştirilmiş Sürümü</link> sayılmaz. Bu tür derlemelere <quote>birleşim</quote> adı verilir ve belgelerle bu şekilde derlenen diğer bağımsız çalışmalara bu özelliklerinden dolayı eğer kendileri de belgenin bir türevi değillerse işbu lisans uygulanmaz. Eğer <link linkend="fdl-section3">Bölüm 3</link>′ün gerekliliği olan <link linkend="fdl-cover-texts">Kapak Metni</link> belgenin bahsi geçen kopyalarına uygulanabilir nitelikteyse, ve eğer belge birleşimin toplamının çeğreğinden daha az ise, belgenin kapak metni sadece birleşimin içindeki belgeyi çevreleyen kapaklarda yer alabilir. Aksi halde birleşimin tamamını çevreleyen kapaklarda bulunmalıdır.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section8" label="8">
+    <title>ÇEVİRİ</title>
+    <para>Çeviri bir tür değişiklik olarak kabul edilir, bu sebeple <link linkend="fdl-document">Belgenin</link> çevirisini <link linkend="fdl-section4">Bölüm 4</link>′te yer alan koşullar altında dağıtabilirsiniz. <link linkend="fdl-invariant">Değişmeyen Kısımları</link> çevirilerle değiştirirken telif hakkı sahibinin izni gerekmektedir, ancak Değişmeyen kısımların bazılarının ya da hepsinin çevirilerini özgün sürümleriyle birlikte ekleyebilirsiniz. İşbu lisansın İngilizce sürümünü de dahil etmeniz koşuluyla lisansın bir çevirisini ekleyebilirsiniz. İşbu lisansın özgün metniyle çevirisi arasında bir uyuşmazlık olması durumunda, özgün İngilizce metin geçerli olacaktır.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section9" label="9">
+    <title>İPTAL</title>
+    <para>İşbu lisans altında açıkça izin verildiği durumlar dışında <link linkend="fdl-document">belgeyi</link> kopyalayamaz, değiştiremez, dağıtamaz, belgeye alt lisans bağlayamazsınız. Belgeyi kopyalama, değiştirme, alt lisanslama ya da dağıtma girişimi hükümsüz olup, işbu lisans altındaki her türlü hakkınızı kendiliğinden sonlandırır. Ancak, işbu lisans altında sizden kopyaları alan, ya da hakları edinen tarafların, bu tür taraflar uygunluğunu koruduğu sürece, lisansları sonlandırılmaz.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section10" label="10">
+    <title>İŞBU LİSANSIN İLERİDE DEĞİŞTİRİLMESİ</title>
+    <para><ulink type="http" url="http://www.gnu.org/fsf/fsf.html">Özgür Yazılım Vakfı</ulink>, dönem dönem GNU Özgür Belgelendirme Lisansı’nın yeni, düzenlenmiş bir sürümünü yayımlayabilir. Bu yeni sürümler şimdiki sürümlerle aynı ruhu taşıyor olup, yeni sorun ve endişeleri ele alışı bakımından farklılık gösterebilir. Bakınız <ulink type="http" url="http://www.gnu.org/copyleft">http://www.gnu.org/copyleft/</ulink>.</para>
+    
+    <para>İşbu lisansın her bir sürümüne ayırt edici bir sürüm numarası verilir. Eğer <link linkend="fdl-document">Belge</link> GNU Özgür Belgelendirme Lisansı’nın bazı numaralı sürümlerinin ya da <quote>daha sonraki herhangi bir sürümün</quote> ona uygulandığını belirtiyorsa, bahsi geçen numaralı sürümün ya da Özgür Yazılım Vakfı tarafından yayımlanan daha sonraki bir (taslak olmayan) sürümün hükümlerini ve koşullarını kabul etme seçeneğiniz mevcuttur. Eğer belge bir sürüm numarası belirtmiyorsa, Özgür Yazılım Vakfı tarafından yayımlanan (taslak olmayan) sürümlerden herhangi birini seçebilirsiniz.</para>
+  </sect1>
+
+  <sect1 id="fdl-using" label="none">
+    <title>Ek: Bu lisansı belgeleriniz için nasıl kullanırsınız?</title>
+    <para>Bu lisansı yazdığınız bir belgede kullanmak için, belgeye lisansın bir kopyasını iliştirin ve aşağıda yer alan telif hakkı ve lisans uyarılarını baş sayfanın hemen ardına ekleyin:</para>
+    
+    <blockquote>
+      <para>Copyright © YIL ADINIZ.</para>
+      <para>Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.1 or any later version published by the Free Software Foundation; with the <link linkend="fdl-invariant">Invariant Sections</link> being LIST THEIR TITLES, with the <link linkend="fdl-cover-texts">Front-Cover Texts</link> being LIST, and with the <link linkend="fdl-cover-texts">Back-Cover Texts</link> being LIST. A copy of the license is included in the section entitled <quote>GNU Free Documentation License</quote>.</para>
+    </blockquote>
+      
+    <para>Eğer <link linkend="fdl-invariant">Değişmeyen Kısımlar</link> bölümünüz yoksa, sabit olmayanları yazmak yerine <quote>Değişmeyen Kısım olmaksızın</quote> yazınız. Eğer <link linkend="fdl-cover-texts">Ön Kapak Metniniz</link> yoksa, <quote>Ön Kapak Metinleri LİSTELENMİŞTİR</quote> yerine <quote>Ön Kapak Metinleri Olmaksızın</quote> yazınız; aynı şekilde <link linkend="fdl-cover-texts">Arka Kapak Metinleri</link> için de böyle bir bilgilendirme yazınız.</para>
+    
+    <para>Eğer belgeniz anlaşılması zor program kodu örnekleri içeriyorsa, özgür yazılımda kullanılmalarına izin verebilmek adına aynı doğrultudaki örnekleri kendi seçeceğiniz bir özgür yazılım lisansıyla, örneğin <ulink type="http" url="http://www.gnu.org/copyleft/gpl.html">GNU Genel Kamu Lisansı</ulink>’yla çıkarmanızı öneririz.</para>
+  </sect1>
+</article>

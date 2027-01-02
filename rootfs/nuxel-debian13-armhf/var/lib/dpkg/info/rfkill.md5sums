@@ -1,0 +1,7 @@
+b11e606784e106b6b79bee91e2996d40  usr/sbin/rfkill
+1f43ee82d16eece18cbee2caabdc4d55  usr/share/bash-completion/completions/rfkill
+1e30d61b028710436ab4de578d40b422  usr/share/doc/rfkill/NEWS.Debian.gz
+3464eda0583a2b30facbc768d4bee9b6  usr/share/doc/rfkill/changelog.Debian.gz
+0a5d976f1a8794ba41174c80bfd047d5  usr/share/doc/rfkill/changelog.gz
+e2343d5239d28086275d9d5375c5a66f  usr/share/doc/rfkill/copyright
+66b11bf88a860fc1d3ddf1ddc4fc3950  usr/share/man/man8/rfkill.8.gz

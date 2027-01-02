@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/lib
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/arm-linux-gnueabihf/libssh2.so.1.0.1
+/usr/share
+/usr/share/doc
+/usr/share/doc/libssh2-1t64
+/usr/share/doc/libssh2-1t64/AUTHORS
+/usr/share/doc/libssh2-1t64/RELEASE-NOTES.gz
+/usr/share/doc/libssh2-1t64/changelog.Debian.gz
+/usr/share/doc/libssh2-1t64/changelog.gz
+/usr/share/doc/libssh2-1t64/copyright
+/usr/lib/arm-linux-gnueabihf/libssh2.so.1

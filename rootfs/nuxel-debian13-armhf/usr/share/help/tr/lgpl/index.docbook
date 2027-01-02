@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<!-- 
+     The GNU Public License 2 in DocBook
+     Markup by Eric Baudais <baudais@okstate.edu>
+     Maintained by the GNOME Documentation Project
+     http://developer.gnome.org/projects/gdp
+     Version: 1.0.1
+     Last Modified: Feb. 5, 2001
+-->
+<article id="index" lang="tr">
+    <articleinfo>
+      <title>GNU Kısıtlı Genel Kamu Lisansı</title>
+      <copyright><year>2000</year> <holder>Free Software Foundation, Inc.</holder></copyright>
+      <author><surname>Özgür Yazılım Vakfı</surname></author>
+      <publisher role="maintainer">
+        <publishername>GNOME Belgelendirme Projesi</publishername>
+      </publisher>
+      <revhistory>
+        <revision><revnumber>2.1</revnumber> <date>1999-02</date></revision>
+      </revhistory>
+      <legalnotice id="gpl-legalnotice">
+	<para><address>Free Software Foundation, Inc. 
+	    <street>51 Franklin Street, Fifth Floor</street>, 
+	    <city>Boston</city>, 
+	    <state>MA</state> <postcode>02110-1301</postcode>
+	    <country>USA</country>
+	  </address>.</para>
+	<para>Bu lisans belgesinin tam kopyasının herkes tarafından koplayalanması ve dağıtımı serbest olup, değiştirilmesi yasaktır.</para>
+      </legalnotice>
+      <releaseinfo>Sürüm 2.1, Şubat 1999</releaseinfo>
+    <abstract role="description"><para>Pek çok yazılımın lisansı, bu ürünlerin paylaşımını ve ürünleri değiştirme özgürlüğünü önleyecek şekilde tasarlanmıştır. Buna karşın, GNU Genel Kamu Lisansları bir özgür yazılımı paylaşma ve değiştirme özgürlüğünü güvence altına alırlar; böylece tüm kullanıcılar için özgür yazılım (free software*) özelliğini koruduğunu garanti altına alır.</para></abstract>
+
+  
+    <othercredit class="translator">
+      <personname>
+        <firstname>Sabri Ünal</firstname>
+      </personname>
+      <email>libreajans@gmail.com</email>
+    </othercredit>
+    <copyright>
+      
+        <year>2019</year>
+      
+      <holder>Sabri Ünal</holder>
+    </copyright>
+  </articleinfo>
+
+  <sect1 id="preamble" label="none">
+    <title>Giriş</title>
+    
+    <para>Pek çok yazılımın lisansı, bu ürünlerin paylaşımını ve ürünleri değiştirme özgürlüğünü önleyecek şekilde tasarlanmıştır. Buna karşın, GNU Genel Kamu Lisansları bir özgür yazılımı paylaşma ve değiştirme özgürlüğünü güvence altına alırlar; böylece tüm kullanıcılar için özgür yazılım (free software*) özelliğini koruduğunu garanti altına alır.</para>
+
+    <para>Özgür yazılım kavramında vurgulanmak istenen bedava olması değil, özgürlüktür. Genel Kamu Lisanslarımız, özgür yazılımın kopyalarını dağıtma (ve isterseniz bu hizmet için ücretlendirme) özgürlüğünüzü; bu yazılımların kaynak kodlarına erişiminizi ya da isterseniz size sunulmasını, yazılımı değiştirebilmenizi ya da parçalarını yeni özgür yazılımlarda kullanmanızı, ve bu eylemleri gerçekleştirebileceğinizden haberdar olmanızı garanti altına almak için tasarlanmıştır.</para>
+
+    <para>İşbu lisans, GNU Kısıtlı Genel Kamu Lİsansı, Özgür Yazılım Vakfı’nın ve lisansı kullanmaya karar veren diğer tüm yazarların özel olarak tasarlanmış yazılım paketlerine (genellikle kütüphanelere) uygulanır. Siz de kullanabilirsiniz, fakat aşağıdaki açıklamalar doğrultusunda işbu lisansı mı yoksa olağan Genel Kamu Lisansını mı kullanmanın özel bir durum için daha iyi bir yöntem olacağını dikkatlice düşünmenizi öneririz.</para>
+
+    <para>Özgür yazılım kavramında vurgulanmak istenen bedava olması değil, kullanım özgürlüğüdür. Genel Kamu Lisanslarımız, özgür yazılımın kopyalarını dağıtma (ve isterseniz bu hizmet için ücretlendirme) özgürlüğünüzü; bu yazılımların kaynak kodlarına erişiminizi ya da isterseniz size sunulmasını, yazılımı değiştirebilmenizi ya da parçalarını yeni özgür yazılımlarda kullanmanızı, ve bu eylemleri gerçekleştirebileceğinizden haberdar olmanızı garanti altına almak için tasarlanmıştır.</para>
+
+    <para>Haklarınızı korumak için, sizi bu haklardan mahrum edecek ve bu haklardan vazgeçmenizi isteyecek kişileri engellemek için bazı kısıtlamalar koymak zorundayız. Bu nedenle, yazılımın kopyalarını dağıttığınız ya da yazılımı değiştirdiğinizde bazı sorumluluklar üstlenirsiniz: Diğerlerinin özgürlüğüne saygı göstermekle yükümlüsünüz.</para>
+
+    <para>Örneğin, böyle bir kütühanenin kopyalarını ücretli ya da ücretsiz dağıttığınızda, size verdiğimiz özgürlükleri bir sonraki alıcılara da devretmek zorundasınız. Onların da bu yazılımların kaynak kodlarına erişimini ya da isterlerse kaynak kodların onlara sunulmasını taahhüt etmek zorundasınız. Eğer diğer kodu kütüphaneye bağlarsanız, alıcılara nesne dosyalarının tamamını sağlamak zorundasınız, böylece onlar da değişiklik yapıp yeniden derlediklerinde tekrar kütüphaneye bağlayabilirler. Ayrıca bu şartları haklarını bilmeleri açısından onlara göstermelisiniz.</para>
+
+    <para>Haklarınızı iki adımda koruyoruz: (1) yazılımı telif hakkıyla koruyan, (2) yazılımı çoğaltmanız, dağıtımını yapmanız ve/veya değiştirmeniz için yasal hak tanıyan bu lisansı size sunuyoruz.</para>
+
+    <para>Her bir dağıtımcıyı korumak adına, bu özgür kütüphane için garanti olmadığının açıkça anlaşılmasını isteriz. Ayrıca eğer kütüphane başkası tarafından değiştirilmiş ve dağıtılmışsa, alıcılar ellerindeki ürünün özgün sürüm olmadığını bilmelidirler; böylece diğerleri tarafından oluşturulan bir sorun asıl yazarın saygınlığına yansımayacaktır.</para>
+
+    <para>Son olarak, yazılım patentleri her özgür program için sürekli olarak bir tehdit oluşturmaktadır. Bir şirketin bir patent sahibinden kısıtlayıcı bir lisans temin ederek özgür bir programın kullanıcılarını etkin bir şekilde kısıtlayamamasını temenni ediyoruz. Dolayısıyla, bir kütüphane sürümü için alınan patent lisansının işbu lisansta belirtilen özgürlüklerin tamamına uygun olması konusunda diretiyoruz.</para>
+
+    <para>Bazı kütüphnelerin de içinde bulunduğu pek çok GNU yazılımı, olağan GNU Genel Kamu Lisansının kapsamı altındadır. İşbu lisans, GNU Kısıtlı Genel Kamu Lisansı, belirli bazı kütüphanelere uygulanmakta olup, olağan Genel Kamu Lisansı’ndan oldukça farklıdır. İşbu lisansı, bazı kütüphanelerin özgür olmayan programlara bağlanabilmelerine izni vermek amacıyla kullanıyoruz.</para>
+
+    <para>Bir program bir kütüphaneyle statik olarak ya da paylaşılan bir kütüphane kullanılarak bağlandığında, bu ikilinin birleşiminden hukuki anlamda özgün kütüphanenin bir türevi, birleştirilmiş çalışma şeklinde bahsedilir. Olağan Genel Kamu Lisansı dolayısıyla sadece birleşimin tamamı özgürlük ölçütlerine uyduğu takdirde böyle bir bağlantıya izin verir. Kısıtlı Genel Kamu Lisansı kütüphanenin diğer kodla bağlanması için daha esnek ölçütlere izin verir.</para>
+
+    <para>İşbu lisansa <quote>Kısıtlı</quote> Genel Kamu Lisansı diyoruz, çünkü kullanıcının özgürlüğünü korumak için olağan Genel Kamu Lisansı’ndan daha az hüküm içeriyor. Ayrıca diğer yazılım geliştiricilere özgür olmayan programlarla rekabet konusunda daha az fayda sağlar. Bu aleyhte durumlar, bizim pek çok kütüphane için olağan Genel Kamu Lisansı’nı kullanmamızın sebebidir. Ancak, Kısıtlı lisans bazı özel durumlar için fayda sağlar.</para>
+
+    <para>Örneğin, bazı nadir durumlarda, bazı kütüphanelerin mümkün olan en yaygın şekilde kullanılmasına teşvik etme ihtiyacı duyulabilir, böylece kütüphane genel geçer bir standart haline gelir. Bunu başarabilmek için, özgür olmayan programların bu kütüphaneleri kullanmasına izin verilmelidir. Daha sık karşılaşılan bir durumda ise, özgür bir kütüphane yaygınca kullanılan özgür olmayan bir programa aynı şeyi uygulayabilir. Bu gibi durumlarda, özgür kütüphaneyi sadece özgür yazılımda kullanmakla kısıtlamak az kazançlı bir durumdur.</para>
+
+    <para>Diğer durumlarda, özgür olmayan programlarda belirli kütüphanelerin kullanımına izin vermek büyük bir özgür yazılım birliğini çok sayıda kişi tarafından kullanılmasını sağlar. Örneğin, GNU C Kütüphanesi’nin özgür olmayan programlarca kullanımına izin vermek, çok daha fazla kişi tarafından GNU işletim sisteminin ve değişik bir biçimi olan GNU/Linux işletim sisteminin kullanılmasını sağlıyor.</para>
+
+    <para>Her ne kadar Kısıtlı Genel Kamu Lisansı kullanıcıların özgürlüğünü daha az korusa da, kütüphanenin bağlantılı olduğu programın kullanıcısının, kütüphanenin değiştirilmiş sürümünü kullanarak programı çalıştımak için gereken araçlara ve özgürlüğe sahip olduğunu güvence altına alır.</para>
+
+    <para>Çoğaltma, dağıtma ve değiştirme durumları için kesin hükümler ve koşullar aşağıda belirtilmiştir. <quote>Kütüphaneye dayalı çalışma</quote> ile <quote>kütüphaneyi kullanan çalışma</quote> arasındaki farka dikkat ediniz. İlk ifadedeki çalışma kütüphaneden gelen kodları içerirken, sonraki ifadede çalışmanın çalışabilmesi için kütüphaneyle bağlanmış olması gerekir.</para>
+
+  </sect1>
+
+  <sect1 id="terms" label="none">
+    <title>KOPYALAMAK; DAĞITMAK VE DEĞİŞTİRMEK İÇİN HÜKÜMLER VE KOŞULLAR</title>
+
+    <sect2 id="sect0" label="0">
+      <title>Bölüm 0</title>
+      <para>İşbu lisans sözleşmesi, telif hakkı sahibi veya yetkili diğer taraflarca işbu Kısıtlı Genel Kamu Lisansı (<quote>lisans</quote> olarak anılır) hükümleri altında dağıtılabileceğini belirten bir uyarı içeren her türlü yazılım kütüphanelerine ve diğer programlara uygulanır. Her bir lisans sahibi <quote>siz</quote> şeklinde anılacaktır.</para>
+
+      <para>Bir <quote>kütüphane</quote>, yazılım işlevlerinin ve/veya verilerinin, çalıştırılabilir programlar elde etmek için (bir kısmı bu işlev ve verilerin bazılarını kullanan) uygulama programlarıyla uygun şekilde bağlantılandırılacak şekilde hazırlanan bir derlemesidir.</para>
+
+      <para>Aşağıda bahsedilen <quote>Kütüphane</quote> işbu hükümler altında dağıtılan bu gibi yazılım kütüphanesi veya çalışmayı kasteder. <quote>Kütüphanye dayalı çalışma</quote>, telif hakkı yasası uyarınca bir kütüphane veya türevi bir çalışmadır: Başka bir deyişle kütüphaneyi veya bir kısmını, tam suretiyle ya da değişiklikler ve/ veya başka bir dile çevrilen halini içeren bir çalışmadır. (Bundan sonra çeviri, kısıtlama olmaksızın <quote>değişiklik</quote> terimine dahil edilecektir)</para>	
+
+      <para>Bir çalışmanın <quote>kaynak kodu</quote>, çalışmanın değişiklik yapılması için tercih edilen biçimidir. Bir kütüphane için, kaynak kodun tamamı demek, içerdiği tüm modüllerin kaynak kodları, buna ilaveten bağlantılı her türlü arayüz tanım dosyaları, ve ayrıca kütüphanenin derlemesi ve kurulumunu denetlemede kullanılan betiklerdir.</para>
+
+      <para>Kopyalama, dağıtma ya da değiştirme dışındaki eylemler işbu lisansa dahil değildir; kapsamın dışında kalır. Bir programı kütüphane kullanarak çalıştırma eylemi kısıtlanmamıştır, ve programın çıktısı ancak içeriğiyle kütüphaneye dayalı bir çalışma oluşturuyorsa dahil edilir. (yazmak için kullanılan araçta kütüphanenin kullanımından bağımsız olarak) Bunun doğruluğu kütüphanenin ne yaptığına ve kütüphaneyi kullanan programın ne yaptığına bağlı olarak değişir.</para>
+
+    </sect2>
+
+    <sect2 id="sect1" label="1">
+      <title>Bölüm 1</title>
+      <para>Her kopyada uygun bir telif hakkı uyarısı ve hakkından vazgeçenleri açıkça ve gereğine uygun yayımlamanız, işbu lisanstan bahseden tüm uyarıları ve bir teminat bulunmadığına dair tüm uyarıları aynen korumanız ve tüm alıcılara kütüphaneyle birlikte bu lisansın bir kopyasını verdiğiniz sürece, kütüphanenin kaynak kodunun tamamının birebir kopyalarını devraldığınız haliyle her ortamda kopyalayabilir ve dağıtabilirsiniz.</para>
+      
+      <para>Fiziksel olarak taşıdığınız kopyalara ücretlendirme uygulayabilir ya da bu kopyaları ücretsiz dağıtabilirsiniz; isterseniz ücret karşılığında teminat güvencesi sunabilirsiniz.</para>
+    </sect2>
+
+    <sect2 id="sect2" label="2">
+      <title>Bölüm 2</title>
+      <para>Kütüphanenin kopya ya da kopyalarını ya da bir kısmını, dolayısıyla kütüphane baz alınarak oluşturulmuş ürünleri değiştirebilir; aşağıdaki koşulları yerine getirdiğiniz takdirde <link linkend="sect1">Bölüm 1</link>′deki hükümlere bağlı olarak bu gibi değişiklikleri veya çalışmayı kopyalayabilir veya dağıtabilirsiniz:</para>
+
+    </sect2>
+
+    <sect2 id="sect3" label="3">
+      <title>Bölüm 3</title>
+
+      <para>İşbu lisans yerine olağan GNU Genel Kamu Lisansı’nın hükümlerini uygulayabilirsiniz. Bunun için işbu lisansa atıfta bulunan tüm uyarıları değiştirmelisiniz, böylece işbu lisans yerine olağan GNU Genel Kamu Lisansı Sürüm 2′ye atıfta bulunurlar. (Eğer olağan GNU Genel Kamu Lisansı’nın 2′inci sürümünden daha yeni bir sürüm varsa, isterseniz Sürüm 2 yerine o sürümü belirtebilirsiniz) Uyarılarda bunun dışında bir değişiklik yapmayınız.</para>
+
+      <para>Verilen bir kopyada böyle bir değişiklik yapıldığında, bu değişiklik o kopya için geri döndürülemez olur, ayrıca olağan GNU Genel Kamu Lisansı o kopyanın tüm alt bölümlerine ve kopyadan yapılan bütün türev çalışmalara uygulanır.</para>
+      
+      <para>Bu seçenek kütüphanenin kodlarının bir kısmını kütüphane olmayan bir programın içine kopyalamak istediğinizde kullanışlıdır.</para>
+    </sect2>
+
+    <sect2 id="sect4" label="4">
+      <title>Bölüm 4</title>
+      
+      <para>Kütüphaneyi (ya da <link linkend="sect2">Bölüm 2</link>′de belirtildiği gibi bu kütüphanenin bir parçasını veya türevini) yukarıda geçen <link linkend="sect1">1</link> ve <link linkend="sect2">2</link>nci bölümlerdeki hükümlere bağlı olarak; yazılım aktarmak için kullanılan bir ortamda yukarıdaki bölüm <link linkend="sect1">1</link> ve <link linkend="sect2">2</link>′nin hükümlerine uygun olarak dağıtılması gereken, makine tarafından okunabilen ilgili kaynak kodun tamamını yanına eklediğiniz takdirde nesne kodu biçiminde ya da çalıştırılabilir biçimde kopyalayabilir veya dağıtabilirsiniz.</para>
+
+      <para>Eğer nesne kodunun dağıtımı belirlenen bir yerden kopyalara erişim sunma şeklinde yapılıyorsa, her ne kadar üçüncü taraflar nesne koduyla birlikte kaynak kodunu da kopyalamaya mecur olmasa da, aynı yerden kaynak kodu kopyalamak için de aynı erişimi sunmak kaynak kodun dağıtılması gerekliliğini yerine getirir.</para>
+
+    </sect2>
+
+    <sect2 id="sect5" label="5">
+      <title>Bölüm 5</title>
+
+      <para>Kütüphanenin herhangi bir parçasının türevini içermeyen fakat kütüphaneyle derlenerek veya bağlanarak çalışacak şekilde tasarlanan bir program, <quote>kütüphaneyi kullanan çalışma</quote> şeklinde adlandırılır. Böyle bir çalışma diğerlerinden sıyrılarak kütüphanenin bir türevi değildir, dolayısıyla işbu lisansın kapsamı dışında kalır.</para>
+
+      <para>Ancak, <quote>kütüphaneyi kullanan çalışmayı</quote> kütüphaneyle bağlamak, <quote>kütüphaneyi kullanan bir çalışma</quote> yerine kütüphanenin türevi olan çalıştırılabilir bir program yaratır ( çünkü kütüphanenin kısımlarını içermektedir). Çalıştırılabilir program dolayısıyla işbu lisans altına girer. <link linkend="sect6">Bölüm 6</link> bu tür programların nasıl dağıtılacağı konusunda hükümler içermektedir.</para>
+
+      <para><quote>Kütüphaneyi kullanan çalışma</quote> kütüphanenin bir parçası olan başlık dosyasından bir materyal kullandığında, çalışma için nesne kodu, her ne kadar kanak kod için geçerli olmasa da, kütüphanenin türev çalışması olabilir. Bu durumun doğruluğu özellikle, eğer kütüphane olmadan çalışma bağlanabiliyorsa veya çalışmanın kendisi bir kütüphaneyse önemlidir. Durumun doğruluğu için bir sınır kanunlar tarafından açıkça belirlenmemiştir.</para>
+
+      <para>Eğer böyle bir nesne dosyası sadece sayısal değişkenler, veri yapısı tasarımları ve erişimciler, küçük makrolar ve küçük satır içi fonksiyonları (on satır ya da daha az) kullanıyorsa, kanunen türev bir çalışma olup olmadığına bakılmaksızın nesne dosyasının kullanımı sınırlandırılmaz. (Nesne kodunu ve kütüphanenin kısımlarını içeren çalıştırılabilir programlar hala <link linkend="sect6">Bölüm 6</link> kapsamındadır.)</para>
+
+      <para>Ayrıca, eğer çalışma kütüphanenin bir türeviyse, <link linkend="sect6">Bölüm 6</link>′nın hükümleri altında çalışmanın nesne kodunu dağıtabilirsiniz. Bu çalışmayı içeren çalıştırılabilir her program, kütüphaneye doğrudan bağlanıyor olsun ya da olmasın <link linkend="sect6">Bölüm 6</link>′nın hükümleri kapsamına girer.</para>
+    </sect2>
+
+    <sect2 id="sect6" label="6">
+      <title>Bölüm 6</title>
+
+      <para>Yukarıdaki bölümlerin yanında özel bir durum olarak, <quote>kütüphaneyi kullanan çalışmayı</quote> kütüphanenin parçalarını içeren bir çalışma elde etmek için kütüphaneyle birleştirebilir ya da kütüphaneye bağlayabilir; bu çalışmayı, kullanıcının kendi kullanımı için çalışmayı değiştirmeye ve bu tür değişikliklerde hata ayıklamak için tersine mühendislik işlemlerine izin vermek koşuluyla, istediğiniz hükümler altında dağıtabilirsiniz.</para>
+
+      <para>Kütüphanenin kullanıldığı ve kütüphane ve kütüphanenin kullanımının işbu lisans altında yer aldığı çalışmanın her bir kopyasına göze çarpan bir uyarı koymalısınız. İşbu lisansın bir kopyasını sağlamalısınız. Çalıştırılması sırasında bir çalışma telif hakkı uyarıları gösteriyorsa, aralarına kütüphane için bir telif hakkı iliştirmeli, kullanıcıya yönelik bir referans olarak işbu lisansın bir kopyasını da iliştirmelisiniz. Ayrıca, aşağıda belirtilen hususlardan birini de yapmanız gerekir: <orderedlist numeration="loweralpha">
+	  <listitem>
+	    <para id="sect6a">Çalışmada (yukarıdaki Bölüm <link linkend="sect1">1</link> ve <link linkend="sect2">2</link> uyarınca dağıtılması gereken) kullanılan tüm değişiklikler de dahil olmak üzere kütüphane için makine tarafından okunabilen ilgili kaynak kodun tamamını çalışmaya iliştirin; ayrıca eğer çalışma kütüphaneyle bağlanmış çalıştırılabilir bir çalışmaysa, makine tarafından okunabilen <quote>kütüphaneyi kullanan çalışmanın</quote> tamamını nesne kodu ve/veya kaynak kodu olarak iliştirin, böylece kullanıcılar kütüphaneyi değiştirebilir ve değiştirilen kütüphaneyi içeren çalıştrılabilir değştirilmiş bir program üretmek adına yeniden bağlayabilirler. ( Buradan kütüphanedeki tanımlama dosyalarının içeriğini değiştiren kullanıcının değiştirilmiş tanımlamaları kullanmak için uygulamayı yeniden derleyebilmesine gerek duyulmayacağı anlaşılıyor.)</para>
+	  </listitem>
+	  <listitem>
+	    <para>Kütüphaneyle bağlamak için paylaşılan uygun bir kütüphane düzeneği kullanın. Uygun kütüphane düzeneği 1) kullanım esnasında çalıştırılabilir programın içinden kütüphane fonksiyonlarını kopyalamak yerine kullanıcının kendi bilgisayar sisteminde var olan kütüphane kopyasını kullanan, ve 2) değiştirilmiş sürüm çalışmanın birlikte yapıldığı sürümle arayüz uyumlu olduğu sürece, kullanıcı bir adet yüklediği takdirde kütüphanenin değiştirilmiş sürümüyle düzgün çalışacak düzenektir.</para>
+	  </listitem>
+	  <listitem>
+	    <para>Çalışmaya, yukarıdaki <link linkend="sect6a">6a alt bölümünde</link> belirtilen materyalleri aynı kullanıcıya vermek için, en az üç yıl geçerli ve dağıtımı yapmak için gereken miktarı aşmayacak bir ücret karşılığında yazılı bir teklif iliştiriniz.</para>
+	  </listitem>
+	  <listitem>
+	    <para>Eğer çalışmanın dağıtımı belirlenen bir yerden kopyalanmasını önermek şeklinde gerçekleştiriliyorsa, aynı yerden yukarıda bahsedilen materyalleri kopyalamak için aynı şekilde erişim teklif ediniz.</para>
+	  </listitem>
+	  <listitem>
+	    <para>Kullanıcının bu materyallerin bir kopyasını aldığını veya bu kullanıcıya zaten bir kopya gönderdiğinizi doğrulayın.</para>
+	  </listitem>
+	</orderedlist></para>
+
+	<para>Çalıştırılabilir bir program için, “kütüphaneyi kullanan çalışma” olarak gereken biçim, yeniden bir çalıştırılabilir program üretmek için gereken her türlü veri ve yardımcı programı içermelidir. Ancak, özel bir istisna olarak, dağıtılacak materyallerin, çalıştırılabilir programın üzerinde çalıştığı işletim sisteminin temel bileşenleriyle (derleyici, çekirdek ve benzeri) normalde dağıtılan (kaynak ya da ikili değer biçiminde) bir şeyi içermesine, bu bileşen çalıştırılabilen programla birlikte gelmiyorsa, gerek yoktur.</para>
+
+	<para>Bu gerekliliklerin normalde işletim sistemine eşlik etmeyen, mülkiyet haline getirilmiş diğer kütüphanelerin lisans kısıtlamalarıyla çeliştiği durumlar olabilir. Bu gibi çelişmeler, dağıttığınız kütüphaneyle diğer kütüphaneleri bir arada kullanamayacağınız anlamına gelmekledir.</para>
+
+    </sect2>
+
+    <sect2 id="sect7" label="7">
+      <title>Bölüm 7</title>
+
+      <para>Kütüphaneye dayalı çalışmalar olan kütüphane hizmetlerini, işbu lisans kapsamında olmayan kütüphane hizmetleriyle birlikte yan yana bir kütüphane içine koyabilir; kütüphaneye dayalı çalışmanın ve diğer kütüphane hizmetlerinin farklı dağıtımları için başka şekilde izin verilmediği ve aşağıdaki iki şartı yerine getirmeniz şartıyla bu gibi birleştirilmiş bir kütüphaneyi dağıtabilirsiniz:</para>
+
+	<orderedlist numeration="loweralpha">
+	  <listitem>
+	    <para>Birleştirilmiş kütüphaneye, kütüphaneye dayalı aynı çalışmanın bir kopyasını diğer kütüphane hizmetleriyle birleştirmeden iliştiriniz. Dağıtım, yukarıdaki bölümlerin hükümleri çerçevesinde yapılmalıdır.</para>
+	</listitem>
+	<listitem>
+	  <para>Parçası kütüphaneye dayalı çalışma olan birleştirilmiş kütüphaneyle birlikte, aynı çalışmanın birleştirilmemiş halinin nereden bulunacağını açıklayan göze çarpan bir uyarı veriniz.</para>
+	</listitem>
+      </orderedlist>	    
+    </sect2>
+
+    <sect2 id="sect8" label="8">
+      <title>Bölüm 8</title>
+
+      <para>İşbu lisansta özellikle belirtilmediği sürece kütüphaneyi kopyalayamaz, değiştiremez, altlisanslayamaz, bağlayamaz veya yayamazsınız. Aksine bir kopyalama, değiştirme, altlisanslama, bağlama veya yayma girişimi lisansı feshetmek olup, böyle bir girişim işbu lisans kapsamındaki tüm haklarınızı kendiliğinden sonlandıracaktır. Ancak, işbu lisansın hükümlerine uygun davrandıkları sürece, sizden kopyaları veya hakları işbu lisans altında devralan kişilerin lisanslarına son verilmez.</para>
+    </sect2>
+
+    <sect2 id="sect9" label="9">
+      <title>Bölüm 9</title>
+      
+      <para>İşbu lisansı imzalamadığınız sürece kabul etmek zorunda değilsiniz. Ancak, başka hiçbir şey size kütüphaneyi ya da türevlerini değiştirme veya dağıtma izni vermez. İşbu lisansı kabul etmediğiniz takdirde bu eylemleri gerçekleştirmeniz kanun tarafından yasaklanmıştır. Buna bağlı olarak, kütüphaneyi (ya da kütüphaneye dayalı bir çalışmayı) değiştirerek veya dağıtarak işbu lisansı ve dolayısıyla kütüphaneyi veya ona bağlı çalışmaları kopyalama, dağıtma ya da değiştirmeye ilişkin işbu lisansın hüküm ve koşullarını kabul ettiğinizi beyan etmiş olursunuz.</para>
+    </sect2>
+
+    <sect2 id="sect10" label="10">
+      <title>Bölüm 10</title>
+
+      <para>Kütüphaneyi (ya da kütüphaneye dayalı bir çalışmayı) her seferinde yeniden dağıttığınızda, işbu lisansın hüküm ve koşulları altındaki bir programı kopyalama, dağıtma, bağlama veya değiştirme izni asıl telif sahiplerinden alıcılara kendiliğinden aktarılmış olur. Burada verilen hakların kullanılmasıyla ilgili kullanıcılara kısıtlamalar dayatamazsınız. İşbu lisans ile uyumluluğun üçüncü taraflarca dayatılmasından yükümlü değilsiniz.</para>
+    </sect2>
+
+    <sect2 id="sect11" label="11">
+      <title>Bölüm 11</title>
+
+      <para>Eğer bir mahkeme kararı ya da bir patent ihlali suçlaması ya da bir başka sebep (patent konularında kısıtlama olmaksızın) sonucu size dayatılan (mahkeme kararıyla, sözleşmeyle ya da başka bir yolla) şartlar işbu lisansın şartlarıyla çelişiyorsa, bu durum sizi işbu lisansın şartlarından muaf tutmaz. Eğer bu lisansla gelen zorunlulukları ve geçerli diğer zorunlulukları aynı zamanda yerine getirerek bir kütüphaneyi dağıtamıyorsanız, bunun bir sonucu olarak hiçbir zaman dağıtamazsınız. Örneğin, eğer bir patent lisansı kütüphanenin onu sizden doğrudan ya da dolaylı alan kişiler tarafından telif ücreti olmaksızın yeniden dağıtmasına izin vermiyorsa, bahsi geçen şartları ve işbu lisansın şartlarını yerine getirmek için tek yol programı dağıtmaktan tamamen kaçınmaktır.</para>
+
+      <para>Eğer bu bölümün herhangi bir parçası, özel koşullar altında geçersiz veya uygulanamaz sayılırsa, bu bölümün kalan kısmının uygulanması planlanmış olup, bölümün diğer koşullarda bir bütün olarak uygulanması düşünülmüştür.</para>
+
+      <para>İşbu lisansın amacı sizi herhangi patenti, bir mülkiyet hakkı istemini ihlal etmeye veya bu istemlerin herhangi birinin geçerliliğine itiraz etmeye teşvik etmek değildir; işbu bölüm sadece kamu lisans uygulamaları tarafından uygulanan özgür yazılım dağıtımı sisteminin bütünlüğünü koruma amacı taşır. Pekçok kişi sistemin ilgili uygulamasını esas alarak bu sistem yoluyla çok sayıda yazılım dağıtımına bolca katkı sağladı; başka bir sistem yoluyla yazılımı dağıtıp dağıtmayacağına ve lisans sahibinin böyle bir seçim yapamayacağına karar vermek yazara/bağışçıya kalmış bir karardır.</para>
+
+      <para>Bu bölüm işbu lisansın geri kalan kısmının sonucunun ne olacağına dair inanışı bütün yönleriyle açıkça anlatmak amacını taşır.</para>
+    </sect2>
+
+    <sect2 id="sect12" label="12">
+      <title>Bölüm 12</title>
+
+      <para>Eğer kütüphanenin dağıtımı ve/veya kullanımı bazı ülkelerde gerek patentler gerekse telif hakkı alınmış arayüzler tarafından kısıtlanmışsa, kütüphaneyi işbu lisans kapsamına sokan asıl telif hakkı sahibi bahsi geçen ülkeleri hariç tutarak belirli coğrafyada dağıtım kısıtlaması ekleyebilir; böylece bahsedilen şekilde hariç tutulan ülkeler hariç diğer ülkelerde ya da onlar arasında dağıtıma izin verilir. Böyle durumlarda, işbu lisans, kısıtlamaları lisans metninin gövdesinde yazılıymış gibi birleştirir.</para>
+    </sect2>
+
+    <sect2 id="sect13" label="13">
+      <title>Bölüm 13</title>
+
+      <para>Özgür Yazılım Vakfı, Kısıtlı Genel Kamu Lisansı’nın değiştirilmiş ve/veya yeni sürümlerini zaman zaman yayımlayabilir. Bu gibi yeni sürümler, halihazırdaki sürümle aynı ruhu taşımakta olup, yeni sorun ve endişeler konusunda ayrıntılandırılması bakımından farklılık gösterebilir.</para>
+
+      <para>Her sürüme ayırt edici bir sürüm numarası verilir. Eğer kütüphane işbu lisansın kendisine ve “daha sonraki herhangi bir sürüme” uygulanan bir sürüm numarası belirtiyorsa, o sürümün ya da Özgür Yazılım Vakfı tarafından yayımlanan daha sonraki bir sürümün hüküm ve şartlarına uyma seçeneğine sahipsiniz. Eğer kütüphane işbu lisansın herhangi bir sürümünün numarasını özellikle belirtmiyorsa, Özgür Yazılım Vakfı tarafından yayımlanan herhangi bir sürümü seçebilirsiniz.</para>
+    </sect2>
+
+    <sect2 id="sect14" label="14">
+      <title>Bölüm 14</title>
+
+      <para>Eğer kütüphanenin bazı parçlarını dağıtım koşulları buradaki koşullarla uyuşmayan diğer özgür programlarla birleştirmek istiyorsanız, bu konuda izin almak üzere yazardan izin isteyin. Özgür Yazılım Vakfı tarafından telif hakkı verilen bir yazılım için, Özgür Yazılım Vakfı’na yazın; zaman zaman bu gibi durumlarda istisna yapıyoruz. Kararımız, özgür yazılımımızın bütün türevlerinin özgür olma durumunu korumak ve genel anlamda yazılımın paylaşılması ve yeniden kullanılmasına teşvik etmek gibi iki hedef çerçevesinde şekillenecektir.</para>
+    </sect2>
+
+    <sect2 id="sect15" label="15">
+      <title>TEMİNAT YOKTUR</title>
+      <subtitle>Bölüm 15</subtitle>
+
+      <para>KÜTÜPHANE BEDELSİZ OLARAK LİSANSLANDIĞI İÇİN, YÜRÜRLÜKTEKİ YASALARDA İZİN VERİLDİĞİ ÖLÇÜDE KÜTÜPHANENİN BİR TEMİNATI YOKTUR. YAZILI OLARAK AKSİ BELİRTİLMEDİĞİ SÜRECE TELİF HAKKI SAHİPLERİ VE/VEYA KÜTÜPHANEYİ YUKARIDA BELİRTİLDİĞİ GİBİ DEĞİŞTİREBİLEN VE/VEYA YENİDEN DAĞITABİLEN DİĞER TARAFLAR, DOĞRUDAN YA DA DOLAYLI OLARAK, TİCARETİNİN YAPILABİLİRLİĞİNE VE ÖZEL BİR AMAÇ İÇİN UYGUNLUĞUNA TEMİNAT VERMEK DE DAHİL, ANCAK BUNUNLA KISITLI KALMAYARAK, HİÇBİR TEMİNAT SUNMADAN KÜTÜPHANEYİ <quote>OLDUĞU GİBİ</quote> TEDARİK EDERLER. KÜTÜPHANENİN KALİTESİ VE PERFORMANSIYLA İLGİLİ TÜM RİSK SİZE AİTTİR. KÜTÜPHANENİN HATALI OLDUĞU ORTAYA ÇIKARSA, TÜM GEREKLİ HİZMET, ONARIM VE DÜZELTME ÜCRETİ SİZİN TARAFINIZDAN ÜSTLENİLİR.</para>
+    </sect2>
+
+    <sect2 id="sect16" label="16">
+      <title>Bölüm 16</title>
+
+      <para>YÜRÜRLÜKTEKİ YASALARLA ZORUNLU TUTULMADIĞI YA DA YAZILI OLARAK KARARLAŞTIRILMADIĞI SÜRECE HİÇBİR DURUMDA, HİÇBİR TELİF HAKKI SAHİBİ YA DA YUKARIDA BELİRTİLDİĞİ GİBİ KÜTÜPHANEDE DEĞİŞİKLİK YAPABİLEN VE/VEYA KÜTÜPHANEYİ TAŞIYABİLEN BAŞKA BİR TARAF; HERHANGİ BİR GENEL, ÖZEL, KAZARA YA DA DOLAYLI OLARAK, KÜTÜPHANENİN KULLANIMINDAN VEYA YETERSİZLİĞİNDEN DOĞAN (VERİ KAYBI, VEYA HATALI BULUNAN VERİ, VEYA TARAFINIZDAN YAHUT ÜÇÜNCÜ TARAFLARCA ZARARA UĞRATILMA, VEYA KÜTÜPHANENİN DİĞER YAZILIMLARLA ÇALIŞMAKTA BAŞARISIZ OLMASI DA DAHİL OLMAK ÜZERE VE BUNLARLA KISITLI OLMADAN) ZARARLAR DAHİL OLMAK ÜZERE, BÖYLE BİR TELİF SAHİBİ YA DA DİĞER TARAFIN BU GİBİ ZARARLARDAN HABERDAR EDİLDİĞİ KOŞULLARDA BİLE, HASARLAR KONUSUNDA SİZE KARŞI SORUMLU DEĞİLDİR.</para>
+    </sect2>
+  </sect1>
+</article>

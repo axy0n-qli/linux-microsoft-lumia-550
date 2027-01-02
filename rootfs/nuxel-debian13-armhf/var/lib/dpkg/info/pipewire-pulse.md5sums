@@ -1,0 +1,9 @@
+d2b81dbf53fbd945f314c96b4c8504fc  usr/lib/systemd/user/pipewire-pulse.service
+b660d51bdce25da1e205c701fef52d65  usr/lib/systemd/user/pipewire-pulse.socket
+22fb9a9680f561e9b1b556b71246f104  usr/share/doc/pipewire-pulse/changelog.Debian.gz
+56a57df2d7f0310f17263b2e851d97ed  usr/share/doc/pipewire-pulse/copyright
+5b3333bce5d3d9bb13fcb71bca2a57fa  usr/share/glib-2.0/schemas/org.freedesktop.pulseaudio.gschema.xml
+fdc4f2ca292b20b4fa4a18f5159e23b5  usr/share/lintian/overrides/pipewire-pulse
+9e2401d1c8e8d590d6825927e6103d8a  usr/share/man/man1/pipewire-pulse.1.gz
+3eee5fdda4c64c8467ccc09285748e65  usr/share/pipewire/pipewire-pulse.conf
+ffea427737b34d61d2af9da432f30a59  usr/share/pipewire/pipewire-pulse.conf.avail/20-upmix.conf

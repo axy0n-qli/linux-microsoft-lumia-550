@@ -1,0 +1,7 @@
+d381c8eb80b45b90cea47651f68c2f03  usr/lib/arm-linux-gnueabihf/libbrotlicommon.so.1.1.0
+df1aba0d441c1a092ba30b8569e1b2a4  usr/lib/arm-linux-gnueabihf/libbrotlidec.so.1.1.0
+674c3a87c6fa2493a661841aa88292d0  usr/lib/arm-linux-gnueabihf/libbrotlienc.so.1.1.0
+dec3ccc972257dc2f63dfaa76acce134  usr/share/doc/libbrotli1/changelog.Debian.gz
+a4ea9696130af5191858011e064568d8  usr/share/doc/libbrotli1/changelog.gz
+88a64abee92ba0e2810574d815fa4900  usr/share/doc/libbrotli1/copyright
+45a863a88b8a62194767671f7d666eab  usr/share/lintian/overrides/libbrotli1

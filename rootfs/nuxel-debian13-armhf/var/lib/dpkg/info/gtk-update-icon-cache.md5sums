@@ -1,0 +1,7 @@
+2f72f7844e2104d03b102716d4d3d47b  usr/bin/gtk4-update-icon-cache
+5228260cfcb02d76bdc8c8f31a42b312  usr/sbin/update-icon-caches
+37c40ba8bae9a72f09a96ecb13d0e267  usr/share/doc/gtk-update-icon-cache/changelog.Debian.gz
+a958ee835717624b51c54e92f6cc8097  usr/share/doc/gtk-update-icon-cache/copyright
+11a347997e39e1e5f3d5193f53584a59  usr/share/lintian/overrides/gtk-update-icon-cache
+7d798d177f0dfebfec3ed95d990fe913  usr/share/man/man1/gtk4-update-icon-cache.1.gz
+7a8d5cc34c66f4b3cc0fe1a08067946c  usr/share/man/man8/update-icon-caches.8.gz

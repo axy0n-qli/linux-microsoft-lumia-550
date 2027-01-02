@@ -1,0 +1,4 @@
+2d7cb92569c9d43eb428022b62bb07eb  usr/bin/drm_info
+0a9a9d525e96ac33365bafa01b12fc11  usr/share/doc/drm-info/changelog.Debian.gz
+50f4eedb55b587f39da65dffe51db224  usr/share/doc/drm-info/copyright
+92368a350e0292e7dfaa35da8dd7e3c5  usr/share/man/man1/drm_info.1.gz

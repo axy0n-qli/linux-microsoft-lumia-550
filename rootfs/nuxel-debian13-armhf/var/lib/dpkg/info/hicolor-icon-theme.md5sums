@@ -1,0 +1,7 @@
+9e75f109fa2b19c3b80c02a87146b6b1  usr/share/doc/hicolor-icon-theme/NEWS.gz
+a38e1d127c577762ed7bf375f4f505fc  usr/share/doc/hicolor-icon-theme/README.md
+1959284c09d45acfee09f9b3781d46da  usr/share/doc/hicolor-icon-theme/changelog.Debian.gz
+771dd305fb63c88f78d2616b6fb0d0bc  usr/share/doc/hicolor-icon-theme/copyright
+258ad74670074ef18267b75517a7b969  usr/share/icons/hicolor/index.theme
+c4e1980caf3f17eebf953bb9ac741acc  usr/share/lintian/overrides/hicolor-icon-theme
+8bcda71ae6469c815db533d1072dde71  usr/share/pkgconfig/default-icon-theme.pc

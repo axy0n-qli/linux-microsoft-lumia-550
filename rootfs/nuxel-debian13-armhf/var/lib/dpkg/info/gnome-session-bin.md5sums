@@ -1,0 +1,17 @@
+73ab770ca1af6677fbec7a91f83369ee  usr/bin/gnome-session
+189b96661ffe20461ad50e5106f7ffb6  usr/bin/gnome-session-inhibit
+f147c800ea51a23e5927f90ec62c1db8  usr/bin/gnome-session-quit
+c64be8df3c2e0aebe5945e5a0f1a0548  usr/libexec/gnome-session-binary
+ce226ffc084861fcf061b5af9acf69ad  usr/libexec/gnome-session-check-accelerated
+5c2d4d09198be7d3cf2f14681cd80038  usr/libexec/gnome-session-check-accelerated-gl-helper
+4bfc537bb9ab83371726dc5e2e7fe1d5  usr/libexec/gnome-session-check-accelerated-gles-helper
+a27dfe982c7989605b62d39a41d58184  usr/libexec/gnome-session-ctl
+98e3a8cf1a4e59b2f7b761d3912706f0  usr/libexec/gnome-session-failed
+7b3b72f41cca724aa1a80acaf85d7f4b  usr/share/doc/gnome-session-bin/changelog.Debian.gz
+1d303e6e88933a54080fff7c2d731d07  usr/share/doc/gnome-session-bin/changelog.gz
+15365240c6300e07de04f5f04d7bafdf  usr/share/doc/gnome-session-bin/copyright
+09a430a61a9d86020d7838b520a7d4f5  usr/share/glib-2.0/schemas/org.gnome.SessionManager.gschema.xml
+d43e12124b8394699229269baa936ca1  usr/share/gnome-session/hardware-compatibility
+6be982dcb933ea382b57f69303e92bb7  usr/share/man/man1/gnome-session-inhibit.1.gz
+8956ca7a53c0f05f7602edc68becd0aa  usr/share/man/man1/gnome-session-quit.1.gz
+bdb0eb751d6c2e4584f980d4ba644247  usr/share/man/man1/gnome-session.1.gz

@@ -1,0 +1,16 @@
+/.
+/usr
+/usr/lib
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/arm-linux-gnueabihf/libproxy
+/usr/lib/arm-linux-gnueabihf/libproxy/libpxbackend-1.0.so
+/usr/lib/arm-linux-gnueabihf/libproxy.so.0.5.9
+/usr/share
+/usr/share/doc
+/usr/share/doc/libproxy1v5
+/usr/share/doc/libproxy1v5/changelog.Debian.gz
+/usr/share/doc/libproxy1v5/copyright
+/usr/share/lintian
+/usr/share/lintian/overrides
+/usr/share/lintian/overrides/libproxy1v5
+/usr/lib/arm-linux-gnueabihf/libproxy.so.1

@@ -1,0 +1,9 @@
+420ac2ec148bc71abe696370f2f7290e  usr/lib/arm-linux-gnueabihf/libicudata.so.76.1
+9e619da33c6ee72f2afc95e526b463c8  usr/lib/arm-linux-gnueabihf/libicui18n.so.76.1
+7f8478aaf6601484f35cd1bfc81a7f51  usr/lib/arm-linux-gnueabihf/libicuio.so.76.1
+bc759841b6a5ea150f1e1716ea1e4110  usr/lib/arm-linux-gnueabihf/libicutest.so.76.1
+866de4ef22841360779c5c0ee64b7d9a  usr/lib/arm-linux-gnueabihf/libicutu.so.76.1
+77e41e48a207aafd58cc65041f1aa785  usr/lib/arm-linux-gnueabihf/libicuuc.so.76.1
+3bb4993c0ef6ae2101ebf209ecbe91e2  usr/share/doc/libicu76/changelog.Debian.gz
+103fe2146977a9f78d50aa3df96ada1c  usr/share/doc/libicu76/copyright
+3dc32841688cd3f7aa4837eee0c04bdb  usr/share/lintian/overrides/libicu76

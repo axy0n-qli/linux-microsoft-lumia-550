@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/lib
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/arm-linux-gnueabihf/ossl-modules
+/usr/lib/arm-linux-gnueabihf/ossl-modules/legacy.so
+/usr/share
+/usr/share/doc
+/usr/share/doc/openssl-provider-legacy
+/usr/share/doc/openssl-provider-legacy/changelog.Debian.gz
+/usr/share/doc/openssl-provider-legacy/changelog.gz
+/usr/share/doc/openssl-provider-legacy/copyright

@@ -1,0 +1,9 @@
+62f04719035a96fab36b5d7a7b00446b  usr/lib/systemd/system/dbus.socket
+62652b085697d788ff70c1eaf273f5fc  usr/lib/sysusers.d/dbus.conf
+0ce7d036e97ddc42c208fb634a20a1d3  usr/share/dbus-1/system.conf
+47cc4ae3137cc8ca073fbf566edd741d  usr/share/doc/dbus-system-bus-common/AUTHORS.gz
+a7a43db05c527a37c9bd7427752c684d  usr/share/doc/dbus-system-bus-common/NEWS.gz
+6f69a6226da1615d2a99910f1175f26a  usr/share/doc/dbus-system-bus-common/README.gz
+541de8169e1763d1cf87eae2d34ac47f  usr/share/doc/dbus-system-bus-common/changelog.Debian.gz
+79b2079e7065cfdf074c8584e4755878  usr/share/doc/dbus-system-bus-common/copyright
+3458c256ef3ed6c983ee91ae58f34a84  usr/share/lintian/overrides/dbus-system-bus-common

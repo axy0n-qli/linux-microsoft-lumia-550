@@ -1,0 +1,15 @@
+/.
+/usr
+/usr/lib
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/arm-linux-gnueabihf/libcap.so.2.75
+/usr/lib/arm-linux-gnueabihf/libpsx.so.2.75
+/usr/share
+/usr/share/doc
+/usr/share/doc/libcap2
+/usr/share/doc/libcap2/changelog.Debian.armhf.gz
+/usr/share/doc/libcap2/changelog.Debian.gz
+/usr/share/doc/libcap2/changelog.gz
+/usr/share/doc/libcap2/copyright
+/usr/lib/arm-linux-gnueabihf/libcap.so.2
+/usr/lib/arm-linux-gnueabihf/libpsx.so.2

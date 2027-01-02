@@ -1,0 +1,10 @@
+76e3db2ad60c1f6815114bc6ec86814f  usr/lib/arm-linux-gnueabihf/libical-glib.so.3.0.20
+dad51771b53141b765fb67c02c43cc8c  usr/lib/arm-linux-gnueabihf/libical.so.3.0.20
+d0e02ffec554932367f2e1526c9085d3  usr/lib/arm-linux-gnueabihf/libical_cxx.so.3.0.20
+a04b9f53367dae7591915ba7dd155dab  usr/lib/arm-linux-gnueabihf/libicalss.so.3.0.20
+8bf82bcb39ca985d2cbd51692d664212  usr/lib/arm-linux-gnueabihf/libicalss_cxx.so.3.0.20
+79f6840373ed6d2880b466e909ff9900  usr/lib/arm-linux-gnueabihf/libicalvcal.so.3.0.20
+13f3232738f22b60d212717d733efa9c  usr/share/doc/libical3t64/changelog.Debian.armhf.gz
+fd905e1d57e5b6c4da703ee51236db42  usr/share/doc/libical3t64/changelog.Debian.gz
+fe58d09720280f38c2e940ca6cc0783d  usr/share/doc/libical3t64/copyright
+6f05251a786ae29da788586d52436c61  usr/share/lintian/overrides/libical3t64

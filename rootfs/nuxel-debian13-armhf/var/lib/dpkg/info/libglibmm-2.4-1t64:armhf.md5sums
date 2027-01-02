@@ -1,0 +1,9 @@
+d1fded78019bdca56bdc3ea640603d6e  usr/lib/arm-linux-gnueabihf/libgiomm-2.4.so.1.3.0
+36f63f8ac8a23593523af315180fc530  usr/lib/arm-linux-gnueabihf/libglibmm-2.4.so.1.3.0
+8a740ae031efc6fdd4083097c9a74b5d  usr/lib/arm-linux-gnueabihf/libglibmm_generate_extra_defs-2.4.so.1.3.0
+8b8aa99444ce32cdb3dc35c58cbbe400  usr/share/doc/libglibmm-2.4-1t64/NEWS.gz
+23b800f269589499c8f2533b79a8b575  usr/share/doc/libglibmm-2.4-1t64/README.md
+24b3df50dbf3834859fe7c8e87e8241d  usr/share/doc/libglibmm-2.4-1t64/changelog.Debian.gz
+84b2d7b407f5671807bfde13fb35646c  usr/share/doc/libglibmm-2.4-1t64/changelog.gz
+65bb27943ac250127b79b50945c702aa  usr/share/doc/libglibmm-2.4-1t64/copyright
+b8c46049b1c6513778ebc235521a9d49  usr/share/lintian/overrides/libglibmm-2.4-1t64

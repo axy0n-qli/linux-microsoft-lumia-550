@@ -1,0 +1,5 @@
+9b87508ad3a195c560dd2de6ac83d666  usr/lib/arm-linux-gnueabihf/libasound.so.2.0.0
+b9736c12e0c243be002a312a1b9e4db3  usr/share/doc/libasound2t64/changelog.Debian.gz
+790cea25ab9a421db5b6a6a5c781588d  usr/share/doc/libasound2t64/copyright
+9a29ef6f61f94dabf851deca73f80c1c  usr/share/doc/libasound2t64/examples/asoundrc.txt
+2633659029cd5683cdf299483162e18c  usr/share/lintian/overrides/libasound2t64

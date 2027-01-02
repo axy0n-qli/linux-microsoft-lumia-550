@@ -1,0 +1,7 @@
+9ea7be8abd767e0e7d20911f2af0c078  usr/lib/arm-linux-gnueabihf/dri/libdril_dri.so
+7f0d95ab544ef194372363bb93229ede  usr/share/bug/libgl1-mesa-dri/control
+114f277e413ffae0a725cc024a955b47  usr/share/bug/libgl1-mesa-dri/script
+6423e23da3f8221ee4a71f708b56a386  usr/share/doc/libgl1-mesa-dri/changelog.Debian.gz
+db59eee4b30d73f42644550d2b917478  usr/share/doc/libgl1-mesa-dri/changelog.gz
+d63634382a6104b7ac6e8d0fb50ebc17  usr/share/doc/libgl1-mesa-dri/copyright
+acced84ce2fb94a89f6ba25aac185f44  usr/share/drirc.d/00-mesa-defaults.conf

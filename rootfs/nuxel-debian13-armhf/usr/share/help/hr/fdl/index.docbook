@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<!--
+     The GNU Free Documentation License 1.1 in DocBook
+     Markup by Eric Baudais <baudais@okstate.edu>
+     Maintained by the GNOME Documentation Project
+     http://developer.gnome.org/projects/gdp
+     Version: 1.0.1
+     Last Modified: Dec 16, 2000
+-->
+<article id="index" lang="hr">
+   <articleinfo>
+    <title>GNU Licenca za slobodnu dokumentaciju</title>
+      <releaseinfo>Inačica 1.1, Ožujak 2000</releaseinfo>
+      
+      <copyright><year>2000</year><holder>Free Software Foundation, Inc.</holder></copyright>
+
+      <author><surname>Free Software Foundation</surname></author>
+
+      <publisher role="maintainer">
+        <publishername>Projekt GNOME dokumentacije</publishername>
+      </publisher>
+
+      <revhistory>
+        <revision><revnumber>1.1</revnumber> <date>2000-03</date></revision>
+      </revhistory>
+      
+      <legalnotice id="legalnotice">
+	<para><address>Free Software Foundation, Inc. 
+             <street>51 Franklin Street, Fifth Floor</street>, 
+             <city>Boston</city>, 
+             <state>MA</state> <postcode>02110-1301</postcode>
+	    <country>USA</country></address>. Svatko smije umnožavati i distribuirati kopije ovog licenčnog dokumenta, ali njegovo mijenjanje nije dopušteno.</para>
+      </legalnotice>
+
+      <abstract role="description"><para>Svrha ove Licenca je kako bi <quote>oslobodila</quote> priručnik, udžbenik, ili drugi pisani dokument, odnosno svakome omogućila valjanu slobodu umnažanja i distribuiranja, mijenjanja ili nemijenjanja, za komercijalnu ili nekomercijalnu upotrebu. Drugo, ova licenca autoru i izdavaču djela osigurava zasluge za njihov rad, bez snošenja odgovornosti za promjene koje naknadno učini treća osoba.</para></abstract>
+    </articleinfo>
+      
+
+  <sect1 id="fdl-preamble" label="0">
+    <title>Predgovor</title>
+    <para>Svrha ove Licenca je kako bi <quote>oslobodila</quote> priručnik, udžbenik, ili drugi pisani dokument, odnosno svakome omogućila valjanu slobodu umnažanja i distribuiranja, mijenjanja ili nemijenjanja, za komercijalnu ili nekomercijalnu upotrebu. Drugo, ova licenca autoru i izdavaču djela osigurava zasluge za njihov rad, bez snošenja odgovornosti za promjene koje naknadno učini treća osoba.</para>
+    
+    <para>Ova je Licenca svojevrsno <quote>autorsko odricanje</quote>, što znači da sva djela izvedena od dokumenta moraju biti jednako slobodna. Ona je dopuna GNU Općoj javnoj licenci, koja je pisana za slobodni softver.</para>
+    
+    <para>Ova je Licenca napravljena s ciljem primjene na priručnike slobodnog softvera kojemu je potrebna i slobodna dokumentacija: slobodni program treba pratiti dokumentacija za upotrebu koja zadržava sve slobode kao i softver na koji se odnosi. No ova Licenca ne ograničava se na priručnike, već se može primijeniti na bilo koje pisano djelo, neovisno o tematici ili postojanju tiskanog izdanja. Ovu Licencu prvenstveno preporučamo za djela čija je svrha podučavanje ili snabdjevanje uputama.</para>
+  </sect1>
+  <sect1 id="fdl-section1" label="1">
+    <title>PRIMJENJIVOST I DEFINICIJE</title>
+    <para id="fdl-document">Ova se Licenca odnosi na bilo koji priručnik ili drugo djelo, koje sadrži obavijest postavljenu od strane nositelja autorskog prava tako da na jasan način dopušta distribuciju po uvjetima koje nalaže ova Licenca. Dolje navedeni <quote>Dokument</quote> se odnosi na svaki priručnik ili djelo koje odgovara tom opisu. Svaki član javnosti je u ovom slučaju nositelj Licence, obraćamo ime se kao <quote>vama</quote>.</para>
+    
+    <para id="fdl-modified"><quote>Izmijenjena inačica</quote> dokumenta se odnosi na svaki rad koji sadrži čitav dokument ili neki njegov dio, doslovce umnožen, s izmjenama i/ili preveden na drugi jezik.</para>
+	
+    <para id="fdl-secondary"><quote>Sporedni odlomak</quote> je imenovani dodatak ili prednji odlomak <link linkend="fdl-document">Dokumenta</link> koji se bavi isključivo odnosima izdavača i autora dokumenta prema cjelokupnoj temi dokumenta (ili srodnoj tematici), i ne sadrži ništa što bi spadalo u opseg cjelokupne teme. (Primjerice, Sporedni odlomak Dokumenta koji je dio udžbenika iz matematike ne smije objašnjavati matematiku.) Odnos može biti pitanje povijesne veze s temom ili srodnom tematikom, ili pitanje pravnog, ekonomskog, filozofskog, etičkog ili političkog položaja.</para>
+
+    <para id="fdl-invariant"><quote>Nepromjenjivi odlomci</quote> su određeni <link linkend="fdl-secondary"> Sporedni odlomci</link> čiji su naslovi kao nepromjenjivi odlomci navedeni u sklopu obavijesti da je <link linkend="fdl-document">Dokument</link> objavljen pod ovom Licencom.</para>
+    
+    <para id="fdl-cover-texts"><quote>Tekstovi uveza</quote> su određeni kratki odlomci teksta koji su, kao diskurzi s naslovnice ili poleđine uveza, popisani u obavijesti koja kaže da se <link linkend="fdl-document">Dokument</link> izdaje pod ovom Licencom.</para>
+	
+    <para id="fdl-transparent"><quote>Prozirna</quote> kopija <link linkend="fdl-document"> Dokumenta</link> se odnosi na strojno čitljivu kopiju, predočenu u formatu čije su značajke dostupne široj javnosti, a prikladan je za izravno prepravljanje dokumenta pomoću generičkih programa za obradu teksta, ili (u slučaju slika koje se sastoje od piksela) generičkih programa za obradu slike, ili (u slučaju ilustracija) široko dostupnih programa za crtanje, i za unos, ili automatski prijevod u razne formate prikladne za unos, u programe za obradu teksta. Kopija nije prozirna ako je, načinjena u inače prozirnom formatu datoteke, oblikovanjem ili odsustvom oblikovanja izmijenjena tako da kod čitatelja onemogući ili ga obeshrabri za naknadne izmjene. Kopija koja nije <quote>prozirna</quote> se naziva <quote>neprozirnom</quote>.</para>
+    
+    <para>Primjeri prihvatljivih formata Prozirnih kopija uključuju čisti ASCII bez oblikovanja, Texinfo format unosa, LaTeX format unosa, SGML ili XML pomoću javno dostupnog DTD-a, i standardizirani jednostavni HTML osmišljen za izmjene od strane čovjeka. Neprozirni format uključuje PostScript i PDF, vlasničke formate koji se mogu čitati i uređivati samo s vlasničkim programima za obradu teksta. SGML ili XML za koje ne postoje širokodostupni DTD i/ili alati za obradu, te strojno generirani HTML koji stvaraju programi za tekstovnu obradu samo za svrhe izvoza.</para>
+    
+    <para id="fdl-title-page"><quote>Naslovna stranica</quote> se, u slučaju tiskane knjige, odnosi na prvu stranu, te sve prateće stranice potrebne da se građa ove Licence čitljivo obuhvati na prvoj strani. Za djela koja se nalaze u formatima bez naslove strane, <quote>Naslovna stranica</quote> odnosi se na tekst oko najistaknutijeg prikaza naslova djela, a koji prethodi početku tijela teksta.</para>
+  </sect1>
+    
+  <sect1 id="fdl-section2" label="2">
+    <title>DOSLOVNO UMNAŽANJE</title>
+    <para><link linkend="fdl-document">Dokument</link> možete umnažati i distribuirati na bilo koji medij, komercijalno ili nekomercijalno, pod uvjetom da se ova Licenca, obavijesti o autorskom pravu, i obavijest koja pokazuje da se ova Licenca primjenjuje na dokument nalaze na svim primjercima Dokumenta, te da ne dodajete uvjete izuzev onih koji se nalaze u ovoj Licenci. Ne smijete koristiti tehničke mjere s ciljem ograničavanja ili upravljanja čitanjem primjerka koje stvorite ili distribuirate. Međutim, možete prihvatiti naknadu u zamjenu za umnožene primjerke. Ako distribuirate veliki broj primjeraka morate slijediti i uvjete iz 3. odlomka.</para>
+    
+    <para>Kopije također možete posuđivati, pod istim gore navedenim uvjetima, te ih javno prikazivati.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section3" label="3">
+    <title>MASOVNO UMNAŽANJE</title>
+    <para>Ako tiskane kopije <link linkend="fdl-document">Dokumenta</link> objavljujete u više od 100 primjeraka, a licencna obavijest Dokumenta zahtijeva postojanje <link linkend="fdl-cover-texts">Tekstova uveza</link>, kopije morate ukoričiti uvezom, koji na jasan i čitljiv način sadrži sve Tekstove uveza: tekstove naslovnice te tekstove poleđine uveza. Oba uveza usto moraju na jasan i čitljiv način identificirati vas kao izdavača kopija. Prednji uvez mora predstavljati potpuni naslov sa svim jednako istaknutim i vidljivim riječima naslova. Kao dodatak u sklopu uveza možete dodati i drugu građu. Umnažanje ograničeno na izmjene u uvezu, dok god zadržava naslov <link linkend="fdl-document">Dokumenta</link> i zadovoljava navedene uvjete, se s jednog stanovišta može uzeti za doslovno umnažanje.</para>
+    
+    <para>Ako su traženi tekstovi zbog uveza preglomazni da bi se čitljivo uklopili, razumno što veći broj tekstova s popisa trebate postaviti na uvez, a ostatak nastaviti postavljati na okolne stranice.</para>
+    
+    <para>Ako <link linkend="fdl-transparent">Neprozirne</link> umnožene primjerke <link linkend="fdl-document">Dokumenta</link> objavljujete ili distribuirate u više od 100 primjeraka, morate ili uz svaku Neprozirnu uključiti i strojno čitljivu <link linkend="fdl-transparent">Prozirnu</link> kopiju, ili u sklopu ili sa svakom Neprozirnom kopijom navesti mjesto na računalnoj mreži s kojega opća javnost koja koristi mrežu može, koristeći standarde protokole javne mreže, pristupiti preuzimanju potpune, od dodane građe oslobođene, Prozirne kopije Dokumenta. Ako koristite zadnju mogućnost, prilikom masovne distirubucije Neprozirnih kopija, a kako biste osigurali da Prozirna kopija ostane jednako dostupna na navedenom mjestu najmanje godinu dana nakon posljednjeg puštanja Neprozirne kopije tog izdanja u javnost (bilo izravno ili putem agenata ili preprodavača).</para>
+    
+    <para>Od vas se traži, ali ne zahtijeva, da autore <link linkend="fdl-document">Dokumenta</link> kontaktirate prije ponovne distribucije bilo koje veće količine umnoženih primjerka, kako biste im omogućili da vam dostave nadopunjenu inačicu Dokumenta.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section4" label="4">
+    <title>IZMJENE</title>
+    <para>Možete umnožavati i distribuirati <link linkend="fdl-modified">Izmijenjenu inačicu</link> <link linkend="fdl-document">Dokumenta</link> pod uvjetima odlomka <link linkend="fdl -section2">2.</link> i <link linkend="fdl-section3">3.</link> iznad, pod uvjetom da izdate Izmijenjenu inačicu pod upravo ovom Licencom, pri čemu Izmijenjena inačica ispunjava ulogu Dokumenta, čime se licencira distribucija i izmjena Izmijenjene inačice svakome tko posjeduje njezin primjerak. Osim toga, morate učiniti sljedeće stvari u Izmijenjenoj inačici:</para>
+    
+    <itemizedlist mark="upper-alpha">
+      <listitem>
+	  <para>Koristite na <link linkend="fdl-title-page">Naslovnoj stranici</link> (i na koricama, ako postoje) naslov koji se razlikuje od naslova <link linkend="fdl-document">Dokumenta</link>, i od onih iz prijašnjih inačica (koje bi, ako ih je bilo, trebale biti navedene u odlomku Povijest dokumenta). Možete koristiti isti naslov kao prijašnja inačica ako izvorni izdavač te inačice da dopuštenje.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Navedite na <link linkend="fdl-title-page">Naslovnoj stranici</link>, kao autore, jednu ili više osoba ili entiteta odgovornih za autorstvo izmjena u <link linkend="fdl-modified">Izmijenjenoj inačici</link>, zajedno s najmanje pet glavnih autora <link linkend="fdl-document">Dokumenta</link> (svi njegovi glavni autori, ako ih ima manje od pet).</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Na <link linkend="fdl-title-page">Naslovnoj stranici</link> navedite ime izdavača <link linkend="fdl-modified">Izmijenjene inačice</link>, kao izdavača.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Očuvajte sve obavijesti o autorskim pravima <link linkend="fdl-document">Dokumenta</link>.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Dodajte odgovarajuću obavijest o autorskim pravima za svoje izmjene pokraj ostalih obavijesti o autorskim pravima.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Uključite, odmah nakon obavijesti o autorskim pravima, obavijest o licenci koja javnosti daje dopuštenje za korištenje <link linkend="fdl-modified">Izmijenjene inačice</link> pod uvjetima ove Licence, u obliku prikazanom u Dodatku u nastavku.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Očuvajte u toj obavijesti o licenci potpune popise <link linkend="fdl-invariant"> Nepromjenjivih odlomaka</link> i potrebne <link linkend="fdl-cover-texts">Tekstove naslovnice</link> navedene u <link linkend="fdl-document">Dokumentovoj</link> obavijest o licenci.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Uključite nepromijenjeni primjerak ove licence.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Očuvajte odlomak pod naslovom <quote>Povijest</quote> i njegov naslov, te mu dodajte stavku koja navodi barem naslov, godinu, nove autore i izdavača <link linkend="fdl-modified">Izmijenjene inačice </link>kako je navedeno na <link linkend="fdl-title-page">Naslovnoj stranici</link>. Ako nema odlomka pod naslovom <quote>Povijest</quote> u <link linkend="fdl-document">Dokumentu</link>, stvorite ga navodeći naslov, godinu, autore i izdavača Dokumenta kako je navedeno na njegovoj naslovnoj stranici, zatim dodajte stavku koja opisuje Izmijenjenu inačicu kao što je navedeno u prijašnjoj rečenici.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Očuvajte mrežnu lokaciju, ako postoji, navedenu u <link linkend="fdl-document">Dokumentu</link> za javni pristup <link linkend="fdl-transparent">Prozirnoj</link> kopiji Dokumenta , a isto tako i mrežne lokacije navedene u dokumentu za prijašnje inačice na kojima se temelji. Oni se mogu staviti u odlomak <quote>Povijest</quote>. Možete izostaviti mrežnu lokaciju za djelo koje je objavljeno najmanje četiri godine prije samog Dokumenta ili ako izvorni izdavač inačice na koju se odnosi da dopuštenje.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>U bilo kojem odlomku pod naslovom <quote>Zahvale</quote> ili <quote>Posvete</quote>, očuvajte naslov odlomka i očuvajte u odlomku svu suštinu i ton svake od zahvala suradnika i/ili posveta danih njema.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Očuvajte sve <link linkend="fdl-invariant">Nepromjenjive odlomke</link> <link linkend="fdl-document">Dokumenta</link>, nepromijenjene u njihovom tekstu i naslovima. Brojevi odlomaka ili ekvivalenti ne smatraju se dijelom naslova odlomka.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Obrišite svaki odlomak pod naslovom <quote>Preporuke</quote>. Takav odlomak možda neće biti uključen u <link linkend="fdl-modified">Izmijenjenu inačicu</link>.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Nemojte mijenjati naslove nijednog postojećeg odlomka poput <quote>Preporuke</quote> i ne smiju imati sukobljene naslove s bilo kojim <link linkend="fdl-invariant">Nepromjenjivim odlomkom</link>.</para>
+      </listitem>
+    </itemizedlist>
+    
+    <para>Ako <link linkend="fdl-modified">Izmijenjena inačica</link> uključuje nove početne odlomke ili dodatke koji se kvalificiraju kao <link linkend="fdl-secondary">Sporedni odlomci</link> i ne sadrže umnoženi materijal iz Dokumenta, po vlastitom izboru možete odrediti određene ili sve ove odlomke kao nepromjenjive.Kako biste to učinili, dodajte njihove naslove na popis <link linkend="fdl-invariant">Nepromjenjivih odlomaka</link> u obavijesti o licenci izmijenjene inačice. Ti se naslovi moraju razlikovati od svih drugih naslova odlomaka.</para>
+    
+    <para>Možete dodati odlomak pod naslovom <quote>Preporuke</quote>, pod uvjetom da ne sadrži ništa osim preporuka vaše <link linkend="fdl-modified">Izmijenjene inačice</link> od strane raznih strana--na primjer, izjave recenzija kolega ili da je tekst odobrila organizacija kao mjerodavnu definiciju norme.</para>
+    
+    <para>Možete dodati odlomak od najviše pet riječi kao <link linkend="fdl-cover-texts">Tekst na naslovnici</link>, a odlomak od do 25 riječi kao <link linkend="fdl- cover-texts">Tekst poleđine</link>, do kraja popisa <link linkend="fdl-cover-texts">Teksta korice</link> u <link linkend="fdl-modified">Izmijenjenoj inačici</link>. Samo jedan odlomak teksta naslovnice i jedan tekst poleđine može dodati (ili putem dogovora) bilo koji entitet. Ako <link linkend="fdl-document">Dokument</link> već uključuje naslovni tekst za istu naslovnicu, koji ste prije dodali vi ili prema dogovoru istog subjekta u čije ime djelujete, ne možete dodati još; ali možete zamijeniti staru naslovnicu uz izričito dopuštenje prijašnjeg izdavača koji je dodao staru.</para>
+    
+    <para>Autor(i) i izdavač(i) <link linkend="fdl-document">Dokumenta</link> ovom Licencom ne daju dopuštenje da se njihova imena koriste za publicitet ili za tvrdnju ili impliciranje odobravanja bilo koje <link linkend="fdl-modified">Izmijenjene inačice </link>.</para>
+  </sect1>
+    
+  <sect1 id="fdl-section5" label="5">
+    <title>SPAJANJE DOKUMENATA</title>
+    <para><link linkend="fdl-document">Dokument</link> možete spojiti s drugim dokumentima koji su također izdani pod ovom Licencom, pod uvjetima koje za izmijenjene inačice to određuje <link linkend="fdl-section4">odlomak 4.</link> (v. gore), s tim da u spojeno djelo uključite sve <link linkend="fdl-invariant">Nepromjenjive odlomke</link> svih izvornih dokumenata kao neizmijenjene, te ih sve popišete kao Nepromjenjive odlomke spojenog djela u obavijesti o licenci.</para>
+    
+    <para>Spojeno djelo treba sadržavati samo jedan primjerak ove Licence, dok se višestruki identični <link linkend="fdl-invariant">Nepromjenjvi odlomci</link> mogu zamijeniti jedinstvenim primjerkom. Ako postoji više Nepromjenjivih odlomaka istog naziva ali drugačijeg sadržaja, odijelite naslov svakog takvog odlomka dodajući u zagrade na kraju naziva ime izvornog autora ili izdavača odlomka, ako je poznat, ili, u drugom slučaju, jedinstveni broj. Iste preinake učinite i na naslovima odlomaka na popisu Nepromjenjvih odlomaka u obavijesti o licenci spojenog djela.</para>
+    
+    <para>U spojeno djelo morate uvrstiti sve odjeljke naslovljene <quote>Povijest</quote> u raznim izvornim dokumentima, stvarajući i jedan odlomak naslovljen <quote>Povijest</quote>;. Na isti način spojite sve odjeljke naslovljene <quote>Zahvale</quote>, i sve odjeljke naslovljene <quote>Posveta</quote>. Sve odjeljke naslovljene <quote>Preporuka</quote> morate obrisati</para>
+    </sect1>
+    
+  <sect1 id="fdl-section6" label="6">
+    <title>ZBIRKA DOKUMENATA</title>
+    <para>Možete načiniti zbirku koja će se sastojati od <link linkend="fdl-document">Dokumenta</link> i drugih dokumenata koji su izdani pod ovom Licencom, te zamijeniti pojedinačne primjerke ove Licence u raznim dokumentima s jedinstvenim primjerkom koji će biti uključen u zbirku, s tim da sa svakog stanovišta slijedite pravila ove Licence za doslovno umnažanje bilo kojeg dokumenta.</para>
+    
+    <para>Pojedinačni dokument možete izdvojiti iz istoge zbirke, te ga pojedinačno distribuirati pod ovom Licencom, s tim da u izdvojeni dokument umetnete primjerak ove Licence, i slijedite ovu Licencu sa svakog stanovišta vezano uz doslovno umnažanje tog dokumenta.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section7" label="7">
+    <title>KOMPLIACIJA SA SAMOSTALNIM DJELIMA</title>
+    <para>Kompilacija <link linkend="fdl-document">Dokumenta</link> ili njegovih izvedenica s drugim zasebnim i samostalnim dokumentima ili djelima, u ili na dijelu medija za pohranu ili distribuciju, ne računa se kao cjelina <link linkend="fdl-modified">Izmijenjene inačice</link> dokumenta, pod uvjetom da se za kompilaciju ne polažu autorska prava. Takva se kompilacija naziva <quote>skup</quote>, a ova Licenca se ne odnosi na druga samostalna djela koja su tako kompilirana s Dokumentom, zbog toga što su tako kompilirana, ako sama po sebi nisu izvedena djela dokumenta. Ako je zahtjev <link linkend="fdl-cover-texts">teksta naslovnice</link> iz <link linkend="fdl-section3">odlomka 3</link> primjenjiv na ove primjerke dokumenta, tada ako je Dokument manji od jedne četvrtine cjelokupnog skupa, tekstovi naslovnice dokumenta mogu se postaviti na naslovnice koje okružuju samo dokument unutar skupa. Inače se moraju pojaviti na koricama oko cijelog skupa.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section8" label="8">
+    <title>PRIJEVOD</title>
+    <para>Prijevod se smatra vrstom izmjene, pa prijevode <link linkend="fdl-document">Dokumenta</link> možete distribuirati pod uvjetima iz <link linkend="fdl-section4">odlomka 4.</link>. Zamjena <link linkend="fdl-invariant"> Nepromjenjivih odlomaka</link> s prijevodima traži posebno doupuštenje nosioca autorskog prava, no prijevode nekih ili svih Nepromjenjivih odlomaka možete uključiti kao dodatak izvornim inačicama tih Nepromjenjivih odlomaka. Možete uključiti i prijevod ove Licence, uz izvornu englesku inačicu ove Licence. U slučaju nesklada između prijevoda i izvorne engleske inačice ove Licence, prednost uvijek ima izvorna engleska inačica.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section9" label="9">
+    <title>PREKID</title>
+    <para>Ne smijete umnažati, mijenjati, podlicencirati ili distribuirati <link linkend="fdl-document">Dokument</link> osim ako to nije izričito omogućeno ovom Licencom. Bilo koji drugi pokušaj umnažanja, mijenjanja, podlicenciranja ili distribucije Dokumenta je ništavan, te će automatski rezultirati prekidom vaših prava pod ovom Licencom. No stranke koje su od vas primile primjerke, ili prava, pod uvjetima ove Licence dok god ju te stranke koriste u skladu s odredbama licenca neće biti prekinuta.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section10" label="10">
+    <title>BUDUĆE REVIZIJE OVE LICENCE</title>
+    <para><ulink type="http" url="http://www.gnu.org/fsf/fsf.html">Zaklada slobodnog softvera (Free Software Foundation)</ulink> u dogledno vrijeme može izdati nove revizije inačica GNU Licence za slobodnu dokumentaciju. Te će nove inačice biti u duhu trenutne inačice, no u podrobnostima se od nje mogu razlikovati zbog zaokupljenosti novijom problematikom. Pogledajte <ulink type="http" url="http://www.gnu.org/copyleft">http://www.gnu.org/copyleft/</ulink>.</para>
+    
+    <para>Svakoj inačici Licence se izdaje razlikovni broj inačice. Ako <link linkend="fdl-document">Dokument</link> precizira određeni broj inačice Licence <quote>ili bilo koju noviju inačicu</quote> koja se na njega odnosi, imate mogućnost da ili slijedite uvjete inačice određenog broja ili bilo koje novije inačice koje je službeno izdala Zaklada slobodnog softvera (Free Software Foundation). Ako dokument ne precizira broj inačice ove Licence, možete odabrati bilo koju službenu inačicu ikad izdanu od strane Zaklade slobodnog softvera (Free Software Foundationa).</para>
+  </sect1>
+
+  <sect1 id="fdl-using" label="none">
+    <title>Dodatak</title>
+    <para>Za upotrebu ove Licence u dokumentu(ima) koje ste napisali, priložite primjerak Licence u dokumentu i navedite primjenu sljedećeg autorskog prava i licenčne uvjete odmah poslije naslovne stranice:</para>
+    
+    <blockquote>
+      <para>Autorsko pravo © GODINA VAŠE IME.</para>
+      <para>Dopušteno je kopirati, distribuirati i/ili mijenjati ovaj dokument pod uvjetima GNU Licence za slobodnu dokumentaciju, inačica 1.1 ili pod bilo kojom kasnijom inačicom objavljenom od strane Zaklade slobodnog softvera (Free Software Foundation); s <link linkend="fdl-invariant">Nepromjenjivim odlomcima</link>koji sadrži PRIKAZ NJIHOVIH NASLOVA, s PRIKAZANIM <link linkend="fdl-cover-texts">tekstovima naslovnice</link>, i PRIKAZANIM <link linkend="fdl-cover-texts">tekstovima poleđine</link> Primjerak Licence je priložen u odlomku pod naslovom <quote>GNU Licenca za slobodnu dokumentaciju</quote>.</para>
+    </blockquote>
+      
+    <para>Ako nemate <link linkend="fdl-invariant">Nepromjenjive odlomke</link>, pišite <quote>bez Nepromjenjivih odlomaka</quote> umjesto da naznačite koji su nepromjenjvi. Ako nemate <link linkend="fdl-cover-texts">tekst na naslovnici</link>, pišite <quote>nema teksta naslovnice</quote> umjesto <quote>PRIKAŽI tekst naslovnice</quote>; isto vrijedi za <link linkend="fdl-cover-texts">tekstove na poleđini</link>.</para>
+    
+    <para>Ako vaš dokument sadrži netrivijalne primjere programskog kôda, preporučujemo vam objavljivanje tih primjera paralelno pod slobodnom licencom po vašem izboru, kao što je <ulink type="http" url="http://www.gnu.org/copyleft/gpl.html"> GNU Opća javna licenca</ulink>, kako bi omogućili njihovu upotrebu u slobodnom softveru.</para>
+  </sect1>
+</article>

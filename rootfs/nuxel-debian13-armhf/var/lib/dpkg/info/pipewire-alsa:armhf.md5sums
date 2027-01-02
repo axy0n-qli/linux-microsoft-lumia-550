@@ -1,0 +1,6 @@
+9fffcf7031e5b29bb50f822a1cc9e243  usr/lib/arm-linux-gnueabihf/alsa-lib/libasound_module_ctl_pipewire.so
+31165babb11f4fc2fce0fde4c525df69  usr/lib/arm-linux-gnueabihf/alsa-lib/libasound_module_pcm_pipewire.so
+6571da0290e36379fb13eb517eb67801  usr/share/alsa/alsa.conf.d/50-pipewire.conf
+9e4e1935d53caa40f3904ca72da2a62e  usr/share/alsa/alsa.conf.d/99-pipewire-default.conf
+e572c7da754b09603cebaf40c6e6d455  usr/share/doc/pipewire-alsa/changelog.Debian.gz
+56a57df2d7f0310f17263b2e851d97ed  usr/share/doc/pipewire-alsa/copyright

@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/lib
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/arm-linux-gnueabihf/libFLAC.so.14.0.0
+/usr/share
+/usr/share/doc
+/usr/share/doc/libflac14
+/usr/share/doc/libflac14/changelog.Debian.gz
+/usr/share/doc/libflac14/changelog.gz
+/usr/share/doc/libflac14/copyright
+/usr/lib/arm-linux-gnueabihf/libFLAC.so.14

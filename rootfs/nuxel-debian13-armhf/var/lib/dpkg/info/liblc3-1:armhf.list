@@ -1,0 +1,10 @@
+/.
+/usr
+/usr/lib
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/arm-linux-gnueabihf/liblc3.so.1
+/usr/share
+/usr/share/doc
+/usr/share/doc/liblc3-1
+/usr/share/doc/liblc3-1/changelog.Debian.gz
+/usr/share/doc/liblc3-1/copyright

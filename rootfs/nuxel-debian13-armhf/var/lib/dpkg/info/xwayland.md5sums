@@ -1,0 +1,6 @@
+2baf811a037109c459f392e5358972da  usr/bin/Xwayland
+1ae6069382833fdabce9ca4d0d93e1da  usr/lib/arm-linux-gnueabihf/pkgconfig/xwayland.pc
+f5b7ad2d94e149fadcd228c33bdf4f34  usr/share/applications/org.freedesktop.Xwayland.desktop
+3697ca88bb706ae473750dd925ed5415  usr/share/doc/xwayland/changelog.Debian.gz
+5df87950af51ac2c5822094553ea1880  usr/share/doc/xwayland/copyright
+d3355ad2a600d25c4f9376009d463d29  usr/share/man/man1/Xwayland.1.gz

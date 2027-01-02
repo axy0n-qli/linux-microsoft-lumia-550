@@ -1,0 +1,7 @@
+b64279d83119ecfbf867a8a0ee9d96fa  usr/share/dbus-1/session.conf
+47cc4ae3137cc8ca073fbf566edd741d  usr/share/doc/dbus-session-bus-common/AUTHORS.gz
+a7a43db05c527a37c9bd7427752c684d  usr/share/doc/dbus-session-bus-common/NEWS.gz
+6f69a6226da1615d2a99910f1175f26a  usr/share/doc/dbus-session-bus-common/README.gz
+fb50556515b967ece0a4c3983620903e  usr/share/doc/dbus-session-bus-common/changelog.Debian.gz
+79b2079e7065cfdf074c8584e4755878  usr/share/doc/dbus-session-bus-common/copyright
+54e0e30643f8022a4198dfc150ca2c39  usr/share/lintian/overrides/dbus-session-bus-common

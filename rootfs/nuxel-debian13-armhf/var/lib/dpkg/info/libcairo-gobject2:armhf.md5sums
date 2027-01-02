@@ -1,0 +1,8 @@
+8477e103510413047fdc1156b58d84b6  usr/lib/arm-linux-gnueabihf/libcairo-gobject.so.2.11804.4
+b4d844ecc03dc5fff2b34f7eba866ded  usr/share/doc/libcairo-gobject2/AUTHORS.gz
+678db4a85cda2b6444963f0ed369eaf9  usr/share/doc/libcairo-gobject2/NEWS.gz
+fe7397f739bf2e9210b342b2e3e4758c  usr/share/doc/libcairo-gobject2/README.md.gz
+f01a3cce654feef1519bb329d2fcc0d6  usr/share/doc/libcairo-gobject2/changelog.Debian.armhf.gz
+a3eeba449e1d3433457a2570adbbfcbb  usr/share/doc/libcairo-gobject2/changelog.Debian.gz
+41415fa26ea46ed229d8970220db4f41  usr/share/doc/libcairo-gobject2/copyright
+3c060c8b2a4f9d4014ceb2f9a84f66e9  usr/share/lintian/overrides/libcairo-gobject2

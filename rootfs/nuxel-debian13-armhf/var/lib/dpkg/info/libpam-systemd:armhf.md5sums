@@ -1,0 +1,8 @@
+142c63af759e2754b3becafd4212b986  usr/lib/arm-linux-gnueabihf/security/pam_systemd.so
+cb538d911187225d11e687241cab2c11  usr/lib/arm-linux-gnueabihf/security/pam_systemd_loadkey.so
+00d159afa7df88fea88b6f7e18caee1a  usr/share/doc/libpam-systemd/NEWS.Debian.gz
+60f0516c93ef747448cd5681d75ac8cb  usr/share/doc/libpam-systemd/changelog.Debian.gz
+26ad924032ac9d520f57275eba26291d  usr/share/doc/libpam-systemd/copyright
+ad0ca85f6e3ac5a74ace82d9abfe40d9  usr/share/lintian/overrides/libpam-systemd
+2ea2d032ec9551d89c286c47dd26b92c  usr/share/man/man8/pam_systemd.8.gz
+9dfe5c25c668641a5b9c776e22588ec9  usr/share/pam-configs/systemd

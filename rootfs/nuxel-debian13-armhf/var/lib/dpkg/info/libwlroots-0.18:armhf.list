@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/lib
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/arm-linux-gnueabihf/libwlroots-0.18.so
+/usr/share
+/usr/share/doc
+/usr/share/doc/libwlroots-0.18
+/usr/share/doc/libwlroots-0.18/changelog.Debian.gz
+/usr/share/doc/libwlroots-0.18/copyright
+/usr/share/lintian
+/usr/share/lintian/overrides
+/usr/share/lintian/overrides/libwlroots-0.18

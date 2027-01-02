@@ -1,0 +1,8 @@
+29aa65c57dae4b2142343d71df4ab638  usr/lib/systemd/user/dbus.service
+67ace2f695f27b1d288bda671b6503d3  usr/lib/systemd/user/dbus.socket
+47cc4ae3137cc8ca073fbf566edd741d  usr/share/doc/dbus-user-session/AUTHORS.gz
+a7a43db05c527a37c9bd7427752c684d  usr/share/doc/dbus-user-session/NEWS.gz
+6f69a6226da1615d2a99910f1175f26a  usr/share/doc/dbus-user-session/README.gz
+c067556c03ece7e0b20ce589fb7a9640  usr/share/doc/dbus-user-session/changelog.Debian.gz
+79b2079e7065cfdf074c8584e4755878  usr/share/doc/dbus-user-session/copyright
+ee47e71345ad596cc09800305c9f7060  usr/share/lintian/overrides/dbus-user-session

@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/phosh-common
+/usr/share/doc/phosh-common/changelog.Debian.gz
+/usr/share/doc/phosh-common/copyright
+/usr/share/glib-2.0
+/usr/share/glib-2.0/schemas
+/usr/share/glib-2.0/schemas/mobi.phosh.shell.enums.xml
+/usr/share/glib-2.0/schemas/mobi.phosh.shell.gschema.xml

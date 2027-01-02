@@ -1,0 +1,14 @@
+feab2c7ba00710d6b7ef872d3d6326d3  usr/lib/arm-linux-gnueabihf/glib-2.0/gio-launch-desktop
+4c714b3e999457db9e7326da046dcdf4  usr/lib/arm-linux-gnueabihf/glib-2.0/gio-querymodules
+210a940843dd0f044f28e4ca5930399c  usr/lib/arm-linux-gnueabihf/glib-2.0/glib-compile-schemas
+ad9cd79afb7fefcf0706b2b508cf93e9  usr/lib/arm-linux-gnueabihf/libgio-2.0.so.0.8400.4
+088d560da70801f266b52e1614d60784  usr/lib/arm-linux-gnueabihf/libglib-2.0.so.0.8400.4
+be190dc74a4c5dd1f0f5326bebb15a4a  usr/lib/arm-linux-gnueabihf/libgmodule-2.0.so.0.8400.4
+b0a941ca29a48a8f0e88ef979eeb10cd  usr/lib/arm-linux-gnueabihf/libgobject-2.0.so.0.8400.4
+9f5fdcc8273cf922fa99e072143b7230  usr/lib/arm-linux-gnueabihf/libgthread-2.0.so.0.8400.4
+460f0db91c76048d31384b6af89e940c  usr/share/doc/libglib2.0-0t64/NEWS.gz
+9394758481e015104b2074fb59e8d903  usr/share/doc/libglib2.0-0t64/README.Debian
+64a602c573092f23e026a0c12056029f  usr/share/doc/libglib2.0-0t64/README.md
+a52e6e37580ea9ab04137940c115f4f8  usr/share/doc/libglib2.0-0t64/changelog.Debian.gz
+532abcc1186e86119a7a33d43d86cc0b  usr/share/doc/libglib2.0-0t64/copyright
+1813ae6f35140e1056a566aa1bfa11dc  usr/share/lintian/overrides/libglib2.0-0t64

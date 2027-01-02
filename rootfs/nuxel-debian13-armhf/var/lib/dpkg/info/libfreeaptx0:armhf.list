@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/lib
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/arm-linux-gnueabihf/libfreeaptx.so.0.2.2
+/usr/share
+/usr/share/doc
+/usr/share/doc/libfreeaptx0
+/usr/share/doc/libfreeaptx0/changelog.Debian.gz
+/usr/share/doc/libfreeaptx0/copyright
+/usr/lib/arm-linux-gnueabihf/libfreeaptx.so.0

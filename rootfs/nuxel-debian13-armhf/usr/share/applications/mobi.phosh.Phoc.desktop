@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Phone Compositor
+Comment=Wayland compositor for mobile
+Exec=/usr/bin/phoc
+Categories=System;Core;
+NoDisplay=true
+Icon=mobi.phosh.Phoc

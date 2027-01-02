@@ -1,0 +1,10 @@
+02bc1b4e90cf70beaa73085bf9abe3b4  usr/bin/dbus-daemon
+01e7415d5b4c2108c4ce0ceb43c459de  usr/bin/dbus-run-session
+e8b6c1c6d9b10aef56adccd5d81ff929  usr/lib/tmpfiles.d/dbus.conf
+47cc4ae3137cc8ca073fbf566edd741d  usr/share/doc/dbus-daemon/AUTHORS.gz
+a7a43db05c527a37c9bd7427752c684d  usr/share/doc/dbus-daemon/NEWS.gz
+6f69a6226da1615d2a99910f1175f26a  usr/share/doc/dbus-daemon/README.gz
+59e7b31f3ed4ace1fc1bbac964e3701e  usr/share/doc/dbus-daemon/changelog.Debian.gz
+79b2079e7065cfdf074c8584e4755878  usr/share/doc/dbus-daemon/copyright
+6fdd305536069d10d3bf9ad0cb69199d  usr/share/man/man1/dbus-daemon.1.gz
+097ba1041cb388f6034756db6ea5d838  usr/share/man/man1/dbus-run-session.1.gz

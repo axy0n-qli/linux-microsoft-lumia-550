@@ -1,0 +1,7 @@
+a3a550b6da727218a1f54927a4e62a9f  usr/lib/arm-linux-gnueabihf/libffado.so.2.4.9
+41f3c9d045da5ae137d90a386d12ebb3  usr/lib/udev/rules.d/60-ffado.rules
+3d8d7d1b966acd7fee333133037f2b89  usr/share/doc/libffado2/changelog.Debian.gz
+ea46c466bca181aeca72c53fb7bd6cf7  usr/share/doc/libffado2/changelog.gz
+50378088a37f5d726d007935456f54d7  usr/share/doc/libffado2/copyright
+28866ff53f8d980fcf970f6a05f7b30d  usr/share/libffado2/configuration
+f526b9d659af69dc3463093596f98119  usr/share/lintian/overrides/libffado2

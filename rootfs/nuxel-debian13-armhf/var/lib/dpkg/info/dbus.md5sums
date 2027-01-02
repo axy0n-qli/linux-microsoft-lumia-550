@@ -1,0 +1,10 @@
+b80c4fd79a7c27d169ab40146e7b7ca0  usr/lib/dbus-1.0/dbus-daemon-launch-helper
+b12afd2e278d20876052b43286775bd1  usr/lib/systemd/system/dbus.service
+4246bbf0501d8ff1657f404ab07cc6a3  usr/share/bug/dbus/control
+47cc4ae3137cc8ca073fbf566edd741d  usr/share/doc/dbus/AUTHORS.gz
+a7a43db05c527a37c9bd7427752c684d  usr/share/doc/dbus/NEWS.gz
+579f5d069b3bb8bb81d12b7dbe713cb6  usr/share/doc/dbus/README.Debian
+6f69a6226da1615d2a99910f1175f26a  usr/share/doc/dbus/README.gz
+505a11d56c9c79465307a3c651ce4595  usr/share/doc/dbus/changelog.Debian.gz
+79b2079e7065cfdf074c8584e4755878  usr/share/doc/dbus/copyright
+a20f51d8d07fe36e0ef46ccbe31a803a  usr/share/lintian/overrides/dbus

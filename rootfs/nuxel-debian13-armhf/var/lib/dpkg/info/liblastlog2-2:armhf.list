@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/lib
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/arm-linux-gnueabihf/liblastlog2.so.2.0.0
+/usr/share
+/usr/share/doc
+/usr/share/doc/liblastlog2-2
+/usr/share/doc/liblastlog2-2/NEWS.Debian.gz
+/usr/share/doc/liblastlog2-2/changelog.Debian.gz
+/usr/share/doc/liblastlog2-2/changelog.gz
+/usr/share/doc/liblastlog2-2/copyright
+/usr/lib/arm-linux-gnueabihf/liblastlog2.so.2

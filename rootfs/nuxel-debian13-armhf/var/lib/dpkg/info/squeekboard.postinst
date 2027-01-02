@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+# Automatically added by dh_installalternatives/13.20
+if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-deconfigure" ] || [ "$1" = "abort-remove" ]; then
+        update-alternatives --install /usr/share/applications/sm.puri.OSK0.desktop Phosh-OSK /usr/share/applications/sm.puri.Squeekboard.desktop 50
+fi
+# End automatically added section

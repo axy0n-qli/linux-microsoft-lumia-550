@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/lib
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/arm-linux-gnueabihf/libimobiledevice-1.0.so.6.0.0
+/usr/share
+/usr/share/doc
+/usr/share/doc/libimobiledevice-1.0-6
+/usr/share/doc/libimobiledevice-1.0-6/AUTHORS
+/usr/share/doc/libimobiledevice-1.0-6/NEWS.gz
+/usr/share/doc/libimobiledevice-1.0-6/README.md.gz
+/usr/share/doc/libimobiledevice-1.0-6/changelog.Debian.gz
+/usr/share/doc/libimobiledevice-1.0-6/copyright
+/usr/lib/arm-linux-gnueabihf/libimobiledevice-1.0.so.6

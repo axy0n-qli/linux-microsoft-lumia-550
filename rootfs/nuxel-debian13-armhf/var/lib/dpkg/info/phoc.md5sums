@@ -1,0 +1,14 @@
+bf0a7f185291294bc47ca66d0e679b7b  usr/bin/phoc
+1f62d3093a3036a40c60b3b915c0c379  usr/bin/scale-to-fit
+b05bacd4d3256fd5a3a1f04743aad104  usr/share/applications/mobi.phosh.Phoc.desktop
+0cad9a451a6d7c97866a293c601002e7  usr/share/doc/phoc/NEWS.gz
+891e258337a43d42954d5e93f8b9c7ed  usr/share/doc/phoc/changelog.Debian.gz
+f754046e0f9d33eb4e01000dc728d8d0  usr/share/doc/phoc/copyright
+ab8ca35b91690d66ed4728872f3f23c1  usr/share/glib-2.0/schemas/sm.puri.phoc.gschema.xml
+8c5bd1a5a7d5745d4cfc67723c86b6f3  usr/share/icons/hicolor/symbolic/apps/mobi.phosh.Phoc.svg
+93a96a5742f00e204427e5e8928f8952  usr/share/man/man1/phoc.1.gz
+7e437ef1096e0a7f485670925f9a28c5  usr/share/man/man5/phoc.gsettings.5.gz
+eb6140d2e462eb005bac311eb0d31c31  usr/share/man/man5/phoc.ini.5.gz
+c16d430de8c05c890dae3a6261c77606  usr/share/phoc/systemtap/activation.stp
+d41cb1a4b904993958953cfe92fe76b3  usr/share/phoc/systemtap/direct-scanout.stp
+12146dac7cd16bdbd862447174f6a7a1  usr/share/phoc/systemtap/render-loop.stp

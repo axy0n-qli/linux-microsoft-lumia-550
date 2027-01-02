@@ -1,0 +1,7 @@
+c2f88d77f5c4a7855071feeafa221620  usr/lib/arm-linux-gnueabihf/libcanberra-0.30/libcanberra-alsa.so
+19871dc3f83ff86704b459517a36ecf0  usr/lib/arm-linux-gnueabihf/libcanberra.so.0.2.5
+f011d3c88113ca69a5e093c8d050e48e  usr/share/doc/libcanberra0/README.Debian
+b70806e71cde511ad40751b08bf21bca  usr/share/doc/libcanberra0/README.gz
+871e8f66147078ea4b5bff54c9dd1e5b  usr/share/doc/libcanberra0/changelog.Debian.gz
+ee9552e21635b25ba74d5069d5df57f3  usr/share/doc/libcanberra0/copyright
+38b371e64e694f00d941a33d0be69226  usr/share/lintian/overrides/libcanberra0

@@ -1,0 +1,10 @@
+2253e2b8975d7b0665d847daf57ccbd0  usr/sbin/ethtool
+6ae6b2510343fbe3a724d0069ee966c9  usr/share/bash-completion/completions/ethtool
+8a8a2bd4d619a6eedbc3cbd23eb163da  usr/share/doc/ethtool/AUTHORS
+48a859559865c0d403861729c24fdf61  usr/share/doc/ethtool/NEWS.gz
+3c8a36b0eb263e2ee9e8e6d334cb09bc  usr/share/doc/ethtool/README
+fe94b59ce34036a63d890409a65cea64  usr/share/doc/ethtool/README.Debian
+8d9876ea85916c2082b1abfb53465c09  usr/share/doc/ethtool/changelog.Debian.gz
+c32baf07d8df1b1ab4cab0d72bfbaba0  usr/share/doc/ethtool/copyright
+c0248f6c6544e030ac52c581c893afcb  usr/share/man/man8/ethtool.8.gz
+26bc409a5b5fae509d7ca87856377ec1  usr/share/metainfo/org.kernel.software.network.ethtool.metainfo.xml

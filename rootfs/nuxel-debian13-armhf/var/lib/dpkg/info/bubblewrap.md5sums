@@ -1,0 +1,16 @@
+bd0726052ccf212f3aff1fba2cb3d7dc  usr/bin/bwrap
+0e0151a772dc5e5805a79b6ed32e9dba  usr/lib/sysctl.d/50-bubblewrap.conf
+4dc458f3d82cdaac679fc80962893507  usr/share/bash-completion/completions/bwrap
+2f4ae24605660e5f02a4cc8917f4f643  usr/share/bug/bubblewrap
+1c8f2afedba0eaf78271802e7edd7cb4  usr/share/doc/bubblewrap/NEWS.Debian.gz
+d801510d4ea01a5e48e5fe62010ac8c2  usr/share/doc/bubblewrap/README.Debian.gz
+b17e25b504b8c02ebaa0600d0e3f6312  usr/share/doc/bubblewrap/README.md.gz
+748c2fbc02fda109c2d34d15e3703234  usr/share/doc/bubblewrap/changelog.Debian.gz
+704b5e6554825a626212de4c9c2b5805  usr/share/doc/bubblewrap/changelog.gz
+c66bd892d007e0455cc24f28a7591026  usr/share/doc/bubblewrap/copyright
+4b804568f72df421edd88ccb3edf9619  usr/share/doc/bubblewrap/examples/bubblewrap-shell.sh
+b46035888d3ac7d3822b29bea02fc15f  usr/share/doc/bubblewrap/examples/flatpak-run.sh
+429811b60fe9261d2a1838d39d7c24d2  usr/share/doc/bubblewrap/examples/flatpak.bpf
+1c54332339434761e437217fdbc57f26  usr/share/doc/bubblewrap/examples/userns-block-fd.py
+462d8bd41ccf8d41b6b61824a3445f03  usr/share/man/man1/bwrap.1.gz
+9ad3f9c51ca6bc06ec3e2e7e0025949f  usr/share/zsh/vendor-completions/_bwrap

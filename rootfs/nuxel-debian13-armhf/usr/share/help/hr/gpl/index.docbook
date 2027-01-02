@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<!--
+     The GNU Public License 2 in DocBook
+     Markup by Eric Baudais <baudais@okstate.edu>
+     Maintained by the GNOME Documentation Project
+     http://developer.gnome.org/projects/gdp
+     Version: 1.0.1
+     Last Modified: Dec 16, 2000
+-->
+<article id="index" lang="hr">
+  <articleinfo>
+    <title>GNU Opća javna licenca</title>    
+    <copyright><year>2000</year> <holder>Free Software Foundation, Inc.</holder></copyright>
+
+      <author><surname>Free Software Foundation</surname></author>
+
+      <publisher role="maintainer">
+        <publishername>Projekt GNOME dokumentacije</publishername>
+      </publisher>
+
+      <revhistory>
+        <revision><revnumber>2</revnumber> <date>1991-06</date></revision>
+      </revhistory>
+
+    <legalnotice id="legalnotice">
+      <para><address>Free Software Foundation, Inc. 
+	  <street>51 Franklin Street, Fifth Floor</street>, 
+	  <city>Boston</city>, 
+	  <state>MA</state> <postcode>02110-1301</postcode>
+	  <country>USA</country>
+	</address>.</para>
+
+      <para>Svatko smije umnožavati i distribuirati kopije ovog licenčnog dokumenta, ali njegovo mijenjanje nije dopušteno.</para>
+    </legalnotice>
+
+    <releaseinfo>Inačica 2, lipanj 1991</releaseinfo>
+
+    <abstract role="description"><para>Licence većine softvera osmišljene su tako da vam oduzmu slobodu da ga dijelite i mijenjate. Nasuprot tome, GNU Opća javna licenca jamči vam slobodu dijeljenja i mijenjanja slobodnog softvera - kako bi softver bio slobodan za sve svoje korisnike.</para></abstract>
+  </articleinfo>
+
+  <sect1 id="preamble" label="none">
+    <title>Predgovor</title>
+    
+    <para>Licence većine softvera osmišljene su tako da vam oduzmu slobodu da ga dijelite i mijenjate. Nasuprot tome, GNU Opća javna licenca jamči vam slobodu dijeljenja i mijenjanja slobodnog softvera - kako bi softver bio slobodan za sve svoje korisnike. Ova Opća javna licenca odnosi se na većinu softvera Zaklade slobodnog softvera (Free Software Foundation) i na bilo koji drugi program čiji se autori obvezuju na njeno korištenje. (Umjesto toga, pojedini drugi softver Zaklade slobodnog softvera pokriven je GNU Općom javnom licencom Biblioteke.) I vi je možete primijeniti na svoje programe.</para>
+
+    <para>Kada govorimo o slobodnom softveru, mislimo na slobodu, a ne na cijenu softvera. Naše Opće Javne Licence osmišljene su kako bi osigurale slobodnu distribuciju primjeraka slobodnog softvera (i naplaćivanje ove usluge, ako želite), primanje izvornog kôda ili mogućnost da ga dobijete, mogućnost mijenjanja softvera ili korištenja njegovih dijelova u novim slobodnim programima; te saznanja da to možete učiniti.</para>
+
+    <para>Kako bi zaštitili vaša prava, moramo postaviti ograničenja koja zabranjuju bilo kome poricanje ovih prava ili zahtjev da ih se odreknete. Ova ograničenja predstavljaju određene odgovornosti za vas ako distribuirate ili mijenjate primjerke softvera.</para>
+
+    <para>Na primjer, ako distribuirate primjerke takvog programa, bilo besplatno ili uz naknadu, primateljima morate dati sva prava koja imate i sami. Također, oni moraju dobiti izvorni kôd ili mogućnost njegova dobivanja. A vi ih morate upoznati s ovim uvjetima kako bi znali svoja prava.</para>
+
+    <para>Vaša prava štitimo u dva koraka: <orderedlist numeration="arabic">
+	<listitem>
+	  <para>stavljajući autorska prava na softver, te</para>
+	</listitem>
+	<listitem>
+	  <para>nudeći vam ovu licencu koja vam omogućuje zakonito umnažanje, distribuiranje i/ili mijenjanje softvera.</para>
+	</listitem>
+      </orderedlist></para>
+
+    <para>Također, radi zaštite svakog autora i nas, želimo biti sigurni da svi razumiju da ne postoji jamstvo za ovaj slobodan softver. Ako je softver promijenio netko drugi i proslijedio ga dalje, želimo da njegovi primatelji znaju da ono što imaju nije izvornik, tako da se bilo kakvi problemi koje uzrokuju drugi neće odraziti na reputaciju izvornih autora.</para>
+
+    <para>Naposljetku, svaki slobodan program je stalno ugrožen softverskim patentima. Želimo izbjeći opasnost pojedinačnog licenciranja od strane redistributera slobodnog programa, čime program zapravo postaje vlasništvo. Kako bismo to spriječili, razjasnili smo da svaki patent mora biti licenciran za svačiju slobodnu upotrebu ili uopće ne biti licenciran.</para>
+
+    <para>Slijede točne obveze i uvjeti za umnažanje, distribuiranje i mijenjanje.</para>
+
+  </sect1>
+
+  <sect1 id="terms" label="none">
+    <title>OBVEZE I UVJETI ZA UMNAŽANJE, DISTRIBUIRANJE I MIJENJANJE</title>
+
+    <sect2 id="sect0" label="0">
+      <title>Odlomak 0</title>
+      <para>Ova Licenca vrijedi za svaki program ili drugo djelo koje sadrži obavijest nositelja autorskog prava prema kojoj se ono može distribuirati pod uvjetima ove Opće javne licence. Pojam <quote>Program</quote>, nadalje se odnosi na svaki takav program ili djelo, a <quote>djelo zasnovano na Programu</quote> odnosi se na Program ili bilo koji rad izveden iz njega po zakonu o autorskim pravima: dakle, djelo koje sadrži Program ili njegov dio, točan ili s promjenama i/ili preveden na drugi jezik. (Nadalje, prijevod je bez ograničenja uključen u pojam <quote>promjena</quote>.) Svakom korisniku licence obraćamo se kao <quote>vama</quote>.</para>
+
+      <para>O aktivnostima osim umnažanja, distribucije i mijenjanja ova Licenca ne govori; one su izvan njena dosega. Čin pokretanja Programa nije ograničen, a o njegovom rezultatu govorimo samo ako je sadržaj rezultata također djelo zasnovano na Programu (bez obzira što ga je stvorio Program). Je li to istina ovisi o funkciji Programa.</para>
+    </sect2>
+
+    <sect2 id="sect1" label="1">
+      <title>Odlomak 1</title>
+      <para>Smijete umnažati i distribuirati točne kopije izvornog kôda Programa kakvog ga dobijete, na bilo kakvom mediju, ako očigledno i prikladno na svakoj kopiji istaknete odgovarajuću poruku o autorskim pravima i odricanje jamstava; ostavite nepromijenjenim sve obavijesti koje se odnose na ovu Licencu i na nepostojanje jamstava; i dajte svakom primatelju Programa primjerak ove Licence zajedno s Programom.</para>
+      
+      <para>Smijete naplatiti fizički čin prenošenja kopije i možete po svom izboru ponuditi jamstvo uz naplatu.</para>
+    </sect2>
+
+    <sect2 id="sect2" label="2">
+      <title>Odlomak 2</title>
+      <para>Smijete mijenjati svoj primjerak ili primjerke Programa ili bilo kojeg njegovog dijela, tako oblikujući djelo zasnovano na Programu, i umnažati i distribuirati takve promjene ili djelo pod uvjetima prijašnjeg <link linkend="sect1">Odlomka 1.</link>, ako zadovoljavate ove uvjete: <orderedlist numeration="loweralpha">
+	  <listitem>
+	    <para>Promijenjene datoteke moraju nositi istaknute obavijesti da ste promijenili datoteke i datum svake promjene.</para>
+	  </listitem>
+	  <listitem>
+	    <para>Svako djelo koje distribuirate ili objavite, a koje u cijelosti ili djelomično sadrži ili je izvedeno iz Programa ili njegova dijela, mora biti licencirano u cijelosti bez naplate svima pod uvjetima ove Licence.</para>
+	  </listitem>
+	  <listitem>
+	    <para>Ako promijenjeni program, kada je normalno pokrenut, čita naredbe interaktivno, on mora, pokrenut za takvu interaktivnu upotrebu u najuobičajenijem načinu, ispisati ili prikazati obavijest koja uključuje odgovarajuću poruku o autorskim pravima i obavijest da nema jamstva (ili drugačiju, koja kaže da vi jamčite) i da korisnici mogu ponovno distribuirati program pod ovim uvjetima, i objasniti korisniku kako da pročita primjerak ove Licence. <note>
+		<title>Iznimka:</title>
+		<para>Ako je sam Program interaktivan, ali uobičajeno ne ispisuje takvu obavijest, vaše djelo zasnovano na Programu ne mora ispisati obavijest.</para>
+	      </note></para>
+	  </listitem>
+	</orderedlist></para>
+
+      <para>Ove zahtjevi vrijede za promijenjeno djelo u cjelini. Ako raspoznatljivi dijelovi tog djela nisu izvedeni iz Programa, i mogu se sami razumno smatrati nezavisnim i odvojenim djelima, tada ova Licenca, i njeni uvjeti, ne vrijede za te dijelove kada ih distribuirate kao zasebna djela. Ali ako distribuirate iste dijelove kao dio cjeline koja je djelo zasnovano na Programu, distribucija te cjeline mora zadovoljavati uvjete ove Licence, čije dozvole drugima koji su je licencirali vrijede za cjelinu, odnosno svaki njen dio bez obzira tko ga je napisao.</para>
+
+      <para>Stoga, ovom dijelu nije namjera da dobije prava ili da pobija vaša prava na djelo koje ste vi napisali u cjelini; namjera mu je poboljšati pravo nadzora distribucije izvedenih ili skupljenih djela zasnovanih na Programu.</para>
+
+      <para>Nadalje, sama integracija drugog djela nezasnovanog na Programu s Programom (ili djelom zasnovanim na Programu) na mediju pohranjivanja ili distribucije ne dovodi to drugo djelo u doseg ove Licence.</para>
+    </sect2>
+
+    <sect2 id="sect3" label="3">
+      <title>Odlomak 3</title>
+
+      <para>Smijete umnažati i distribuirati Program (ili djelo na njemu zasnovano, po <link linkend="sect2">Odlomku 2.</link>) u objektnom kôdu ili izvršnom obliku pod uvjetima <link linkend="sect1">Odlomka 1.</link> i <link linkend="sect2">2.</link> ako učinite jedno od sljedećeg: <orderedlist numeration="loweralpha">
+	  <listitem>
+	    <para>Popratite ga potpunim odgovarajućim strojno čitljivim izvornim kôdom, koji mora biti distribuiran pod uvjetima <link linkend="sect1">Odlomka 1.</link> i <link linkend="sect2">2.</link> na mediju po izboru korištenom za razmjenu softvera; ili,</para>
+	  </listitem>
+	  <listitem>
+	    <para>Popratite ga pisanom ponudom, koja vrijedi barem tri godine, da ćete svakoj trećoj strani dati, za cijenu ne veću od vašeg troška fizičkog vršenja distribucije izvornog kôda, potpunu strojno čitljivu kopiju odgovarajućeg izvornog kôda, koju će se distribuirati pod uvjetima Odlomka 1 i 2 na mediju po izboru korištenom za razmjenu softvera; ili,</para>
+	  </listitem>
+	  <listitem>
+	    <para>Popratite ga informacijama koje ste vi primili o ponudi za distribuciju odgovarajućeg izvornog kôda. (Ova mogućnost vrijedi samo za nekomercijalnu distribuciju i samo ako ste primili program u objektnom kôdu ili izvršnom obliku s takvom ponudom, prema prijašnjem Pododlomku iznad.)</para>
+	  </listitem>
+	</orderedlist></para>
+
+      <para>Pod izvornim kôdom za djelo mislimo na željeni oblik djela za njegovo mijenjanje. Za izvršno djelo, potpuni izvorni kôd odnosi se na izvorni kôd svih modula koje ono sadrži, uz datoteke koje definiraju svako uključeno sučelje, uz skripte za nadzor prevođenja i instalacije izvršne datoteke. Međutim, kao posebna iznimka, distribuirani izvorni kôd ne mora uključiti bilo što što se obično distribuira (bilo u izvornom kôdu, bilo u izvršnom obliku) s glavnim dijelovima (kompilator, kernel, itd.) operativnog sustava na kojem izvršna datoteka radi, osim ako sam taj dio prati izvršnu datoteku.</para>
+      
+      <para>Ako se izvršna datoteka ili objektni kôd distribuira omogućavanjem pristupa kopiji na određenom mjestu, tada se omogućavanje jednakog pristupa izvornom kôdu smatra distribucijom izvornog kôda, iako se treće strane ne prisiljavaju na umnažanje izvornog kôda zajedno s objektnim.</para>
+    </sect2>
+
+    <sect2 id="sect4" label="4">
+      <title>Odlomak 4</title>
+      
+      <para>Ne smijete umnažati, mijenjati, podlicencirati ili distribuirati Program osim kako je izraženo u ovoj Licenci. Bilo kakav pokušaj umnažanja, mijenjanja, podlicenciranja ili distribuiranja Programa je nezakonit, i odmah poništava vaša prava prema ovoj Licenci. Međutim, strankama koje su od vas dobile kopije ili prava pod ovom Licencom neće biti poništene licence, dok zadovoljavaju sve uvjete.</para>
+    </sect2>
+
+    <sect2 id="sect5" label="5">
+      <title>Odlomak 5</title>
+
+      <para>Ne morate prihvatiti ovu Licencu, pošto ju niste potpisali. Međutim, ništa vam drugo ne jamči dozvolu za mijenjanje ili distribuciju Programa ili iz njega izvedenih djela. Te su radnje zakonom zabranjene ako ne prihvatite ovu Licencu. Prema tome, mijenjanjem ili distribuiranjem Programa (ili djela na njemu zasnovanog), pokazujete svoj pristanak na ovu Licencu, i sve njene obveze i uvjete za umnažanje, distribuiranje i mijenjanje Programa ili djela na njemu zasnovanih.</para>
+    </sect2>
+
+    <sect2 id="sect6" label="6">
+      <title>Odlomak 6</title>
+
+      <para>Svaki puta kada ponovno distribuirate Program (ili bilo koje djelo zasnovano na Programu), primatelj automatski prima licencu od izvornog vlasnika za umnažanje, distribuiranje ili mijenjanje Programa prema ovim obvezama i uvjetima. Ne smijete nametnuti bilo kakva daljnja ograničenja na primateljevo korištenje ovdje zajamčenih prava. Niste odgovorni za traženje zadovoljavanja ove Licence od trećih strana.</para>
+    </sect2>
+
+    <sect2 id="sect7" label="7">
+      <title>Odlomak 7</title>
+
+      <para>Ako vam se, kao posljedicu sudske presude ili tužbe za kršenje patenta ili iz bilo kojeg drugog razloga (ne samo što se tiče patenata), nameću obveze (bilo sudskim nalogom, nagodbom, ili drukčije) u kontradikciji s uvjetima ove Licence, to ne znači da smijete kršiti uvjete ove Licence. Ako ne možete distribuirati tako da zadovoljavate istodobno i svoje obveze pod ovom Licencom i sve ostale odgovarajuće obveze, onda kao posljedicu uopće ne smijete distribuirati Program. Na primjer, ako patentna licenca ne dopušta slobodnu redistribuciju Programa svima koji njegove primjerke dobiju izravno ili neizravno od vas, onda je jedini način na koji možete zadovoljiti i nju i ovu Licencu prestanak distribuiranja Programa.</para>
+
+      <para>Ako se bilo koji dio ovog Odlomka drži nevažećim ili neprovedivim pod bilo kakvim okolnostima, namjena je Odlomka da vrijedi i Odlomak u cjelini namijenjen je da vrijedi u drugim okolnostima.</para>
+
+      <para>Ovom Odlomku nije svrha da vas potakne na kršenje patenata ili drugih prava na vlasništvo ili na njihovo pobijanje; jedina mu je svrha zaštita integriteta distribucijskog sustava slobodnih programa, kojeg implementira javna praksa. Mnogi ljudi su velikodušno pridonijeli velikom broju softvera distribuiranim kroz taj sustav pouzdajući se u dosljednu primjenu tog sustava; na autoru/donatoru je odluka da li će softver distribuirati nekim drugim sustavom i korisnik licence ne može mu nametati svoj izbor.</para>
+
+      <para>Namjera ovog Odlomka je razjašnjavanje onoga za što se vjeruje da su posljedice ostatka Licence.</para>
+    </sect2>
+
+    <sect2 id="sect8" label="8">
+      <title>Odlomak 8</title>
+
+      <para>Ako je distribucija i/ili korištenje Programa u nekim državama ograničeno bilo patentima bilo sučeljima na koje se polažu autorska prava, izvorni vlasnik autorskih prava koji je Program stavio pod ovu Licencu može dodati eksplicitno zemljopisno ograničenje distribucije izuzimajući takve države, i čineći distribuciju dozvoljenom samo u ili među državama koje nisu izuzete. U tom slučaju, ova Licenca uključuje ograničenje kao da je napisano u tijelu ove Licence.</para>
+    </sect2>
+
+    <sect2 id="sect9" label="9">
+      <title>Odlomak 9</title>
+      
+      <para>Zaklada slobodnog softvera (Free Software Foundation) s vremena na vrijeme može objaviti promijenjene i/ili nove inačice Opće javne licence. Takve nove inačice bit će duhom slične sadašnjoj, no mogu se razlikovati u pojedinostima kako bi se riješili novi problemi ili brige.</para>
+
+      <para>Svakoj inačici se daje različit broj inačice. Ako Program navodi broj inačice ove Licence koja za njega vrijedi i <quote>bilo koja kasnija inačica</quote>, smijete poštovati obveze i uvjete te inačice ili bilo koje kasnije inačice koju je objavila Zaklada slobodnog softvera (Free Software Foundation). Ako Program ne navodi broj inačice ove Licence, smijete odabrati bilo koju inačicu ikad izdanu od strane Zaklade slobodnog softvera (Free Software Foundationa).</para>
+    </sect2>
+
+    <sect2 id="sect10" label="10">
+      <title>Odlomak 10</title>
+
+      <para>Ako želite uključiti dijelove Programa u druge slobodne programe čiji se uvjeti distribucije razlikuju, pišite autoru i tražite njegovu dozvolu. Za softver čija autorska prava ima Zaklada slobodnog softvera (Free Software Foundation), pišite Zakaladi slobodog softvera (Free Software Foundation); ponekad radi toga radimo iznimke. U odlučivanju će nas voditi dva cilja čuvanja slobode svih izvedenica iz našeg softvera i promicanje dijeljenja i ponovnog korištenja softvera općenito.</para>
+    </sect2>
+
+    <sect2 id="sect11" label="11">
+      <title>NEMA JAMSTVA</title>
+      <subtitle>Odlomak 11</subtitle>
+
+      <para>POŠTO JE PROGRAM LICENCIRAN BESPLATNO, ZA PROGRAM NEMA JAMSTVA, U MJERI DOPUŠTENOJ PRIMJENJIVIM ZAKONOM. OSIM AKO JE DRUKČIJE IZRAŽENO NAPISMENO, VLASNICI AUTORSKIH PRAVA I/ILI DRUGE STRANKE PROGRAM DAJU <quote>KAKAV JEST</quote> BEZ JAMSTVA BILO KOJE VRSTE, IZRAŽENOG ILI PODRAZUMIJEVANOG, UKLJUČUJUĆI, ALI NE SAMO NJIH, PODRAZUMIJEVANA JAMSTVA TRGOVINSKE PRIKLADNOSTI I ODGOVARANJA ODREĐENOJ SVRSI. SVI RIZICI VEZANI ZA KVALITETU I BRZINU PROGRAMA OSTAJU NA VAMA. AKO SE PROGRAM POKAŽE NEVALJANIM, VI SNOSITE SVE TROŠKOVE POTREBNOG ODRŽAVANJA, POPRAVLJANJA I ISPRAVLJANJA.</para>
+    </sect2>
+
+    <sect2 id="sect12" label="12">
+      <title>Odlomak 12</title>
+
+      <para>NI U KOJEM SLUČAJU, OSIM NUŽNO PO PRIMJENJIVOM ZAKONU ILI NAGODBOM NAPISMENO, BILO KOJI VLASNIK AUTORSKIH PRAVA, ILI BILO KOJA DRUGA STRANKA KOJA SMIJE MIJENJATI I/ILI REDISTRIBUIRATI PROGRAM KAKO JE DOZVOLJENO GORE, NEĆE BITI VAMA ODGOVORAN ZA ŠTETE, UKLJUČUJUĆI OPĆE, POSEBNE, SLUČAJNE ILI POSLJEDIČNE ŠTETE PROIZAŠLE IZ KORIŠTENJA ILI NEMOGUĆNOSTI KORIŠTENJA PROGRAMA (UKLJUČUJUĆI, ALI NE SAMO NJIH, GUBITAK PODATAKA ILI ČINJENJE PODATAKA NETOČNIM ILI GUBITKE VAS ILI DRUGIH STRANAKA ILI NEUSPJEH PROGRAMA DA RADI S BILO KOJIM DRUGIM PROGRAMOM), ČAK I AKO JE TAKAV VLASNIK ILI DRUGA STRANKA UPOZORENA NA MOGUĆNOST TAKVIH ŠTETA.</para>
+    </sect2>
+  </sect1>
+</article>

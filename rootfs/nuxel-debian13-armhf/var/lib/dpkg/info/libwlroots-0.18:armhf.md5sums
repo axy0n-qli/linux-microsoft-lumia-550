@@ -1,0 +1,4 @@
+f7122870c54328cbee510eeb9b23b1e5  usr/lib/arm-linux-gnueabihf/libwlroots-0.18.so
+bcd4e5519df5f0ce2ac805888e7d3fcb  usr/share/doc/libwlroots-0.18/changelog.Debian.gz
+be3c56f9667edb7ff1a18f91e2e05d93  usr/share/doc/libwlroots-0.18/copyright
+ba1aa4390126b6968de0b77feea91f6d  usr/share/lintian/overrides/libwlroots-0.18

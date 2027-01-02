@@ -1,0 +1,16 @@
+/.
+/usr
+/usr/lib
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/arm-linux-gnueabihf/libgtop-2.0.so.11.1.0
+/usr/share
+/usr/share/doc
+/usr/share/doc/libgtop-2.0-11
+/usr/share/doc/libgtop-2.0-11/AUTHORS
+/usr/share/doc/libgtop-2.0-11/NEWS.gz
+/usr/share/doc/libgtop-2.0-11/README
+/usr/share/doc/libgtop-2.0-11/changelog.Debian.armhf.gz
+/usr/share/doc/libgtop-2.0-11/changelog.Debian.gz
+/usr/share/doc/libgtop-2.0-11/changelog.gz
+/usr/share/doc/libgtop-2.0-11/copyright
+/usr/lib/arm-linux-gnueabihf/libgtop-2.0.so.11

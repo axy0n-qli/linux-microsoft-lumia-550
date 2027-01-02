@@ -1,0 +1,4 @@
+41d112f9c6a796ac604edbb8f7daa0ad  usr/lib/arm-linux-gnueabihf/libgssapi_krb5.so.2.2
+92142ae16d6e5b598f6de4c64b474109  usr/share/doc/libgssapi-krb5-2/changelog.Debian.gz
+9ccaedcaac156d04b53a8e5f5af7dcfa  usr/share/doc/libgssapi-krb5-2/copyright
+ff06c79275a2e9c2cece1bdf3d8d1b3b  usr/share/lintian/overrides/libgssapi-krb5-2

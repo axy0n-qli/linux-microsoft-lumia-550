@@ -27,9 +27,17 @@
 #             adds the "user" account next to root (both password "root"),
 #             the 6.1.0-saimaa modules, growroot/resize2fs and a static
 #             busybox providing telnetd (the Alpine busybox has no telnetd)
+#   nuxel-debian13-armhf
+#             Nuxel "Legacygeddon" Debian 13 (trixie) armhf userspace with
+#             systemd + NetworkManager + Phosh; carries the same kernel
+#             modules, WCNSS firmware and Synaptics touchscreen stack.
+#             Accounts: root and quentin (both password "root"); the
+#             rootfs is ~850 MiB, so this variant defaults to -s 2048.
 #
-# Both variants boot with telnetd on 172.16.42.1 (login: root or user,
-# password "root") and run growroot on first boot to expand / to the whole
+# The minimal and alpine variants boot with telnetd on 172.16.42.1 (login:
+# root or user, password "root"); nuxel uses systemd (console login on tty1,
+# sshd, NetworkManager for Wi-Fi). All variants run growroot on first boot
+# to expand / to the whole
 # card.
 #
 # Artifacts (in img-out/ by default):
@@ -85,7 +93,7 @@ SIZE_MB="${SIZE_MB:-256}"
 BOOT_MB="${BOOT_MB:-32}"
 DISK_ID_HEX="5341494d"
 ROOT_PARTUUID="${ROOT_PARTUUID:-5341494d-02}"
-VARIANTS="minimal alpine"
+VARIANTS="minimal alpine nuxel-debian13-armhf"
 
 log() { echo "build-img: $*" >&2; }
 die() { echo "build-img: error: $*" >&2; exit 1; }
@@ -105,7 +113,8 @@ Targets (positional, non-interactive):
   all     everything (default)
 
 Options:
-  -r, --rootfs minimal|alpine   rootfs variant (default: minimal)
+  -r, --rootfs minimal|alpine|nuxel-debian13-armhf
+                         rootfs variant (default: minimal)
   -s, --size MB                 SD image size in MiB (default: 256)
   -b, --boot-mb MB              /boot partition size in MiB (default: 32)
   -o, --out DIR                 output directory (default: img-out)
@@ -168,10 +177,12 @@ run_menu() {
 	echo "Rootfs variant:"
 	echo "  1) minimal  (BusyBox + bash + neofetch)   [default]"
 	echo "  2) alpine   (Alpine Linux v3.25 userspace)"
+	echo "  3) nuxel    (Debian 13 + systemd + Phosh)"
 	printf "Choice [1]: "
 	read -r ans
 	case "$ans" in
 	2|alpine) ROOTFS_VARIANT=alpine ;;
+	3|nuxel*) ROOTFS_VARIANT=nuxel-debian13-armhf ;;
 	*) ROOTFS_VARIANT=minimal ;;
 	esac
 	echo
@@ -222,7 +233,17 @@ case " $VARIANTS " in
 esac
 ROOTFS="$DIR/rootfs/$ROOTFS_VARIANT"
 [ -d "$ROOTFS" ] || die "rootfs variant '$ROOTFS_VARIANT' not found ($ROOTFS)"
+# The nuxel Debian rootfs is ~850 MiB; the 256 MiB default cannot hold it.
+# Bump the size for that variant unless -s was given (growroot still expands
+# / to the whole card on first boot).
+if [ "$ROOTFS_VARIANT" = "nuxel-debian13-armhf" ] && [ "$SIZE_MB" = "256" ]; then
+	SIZE_MB=2048
+	log "nuxel rootfs is large: SIZE_MB bumped to 2048 (pass -s to override)"
+fi
 SD_IMG="$OUT/saimaa-sd.img"
+# Keep the big nuxel image under its own name so it does not clobber the
+# default (minimal) saimaa-sd.img.
+[ "$ROOTFS_VARIANT" = "nuxel-debian13-armhf" ] && SD_IMG="$OUT/saimaa-sd-nuxel.img"
 
 case "$SIZE_MB" in
 ''|*[!0-9]*) die "SIZE_MB must be an integer (MiB)" ;;
@@ -233,15 +254,26 @@ esac
 [ "$BOOT_MB" -ge 16 ] || die "BOOT_MB must be at least 16 MiB"
 ROOT_MB=$((SIZE_MB - 1 - BOOT_MB))
 [ "$ROOT_MB" -ge 64 ] || die "SIZE_MB too small: need at least 1 + BOOT_MB + 64 MiB"
+if [ "$ROOTFS_VARIANT" = "nuxel-debian13-armhf" ] && [ "$ROOT_MB" -lt 1024 ]; then
+	die "nuxel-debian13-armhf needs at least 1024 MiB for / (got $ROOT_MB; use a bigger -s)"
+fi
 
 [ -f "$KERNEL" ] || die "kernel/zImage not found"
-# PID 1 entry point: a real script (minimal) or a symlink chain ending in
-# /bin/busybox (alpine: init -> sbin/init -> /bin/busybox, an absolute link
-# that only resolves inside the target rootfs, hence the -L case).
-if [ ! -x "$ROOTFS/init" ] && [ ! -L "$ROOTFS/init" ]; then
-	die "$ROOTFS/init is missing or not executable"
+# PID 1 entry point: minimal/alpine ship a top-level init (a real script or
+# a symlink chain ending in /bin/busybox, an absolute link that only resolves
+# inside the target rootfs, hence the -L case); nuxel uses systemd via
+# /sbin/init (the kernel command line already says init=/sbin/init).
+if [ "$ROOTFS_VARIANT" = "nuxel-debian13-armhf" ]; then
+	[ -x "$ROOTFS/sbin/init" ] || [ -L "$ROOTFS/sbin/init" ] ||
+		die "$ROOTFS/sbin/init is missing"
+	[ -x "$ROOTFS/usr/lib/systemd/systemd" ] ||
+		die "systemd missing from the nuxel rootfs"
+else
+	if [ ! -x "$ROOTFS/init" ] && [ ! -L "$ROOTFS/init" ]; then
+		die "$ROOTFS/init is missing or not executable"
+	fi
+	[ -x "$ROOTFS/bin/busybox" ] || die "$ROOTFS/bin/busybox missing or not executable"
 fi
-[ -x "$ROOTFS/bin/busybox" ] || die "$ROOTFS/bin/busybox missing or not executable"
 MODDIR="$ROOTFS/lib/modules/$(ls "$ROOTFS/lib/modules" | head -n 1)"
 [ -d "$MODDIR" ] || die "no modules under $ROOTFS/lib/modules"
 for c in mkbootimg readelf python3 cpio; do
@@ -287,7 +319,7 @@ fi
 [ -n "${DTB:-}" ] && [ -f "$DTB" ] || die "DTB not found (set DTB=/path/to/file.dtb)"
 log "device tree: $DTB"
 
-WORK="$(mktemp -d)"
+WORK="$(mktemp -d -p "${TMPDIR:-/var/tmp}")"
 trap 'rm -rf "$WORK"' EXIT
 
 # The lk reads the appended-DTB offset from byte 0x2c of the zImage, so the
@@ -416,6 +448,9 @@ build_sd_image() {
 	truncate -s "${ROOT_MB}M" "$WORK/root-part.img"
 	fakeroot -- env STAGE="$WORK/sd-root" IMG="$WORK/root-part.img" sh -c '
 		chown -R 0:0 "$STAGE"
+		# nuxel: keep the quentin user home writable by uid 1000 (the
+		# blanket chown above would make it root-owned).
+		[ -d "$STAGE/home/quentin" ] && chown -R 1000:1000 "$STAGE/home/quentin"
 		mke2fs -q -t ext4 -F -L SAIMAA_ROOT -E root_owner=0:0 -d "$STAGE" "$IMG"
 	'
 
@@ -468,12 +503,20 @@ fi
 
 case "$TARGET" in
 boot)
-	build_bootimg ramdisk
+	if [ "$ROOTFS_VARIANT" != "nuxel-debian13-armhf" ]; then
+		build_bootimg ramdisk
+	else
+		log "nuxel: skipping the ramdisk boot.img (~900 MiB rootfs does not fit the phone's RAM; SD boot only)"
+	fi
 	build_bootimg rootfs
 	stage_efiesp
 	;;
 sd|all)
-	build_bootimg ramdisk
+	if [ "$ROOTFS_VARIANT" != "nuxel-debian13-armhf" ]; then
+		build_bootimg ramdisk
+	else
+		log "nuxel: skipping the ramdisk boot.img (~900 MiB rootfs does not fit the phone's RAM; SD boot only)"
+	fi
 	build_bootimg rootfs
 	stage_efiesp
 	build_sd_image

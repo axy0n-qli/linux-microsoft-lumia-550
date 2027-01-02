@@ -1,0 +1,12 @@
+393cfcb80d269bdbb2a978159272c4c4  usr/lib/arm-linux-gnueabihf/spa-0.2/bluez5/libspa-bluez5.so
+3e2def78f703c2b3360fbe61921acf0d  usr/lib/arm-linux-gnueabihf/spa-0.2/bluez5/libspa-codec-bluez5-aptx.so
+9a2de7edb5e969ee6a2eb773a1d0e9ef  usr/lib/arm-linux-gnueabihf/spa-0.2/bluez5/libspa-codec-bluez5-faststream.so
+27576d94bdb6dc2b04533de4679be43f  usr/lib/arm-linux-gnueabihf/spa-0.2/bluez5/libspa-codec-bluez5-g722.so
+abd3c9dab3a4d9aa4821631d81ccb62d  usr/lib/arm-linux-gnueabihf/spa-0.2/bluez5/libspa-codec-bluez5-lc3.so
+9d22f790ce008eaa491d6d906d001973  usr/lib/arm-linux-gnueabihf/spa-0.2/bluez5/libspa-codec-bluez5-ldac.so
+b1e512b2dfa95d81b1b48703157d35c4  usr/lib/arm-linux-gnueabihf/spa-0.2/bluez5/libspa-codec-bluez5-opus-g.so
+1e6b29bf3bc41df1a799e4f7c02da34b  usr/lib/arm-linux-gnueabihf/spa-0.2/bluez5/libspa-codec-bluez5-opus.so
+82856ffe2bcd533f2f96535f8533ed95  usr/lib/arm-linux-gnueabihf/spa-0.2/bluez5/libspa-codec-bluez5-sbc.so
+d79f195e3c90892e927fddc1a0a2aa44  usr/share/doc/libspa-0.2-bluetooth/changelog.Debian.gz
+56a57df2d7f0310f17263b2e851d97ed  usr/share/doc/libspa-0.2-bluetooth/copyright
+0bb89bf348f46349dc53e53eaeed88be  usr/share/spa-0.2/bluez5/bluez-hardware.conf

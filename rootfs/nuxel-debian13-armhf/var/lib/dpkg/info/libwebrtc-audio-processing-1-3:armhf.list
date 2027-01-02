@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/lib
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/arm-linux-gnueabihf/libwebrtc-audio-processing-1.so.3
+/usr/share
+/usr/share/doc
+/usr/share/doc/libwebrtc-audio-processing-1-3
+/usr/share/doc/libwebrtc-audio-processing-1-3/changelog.Debian.armhf.gz
+/usr/share/doc/libwebrtc-audio-processing-1-3/changelog.Debian.gz
+/usr/share/doc/libwebrtc-audio-processing-1-3/copyright

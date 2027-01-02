@@ -1,0 +1,31 @@
+#!/bin/sh
+
+set -e
+
+if [ "$1" = triggered ]; then
+    "/usr/lib/arm-linux-gnueabihf/glib-2.0/gio-querymodules" "/usr/lib/arm-linux-gnueabihf/phosh/plugins" || true
+    "/usr/lib/arm-linux-gnueabihf/glib-2.0/gio-querymodules" "/usr/lib/arm-linux-gnueabihf/phosh/plugins/prefs" || true
+    exit 0
+fi
+
+# Automatically added by dh_installsystemd/13.24.2
+if [ "$1" = "configure" ] || [ "$1" = "abort-upgrade" ] || [ "$1" = "abort-deconfigure" ] || [ "$1" = "abort-remove" ] ; then
+	if deb-systemd-helper debian-installed 'phosh.service'; then
+		# The following line should be removed in trixie or trixie+1
+		deb-systemd-helper unmask 'phosh.service' >/dev/null || true
+
+		if deb-systemd-helper --quiet was-enabled 'phosh.service'; then
+			# Create new symlinks, if any.
+			deb-systemd-helper enable 'phosh.service' >/dev/null || true
+		fi
+	fi
+
+	# Update the statefile to add new symlinks (if any), which need to be cleaned
+	# up on purge. Also remove old symlinks.
+	deb-systemd-helper update-state 'phosh.service' >/dev/null || true
+fi
+# End automatically added section
+
+
+"/usr/lib/arm-linux-gnueabihf/glib-2.0/gio-querymodules" "/usr/lib/arm-linux-gnueabihf/phosh/plugins" || true
+"/usr/lib/arm-linux-gnueabihf/glib-2.0/gio-querymodules" "/usr/lib/arm-linux-gnueabihf/phosh/plugins/prefs" || true

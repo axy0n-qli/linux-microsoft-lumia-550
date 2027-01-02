@@ -1,0 +1,5 @@
+c4341933452b007998cd4bbc97f25b87  usr/lib/arm-linux-gnueabihf/libproxy.so.0.5.9
+2dd4ca4ed913b5de56ea3373e07a84bb  usr/lib/arm-linux-gnueabihf/libproxy/libpxbackend-1.0.so
+10be265e2b4c381fff82e71510de5dce  usr/share/doc/libproxy1v5/changelog.Debian.gz
+2d5e7c97ca0f7d068126336c5777c00b  usr/share/doc/libproxy1v5/copyright
+590eb478ead5a28792c9ece602e90e7a  usr/share/lintian/overrides/libproxy1v5

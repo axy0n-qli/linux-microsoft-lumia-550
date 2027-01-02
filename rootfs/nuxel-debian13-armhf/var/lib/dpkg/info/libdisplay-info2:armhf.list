@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/lib
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/arm-linux-gnueabihf/libdisplay-info.so.0.2.0
+/usr/share
+/usr/share/doc
+/usr/share/doc/libdisplay-info2
+/usr/share/doc/libdisplay-info2/changelog.Debian.gz
+/usr/share/doc/libdisplay-info2/copyright
+/usr/lib/arm-linux-gnueabihf/libdisplay-info.so.2

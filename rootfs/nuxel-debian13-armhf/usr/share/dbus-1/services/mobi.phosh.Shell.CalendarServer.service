@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=mobi.phosh.Shell.CalendarServer
+Exec=/usr/libexec/phosh-calendar-server

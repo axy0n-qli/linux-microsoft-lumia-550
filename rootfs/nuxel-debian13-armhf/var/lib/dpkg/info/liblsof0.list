@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/lib
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/arm-linux-gnueabihf/liblsof.so.0.0.0
+/usr/share
+/usr/share/doc
+/usr/share/doc/liblsof0
+/usr/share/doc/liblsof0/changelog.Debian.gz
+/usr/share/doc/liblsof0/changelog.gz
+/usr/share/doc/liblsof0/copyright
+/usr/lib/arm-linux-gnueabihf/liblsof.so.0

@@ -1,0 +1,2 @@
+# Triggers added by Samba:debian/genshlibs 2:4.22.11+dfsg-0+deb13u3
+activate-noawait ldconfig

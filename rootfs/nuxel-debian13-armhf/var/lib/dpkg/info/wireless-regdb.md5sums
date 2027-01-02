@@ -1,0 +1,8 @@
+f90f67fbb0bc2f8490c8266557630e92  usr/lib/firmware/regulatory.db-debian
+f90f67fbb0bc2f8490c8266557630e92  usr/lib/firmware/regulatory.db-upstream
+eb7b4b7f90d54ecdd5b14fb8e69bf32b  usr/lib/firmware/regulatory.db.p7s-debian
+37d15dd7840f35213ce48f59250c8c6a  usr/lib/firmware/regulatory.db.p7s-upstream
+dced2ab79da4c9e362d03639ccae5140  usr/share/doc/wireless-regdb/README.Debian
+379e6d407a77b644b29f753881c915fc  usr/share/doc/wireless-regdb/changelog.Debian.gz
+970a2e15713037a37a301e343210bad4  usr/share/doc/wireless-regdb/copyright
+f36367764a86a60156caaf98caba0d0a  usr/share/man/man5/regulatory.db.5.gz

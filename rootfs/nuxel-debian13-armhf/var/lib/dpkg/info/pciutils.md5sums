@@ -1,0 +1,14 @@
+13fabee1d7d9d7bf5feb71fac1a465cb  usr/bin/lspci
+0b711947daf1fd3b364b729f75b9c5f4  usr/bin/pcilmr
+15a4a5491e07f8d2c5566ebf20d6bcb3  usr/bin/setpci
+073a6df3ec4f6a02f8539e01f0bea6b7  usr/sbin/update-pciids
+d1290c25289fe3cddc1c2a2c4cc20d51  usr/share/doc/pciutils/README.gz
+4884f6f0dcf69a78b89c27797bcbe591  usr/share/doc/pciutils/changelog.Debian.gz
+f80edefd0a0099cd5c6d77ed372cc0d4  usr/share/doc/pciutils/changelog.gz
+f4921ad0ec761ee27f9006e89de6ba07  usr/share/doc/pciutils/copyright
+9a89ca6f3d226f863efae1db682e55b3  usr/share/man/man5/pci.ids.5.gz
+44cc65f51f8df2741271cf261a96a69a  usr/share/man/man7/pcilib.7.gz
+18e67424a8138aa65d37b470d521f81a  usr/share/man/man8/lspci.8.gz
+28c4339f6ec03d5ba13566b7df3a1b40  usr/share/man/man8/pcilmr.8.gz
+cc695159339daa9e1f2ed63c00c337c7  usr/share/man/man8/setpci.8.gz
+793a168010c187df9d02b9b4f3b6f2e9  usr/share/man/man8/update-pciids.8.gz

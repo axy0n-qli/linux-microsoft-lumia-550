@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/lib
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/arm-linux-gnueabihf/libopenfec.so.1.4.2
+/usr/share
+/usr/share/doc
+/usr/share/doc/libopenfec1
+/usr/share/doc/libopenfec1/changelog.Debian.gz
+/usr/share/doc/libopenfec1/changelog.gz
+/usr/share/doc/libopenfec1/copyright
+/usr/lib/arm-linux-gnueabihf/libopenfec.so.1

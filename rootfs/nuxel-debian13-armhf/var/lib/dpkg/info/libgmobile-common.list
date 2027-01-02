@@ -1,0 +1,16 @@
+/.
+/usr
+/usr/lib
+/usr/lib/udev
+/usr/lib/udev/hwdb.d
+/usr/lib/udev/hwdb.d/61-gmobile-wakeup.hwdb
+/usr/lib/udev/rules.d
+/usr/lib/udev/rules.d/61-gmobile.rules
+/usr/share
+/usr/share/doc
+/usr/share/doc/libgmobile-common
+/usr/share/doc/libgmobile-common/changelog.Debian.gz
+/usr/share/doc/libgmobile-common/copyright
+/usr/share/man
+/usr/share/man/man5
+/usr/share/man/man5/gmobile.udev.5.gz

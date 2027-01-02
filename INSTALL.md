@@ -56,12 +56,17 @@ ACPI tables (device `TSC1`, `_HID MSHW1003`): I2C5 (`blsp_i2c5`, 400 kHz) at
 address 0x4B, interrupt on TLMM gpio13 (edge, active low). The DTB enables
 `blsp_i2c5` with a `syna,rmi4-i2c` child (functions f01/f12); the in-kernel
 rmi4 stack (`rmi_core`/`rmi_i2c` modules, loaded from `rcS`) registers a
-multitouch `input0` device (X11 picks it up through libinput/evdev).
+multitouch `input0` device. Validated end-to-end in X: the xfce4 desktop
+reacts to touches (`xinput list` shows "Synaptics PLG0490-01").
 
-**X/touch (udev):** Xorg relies on udev to enumerate input devices, so the
-alpine rootfs ships eudev (`udevd` is started from `rcS`). If you install X
-manually (`apk add xfce4`), keep `udevd` running before `startxfce4`
-(`apk add udev` if it is missing) — otherwise X sees no touchscreen.
+**X/touch (udev):** Xorg relies on udev to enumerate input devices, and
+uevents are multicast — `input0` registers before `udevd` starts, so
+`rcS` cold-plugs it (`udevadm trigger --action=add` + `settle`) after
+starting `udevd --daemon`; the alpine rootfs ships eudev for this. Start X
+only after boot has settled (the device tagged); if X was started earlier
+it will not see the touchscreen until restarted. If you install X
+manually (`apk add xfce4`), make sure `udevd` is running
+(`apk add udev` if it is missing).
 
 **Stock Windows SSD (NTFS):** the phone's Windows partition (`mmcblk0p32`)
 is NTFS with LZX/XPRESS-compressed files. The `ntfs3` module (with
@@ -104,7 +109,8 @@ bootable card, LK falls back to fastboot over USB.
   (unlock, mass storage mode, BCD editing).
 - A Linux PC with `mkbootimg`, `cpio`, `python3`, `readelf`, `dd`, e2fsprogs
   (`mke2fs`, `e2fsck`, `debugfs`), `sfdisk` and `fakeroot`.
-- A microSD card of at least 256 MiB + a card reader (any larger card works:
+- A microSD card of at least 256 MiB (the `nuxel` variant needs at least a
+  1 GiB card) + a card reader (any larger card works:
   the first boot expands `/` to the card's full capacity).
 - From this repository: `boot/BootShim.efi` (SHA-256
   `21fc9efd2090ece34fe681a513cc87f3590265100412b214128b5a12b3cc4981`) and the
@@ -297,9 +303,12 @@ replaced it.
 
 The interactive menu asks for:
 
-1. the **rootfs variant** — `minimal` (BusyBox + `bash` + `neofetch`, default)
-   or `alpine` (Alpine Linux v3.25 userspace); both use the same kernel, both
-   have the `root` and `user` accounts with the password `root`;
+1. the **rootfs variant** — `minimal` (BusyBox + `bash` + `neofetch`, default),
+   `alpine` (Alpine Linux v3.25 userspace) or `nuxel` (Debian 13 + systemd +
+   NetworkManager + Phosh); minimal/alpine use the same kernel and have the
+   `root` and `user` accounts with the password `root`; nuxel has `root` and
+   `quentin` accounts (password `root`) and defaults to a 2048 MiB image
+   (its rootfs is ~850 MiB);
 2. **what to build** — everything (boot images + EFIESP payload + SD image),
    boot images only, or everything + flash;
 3. the **SD image size** (MiB) and `/boot` size when building the SD image;
@@ -374,15 +383,17 @@ Current outputs (regenerate with `./build-img.sh`):
 
 | File | Size | SHA-256 |
 |---|---:|---|
-| `img-out/boot.img` (ramdisk) | 43,798,528 bytes | `5966830359c381bc2a8c259cdfd6afba2cfccbf9329fe7939ac29df59bcecb44` |
-| `img-out/boot-rootfs.img` (rootfs) | 5,908,480 bytes | `9ccb49e06bd14db5c1df3161d47e99bfebe3c9cb84e888661c1477ac6ebcb190` |
-| `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `52abed3a5ea97f3c5aeb0c4de840a85e54cc7ba87d6dc7438a5a6599f706d30d` |
+| `img-out/boot.img` (ramdisk) | 43,917,312 bytes | `6923380f9f2a90bfaf24df0aabcd8cfb1b2f331a95a79d94a9c9ae718db558f7` |
+| `img-out/boot-rootfs.img` (rootfs) | 6,027,264 bytes | `92e34429280df81cf7b390dc803d926e20e76e0794ebe60d045684533060e3e9` |
+| `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `4ee850fd300a67f73ffcb4e15e7b26670350969a92ffff183b237a22fd80912b` |
+| `img-out/saimaa-sd-nuxel.img` (nuxel) | 2,147,483,648 bytes | `597a942a0966bea340e2ddf40295056bacea4f1a2a127907eabec572c0921703` |
 
 (The `alpine` variant produces a different SD image hash; `boot-rootfs.img`
 depends only on the kernel/DTB, not on the rootfs variant.) Both boot images
-use `kernel/zImage` (5,878,272 bytes, SHA-256
-`4c5e3b756637d1cf3dea4032a6c36ee5e232f279dcf263341bc7edbd53e3b271`, kernel
-version `6.1.0-saimaa`, bootup logo enabled) and the `no-map` DTB (SHA-256
+use `kernel/zImage` (5,997,056 bytes, SHA-256
+`a949229ba2a08216995da6352835d41d653798f586e0708b57ebbe7b717d76a3`, kernel
+version `6.1.0-saimaa`, bootup logo enabled; carries the namespaces,
+cgroup v2 controllers and fanotify the nuxel systemd userspace needs) and the `no-map` DTB (SHA-256
 `0eab82ec2edea4e653fda998efed891d6517da0a972bddc676c74e26f46eff0e`, Wi-Fi
 WCNSS subsystem enabled).
 
@@ -395,6 +406,37 @@ to inspect it:
 ./unpack-bootimg.sh img-out/boot-rootfs.img # zImage, appended.dtb; ramdisk: none
 sfdisk -l img-out/saimaa-sd.img             # SD partition table (no sudo needed)
 ```
+
+### 3.3 The nuxel variant (Debian 13 + systemd)
+
+`./build-img.sh -r nuxel-debian13-armhf` builds the Nuxel "Legacygeddon"
+Debian 13 (trixie) armhf image (systemd + NetworkManager + Phosh). It
+defaults to a 2048 MiB SD image (the rootfs is ~850 MiB; use a card of at
+least 1 GiB — `growroot` still expands `/` to the whole card on first boot,
+with Debian's `resize2fs`).
+
+What it carries from the bring-up work: the 6.1.0-saimaa kernel modules
+(`usr/lib/modules/`), the phone's own WCNSS firmware + prima NV
+(`usr/lib/firmware/`), the Synaptics touchscreen stack (the rmi4 modules are
+loaded deterministically from `/etc/modules-load.d/saimaa.conf`;
+systemd-udevd cold-plugs the device, so libinput/Phosh see it), the static
+`growroot` helper and `systemd-timesyncd` (enabled, Debian NTP pool — the
+phone has no working RTC). The kernel itself carries the namespaces,
+cgroup v2 controllers and fanotify systemd needs.
+
+After booting (console login on tty1):
+
+- **Accounts**: `root` and `quentin`, both password `root`.
+- **Wi-Fi**: connect once with NetworkManager — it auto-reconnects at every
+  boot: `nmcli device wifi connect "SSID" password "PASSPHRASE"`.
+- **Clock**: `systemd-timesyncd` steps the clock from the Debian NTP pool
+  once the network is up.
+- **SSH**: `ssh.service` is enabled with generated host keys; over the USB
+  gadget the phone is at 172.16.42.1 (NetworkManager `usb0` profile), so
+  `ssh root@172.16.42.1` works from the host.
+- **Desktop**: from a tty1 login run `phosh-session` (or
+  `LIBGL_ALWAYS_SOFTWARE=1 phosh-session` for software rendering). The
+  touchscreen works through libinput (`sudo libinput list-devices`).
 
 ---
 

@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<!--
+     The GNU Free Documentation License 1.1 in DocBook
+     Markup by Eric Baudais <baudais@okstate.edu>
+     Maintained by the GNOME Documentation Project
+     http://developer.gnome.org/projects/gdp
+     Version: 1.0.1
+     Last Modified: Dec 16, 2000
+-->
+<article id="index" lang="gl">
+   <articleinfo>
+    <title>Licenza de Documentación Libre de GNU</title>
+      <releaseinfo>Versión 1.1, Marzal 2000</releaseinfo>
+      
+      <copyright><year>2000</year><holder>Free Software Foundation, Inc.</holder></copyright>
+
+      <author><surname>Free Software Foundation</surname></author>
+
+      <publisher role="maintainer">
+        <publishername>Proxecto de documentación de GNOME</publishername>
+      </publisher>
+
+      <revhistory>
+        <revision><revnumber>1.1</revnumber> <date>2000-03</date></revision>
+      </revhistory>
+      
+      <legalnotice id="legalnotice">
+	<para><address>Free Software Foundation, Inc. 
+             <street>51 Franklin Street, Fifth Floor</street>, 
+             <city>Boston</city>, 
+             <state>MA</state> <postcode>02110-1301</postcode>
+	    <country>USA</country></address>. Permítese a todo o mundo copiar e distribuír copias literais deste documento de licenzo, pero non se permite modifícalo.</para>
+      </legalnotice>
+
+      <abstract role="description"><para>O propósito desta Licenza é permitir que un manual, libro de texto, ou outro documento escrito sexa <quote>libre</quote> no sentido de libertade: asegurar a todo o mundo a libertade efectiva de copialo e redistribuilo, con ou sen modificacións, de maneira comercial ou non. En segundo termo, esta Licenza fornece ao autor e ao editor unha maneira de obter recoñecemento polo seu traballo, sen que se lle considere responsábel das modificacións realizadas por outros.</para></abstract>
+    
+    <othercredit class="translator">
+      <personname>
+        <firstname>Fran Diéguez</firstname>
+      </personname>
+      <email>frandieguez@gnome.org</email>
+    </othercredit>
+    <copyright>
+      
+        <year>2009-2023</year>
+      
+      <holder>Fran Diéguez</holder>
+    </copyright>
+  </articleinfo>
+      
+
+  <sect1 id="fdl-preamble" label="0">
+    <title>PREÁMBULO</title>
+    <para>O propósito desta Licenza é permitir que un manual, libro de texto, ou outro documento escrito sexa <quote>libre</quote> no sentido de libertade: asegurar a todo o mundo a libertade efectiva de copialo e redistribuilo, con ou sen modificacións, de maneira comercial ou non. En segundo termo, esta Licenza fornece ao autor e ao editor unha maneira de obter recoñecemento polo seu traballo, sen que se lle considere responsábel das modificacións realizadas por outros.</para>
+    
+    <para>Esta Licenza é de tipo <quote>copyleft</quote>, o que significa que os traballos derivados do documento deben á súa vez ser libres no mesmo sentido. Complementa a Licenza Pública Xeneral de GNU, que é unha licencia tipo copyleft deseñada para o software libre.</para>
+    
+    <para>Deseñamos esta Licenza para usala en manuais de software libre, xa que o software libre necesita documentación libre: un programa libre debe vir con manuais que ofrezan a mesmas liberdades que o software. Pero esta licenza non se limita a manuais de software; pode usarse para calquera texto, sen ter en conta a súa temática ou se se publica como libro impreso ou non. Recomendamos esta licenza principalmente para traballos cuxo fin sexa instrutivo ou de referencia.</para>
+  </sect1>
+  <sect1 id="fdl-section1" label="1">
+    <title>APLICABILIDADE E DEFINICIÓNS</title>
+    <para id="fdl-document">Esta Licenza aplícase a calquera manual ou outro traballo, en calquera soporte, que conteña unha nota do propietario dos dereitos de autor que indique que pode ser distribuído baixo os termos desta Licenza. En diante a palabra <quote>Documento</quote> referirase a calquera de devanditos manuais ou traballos. Calquera persoa é un licenciatario e será referido como <quote>Vostede</quote>. intelectual.</para>
+    
+    <para id="fdl-modified">Unha <quote>Versión Modificada</quote> do Documento significa calquera traballo que conteña o Documento ou unha porción do mesmo, xa sexa unha copia literal ou con modificacións e/ou traducións a outro idioma.</para>
+	
+    <para id="fdl-secondary">Unha <quote>Sección Secundaria</quote> é un apéndice con título ou unha sección preliminar do <link linkend="fdl-document">Documento</link> que trata exclusivamente da relación entre os autores ou editores e o tema xeral do Documento (ou temas relacionados) pero que non contén nada que entre directamente en devandito tema xeral (por exemplo, se o Documento é en parte un texto de matemáticas, unha Sección Secundaria pode non explicar nada de matemáticas). A relación pode ser unha conexión histórica co tema ou temas relacionados, ou unha opinión legal, comercial, filosófica, ética ou política acerca deles.</para>
+
+    <para id="fdl-invariant">As <quote>Seccións Invariantes</quote> son certas <link linkend="fdl-secondary">Seccións Secundarias</link> cuxos títulos son designados como Secciones Invariantes na nota que indica que o <link linkend="fdl-document">Documento</link> se publica baixo esta Licenza.</para>
+    
+    <para id="fdl-cover-texts">Os <quote>Textos de Cuberta</quote> son certas pasaxes curtas de texto que se listan como Textos de Cuberta Dianteira ou Textos de Cuberta Traseira na nota que indica que o <link linkend="fdl-document">documento</link> é liberado baixo esta Licenza.</para>
+	
+    <para id="fdl-transparent">Unha <quote>copia Transparente</quote> do <link linkend="fdl-document">Documento</link>, significa unha copia para lectura en máquina, representada nun formato cuxa especificación está dispoñible ao público en xeral, apto para que os contidos poidan ser vistos e editados directamente con editores de texto xenéricos ou (para imaxes compostas por puntos) con programas xenéricos de manipulación de imaxes ou (para debuxos) con algún editor de debuxos amplamente dispoñible, e que sexa adecuado como entrada para formateadores de texto ou para a súa tradución automática a formatos adecuados para formateadores de texto. Unha copia feita nun formato definido como Transparente, pero cuxo marcaxe ou ausencia del sexa deseñado para impedir ou dificultar modificacións posteriores por parte dos lectores non é Transparente. Un formato de imaxe non é Transparente se se usa para unha cantidade de texto substancial. Unha copia que non é <quote>Transparente</quote> denomínase <quote>Opaca</quote>.</para>
+    
+    <para>Como exemplos de formatos axeitados para copias Transparentes están ASCII puro sen marcaxe, formato de entrada de Texinfo, formato de entrada de LaTeX, SGML ou XML usando unha DTD dispoñíbel publicamente, e HTML, PostScript ou PDF simples, que sigan os estándares e deseños para que os modifiquen persoas. Os formatos Opacos inclúen formatos privativos que poden ser leídos e editados únicamente en procesadores de textos privativos, SGML ou XML para os cales as DTD e/ou ferramentas de procesamento non estén amplamente dispoñíbeis, e HTML, PostScript ou PDF xenerados por algún procesadores de textos só como saída.</para>
+    
+    <para id="fdl-title-page">A <quote>Portada</quote> significa, nun libro impreso, a páxina de título, máis as páxinas seguintes que sexan necesarias para manter lexibelmente o material que esta Licenza require na portada. Para traballos en formatos que teñen páxina de portada como tal, <quote>Portada</quote>significa o texto cercano á aparición máis prominente do título do traballo precedento o comezo do corpo do texto.</para>
+  </sect1>
+    
+  <sect1 id="fdl-section2" label="2">
+    <title>COPIA LITERAL</title>
+    <para>Vostede pode copiar e distribuir o <link linkend="fdl-document">Documento</link> en calquera medio, sexa en forma comercial ou non, sempre e cando forneza esta Licenza, as notas de copyright e a nota que indica que esta Licenza se aplica ao Documento reproducíndoa en todas as copias e que vostede non engada ningunha outra condición ás expostas nesta Licencia. Vostede non pode usar medidas técnicas para obstruir ou controlar a lectura ou copia posterior das copias que vostede faga ou distribuia. Porén, vostede pode aceptar compensación a cambio das copias. Se distribúe un número suficientemente grande de copias también deberá seguir as condicións da <link linkend="fdl-section3">sección 3</link>.</para>
+    
+    <para>Vostede tamén pode prestar copias, baixo as mesmas condicións estabelecidas anteriormente, e pode exhibir copias publicamente.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section3" label="3">
+    <title>COPIADO EN CANTIDADE</title>
+    <para>Se publica copias impresas do <link linkend="fdl-document">Documento</link> que sobrepasen as 100, e a nota de licenza do Documento exige <link linkend="fdl-cover-texts">Textos de Cuberta</link>, debe incluílas copias con cubertas que leven en forma clara e lexíbel todos esos Textos de Cuberta: Textos de Cuberta Dianteira na cuberta dianteira e Textos de Cuberta Traseira na cuberta traseira. Ambas cubertas deben identificalo a Vostede clara e lexibelmente como editor de tales copias. A cuberta debe mostrar o título completo con todas as palabras igualmente prominentes e visíbeis. Ademáis pode engadir outro material nas cubertas. As copias con cambios limitados ás cubertas, sempre que conserven o título do <link linkend="fdl-document">Documento</link> e satisfagan estas condicións, poden considerarse como copias literais en todos os aspectos.</para>
+    
+    <para>Se os textos requiridos para a cuberta son moi voluminosos para que axusten lexibelmente, debe colocar os primeiros (tantos como sexa razonábel colocar) na verdadeira cuberta e situar o resto en páxinas adxacentes.</para>
+    
+    <para>Se publica ou distribúe copias <link linkend="fdl-transparent">opacas</link> do <link linkend="fdl-document">documento</link> con máis de 100, debe incluír unha máquina: copia lexible <link linkend="fdl-transparent">transparente</link> xunto con cada copia opaca, ou indicar en ou con cada copia opaca unha localización de rede informática accesible ao público que conteña unha copia transparente completa do documento, sen material engadido, ao que o público xeral que usa a rede ten acceso para descargar de forma anónima sen cargos utilizando protocolos de rede estándar públicos. Se utiliza esta última opción, debe tomar medidas razoablemente prudentes, cando comece a distribución de copias opacas en cantidade, para asegurarse de que esta copia transparente permanecerá accesible no lugar indicado ata polo menos un ano despois da última vez que distribuíu unha copia. Copia opaca (directamente ou a través dos seus axentes ou venda polo miúdo) desa edición ao público.</para>
+    
+    <para>Se solicita, aínda que non é requisito, que se poña en contacto cos autores do <link linkend="fdl-document">Documento</link> antes de redistribuir gran número de copias, para darlles a oportunidade de que fornecerlle unha versión actualizada do Documento.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section4" label="4">
+    <title>MODIFICACIÓNS</title>
+    <para>Pode copiar e distribuír unha <link linkend="fdl-modified">Versión modificada</link> do <link linkend="fdl-document">Documento</link> baixo as condicións das seccións <link linkend="fdl -section2">2</link> e <link linkend="fdl-section3">3</link> anteriores, sempre que liberes a Versión Modificada precisamente baixo esta Licenza, coa Versión Modificada ocupando o papel do Documento, licenciándose así a distribución e modificación da Versión Modificada a quen posúa unha copia dela. Ademais, debes facer estas cousas na versión modificada:</para>
+    
+    <itemizedlist mark="upper-alpha">
+      <listitem>
+	  <para>Use na <link linkend="fdl-title-page">Páxina de título</link> (e nas portadas, se é o caso) un título distinto ao do <link linkend="fdl-document">Documento</link>. ligazón&gt;, e das de versións anteriores (que, se as houbese, deberían figurar na sección Historial do Documento). Podes usar o mesmo título que unha versión anterior se o editor orixinal desa versión dá permiso.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Lista na <link linkend="fdl-title-page">Páxina de título</link>, como autores, unha ou máis persoas ou entidades responsables da autoría das modificacións no <link linkend="fdl-modified">Modificado Versión</link>, xunto con polo menos cinco dos autores principais do <link linkend="fdl-document">Documento</link> (todos os seus autores principais, se ten menos de cinco).</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Mostrar na <link linkend="fdl-title-page">Portada</link> como editor o nome do editor da <link linkend="fdl-modified">Versión Modificada</link>.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Conserva todos os avisos de copyright do <link linkend="fdl-document">Documento</link>.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Engade un aviso de copyright apropiado para as túas modificacións xunto aos outros avisos de copyright.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Inclúa, inmediatamente despois do aviso de dereitos de autor, un aviso de licenza que outorgue o permiso público para usar a <link linkend="fdl-modified">Versión modificada</link> baixo os termos desta licenza, no formulario que se mostra no anexo a continuación.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Incluir, inmediatamente despois dese aviso de licenza, a lista completa de <link linkend="fdl-invariant">Seccións invariantes</link> e dos <link linkend="fdl-cover-texts">Textos de Cuberta</link> que sexan requiridos no aviso de Licenza do <link linkend="fdl-document">Documento</link> orixinal.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Incluir unha copia sen modificación desta Licenza.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Preserve a sección titulada <quote>Historial</quote> e o seu título e engada un elemento que conteña polo menos o título, o ano, os novos autores e o editor da <link linkend="fdl-modified">Versión modificada</link> como se indica na páxina <link linkend="fdl-title-page">Título</link>. Se non hai ningunha sección titulada <quote>Historial</quote> no <link linkend="fdl-document">Documento</link>, cree unha que indique o título, o ano, os autores e o editor do documento como se indica na súa Páxina de título, a continuación, engada ademais un elemento describindo a Versión modificada, como se estabeleceu na anterior sentencia.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Conserva a localización da rede, se a houbera, indicada no <link linkend="fdl-document">Documento</link> para o acceso público a unha copia <link linkend="fdl-transparent">transparente</link> do documento , e así mesmo as localizacións de rede indicadas no Documento para as versións anteriores nas que se baseou. Estes pódense colocar na sección <quote>Historial</quote>. Pode omitir unha localización en rede para un traballo que foi publicado polo menos catro anos antes do propio Documento, ou se o editor orixinal da versión á que se refire dá permiso.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>En calquera sección titulada <quote>Agradecementos</quote> ou <quote>Adicatorias</quote>, conservar o título da sección e conservar nela toda a sustancia e o tono dos agradecementos e/ou adicatorias incluidas por cada contribuínte.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Conservar todas as notas de copyright do <link linkend="fdl-document">Documento</link>.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Eliminar calquera  sección titulada <quote>Aprobacións</quote>. Tales sección non poden estar incluidas nas<link linkend="fdl-modified">Versións Modificadas</link>.</para>
+      </listitem>
+      
+      <listitem>
+	  <para>Non cambiar o título de ninguna sección existente a <quote>Aprobacións</quote> nin a un que entre en conflito con el dalgunha <link linkend="fdl-invariant">Sección Invariante</link>.</para>
+      </listitem>
+    </itemizedlist>
+    
+    <para>Se a <link linkend="fdl-modified">Versión Modificada</link> inclúe seccións ou apéndices novos que se califiquen como <link linkend="fdl-secondary">Seccións Secundarias</link> e non conteñen ningún material copiado do Documento, pode opcionalmente designar algunas ou todas esas sessións como invariantes. Para facelo, engada os seus títulos á lista de <link linkend="fdl-invariant">Seccións Invariantes</link> no aviso de licenza da Versión Modificada. Tales títulos deben ser distintos de calquera outro título de sección.</para>
+    
+    <para>Pode engadir unha sección titulada <quote>Aprobacións</quote>, sempre que conteña únicamente aprobacións do súa <link linkend="fdl-modified">Versión Modificada</link> por outras fontes --por exemplo, observacións de compañeiros ou que o texto foi aprobado por unha organización como definición oficial dun estándar.</para>
+    
+    <para>Podes engadir un fragmento de ata cinco palabras como <link linkend="fdl-cover-texts">Texto da portada</link>, e un fragmento de ata 25 palabras como <link linkend="fdl- cover-texts">Texto de contraportada</link>, ata o final da lista de <link linkend="fdl-cover-texts">Textos de portada</link> no <link linkend="fdl-modified">Versión modificada</link>. Só se pode engadir unha parte do texto da portada e outra do texto da contraportada (ou mediante acordos feitos por) calquera entidade. Se o <link linkend="fdl-document">Documento</link> xa inclúe un texto de portada para a mesma portada, engadido previamente por ti ou por acordo feito pola mesma entidade na que actúas, non podes engadir outro; pero pode substituír o antigo, co permiso explícito do editor anterior que engadiu o antigo.</para>
+    
+    <para>Con esta Licenza nin os autores nin os editores do<link linkend="fdl-document">Documento</link> dan permiso para usar os seus nomes para publicidade nin para asegurar ou implicar aprobación de calquera <link linkend="fdl-modified">Versión Modificada</link>.</para>
+  </sect1>
+    
+  <sect1 id="fdl-section5" label="5">
+    <title>COMBINACIÓN DE DOCUMENTOS</title>
+    <para>Vostede pode combinar o <link linkend="fdl-document">Documento</link> con outros documentos liberados baixo esta Licenza, baixo os termos definidos nesta sección <link linkend="fdl-section4">Sección 4</link> máis arriba para versión modificadas, sempre que inclúa na combinación todas as <link linkend="fdl-invariant">Seccións Invariantes</link> de todos os documentos orixinais, sen modificacións, e as liste todas como Secciones Invariantes do seu traballo combinado no seu aviso de licenza.</para>
+    
+    <para>O traballo combinado debe conter só unha copia desta licenza e varias <link linkend="fdl-invariant">Seccións invariantes idénticas</link> poden ser substituídas por unha única copia. Se hai varias Seccións Invariantes co mesmo nome pero con diferentes contidos, faga que o título de cada unha destas seccións sexa único ao engadilo ao final desta, entre parénteses, o nome do autor ou editor orixinais nesa sección, se se coñece ou se non, un número único. Faga o mesmo axuste aos títulos da sección na lista de Seccións Invariantes na nota de licenza de traballo combinada.</para>
+    
+    <para>Na combinación, debes combinar calquera sección titulada <quote>Historia</quote> nos distintos documentos orixinais, formando unha sección titulada <quote>Historia</quote>; igualmente combine calquera sección titulada <quote>Agradecementos</quote> e calquera sección titulada <quote>Dedicatoria</quote>. Debes eliminar todas as seccións tituladas <quote>Avales.</quote></para>
+    </sect1>
+    
+  <sect1 id="fdl-section6" label="6">
+    <title>COLECCIÓNS DE DOCUMENTOS</title>
+    <para>Pode facer unha colección que conste do <link linkend="fdl-document">Documento</link> e de outros documentos publicados baixo esta Licenza, e reemprazar las copias individuais desta Licenza en todos os documentos por unha sola copia que esté incluida na colección, sempre que siga as reglas desta Licencia para cada copia literal de cada un dos documentos en calquera dos demáis aspectos.</para>
+    
+    <para>Pode extraer un único documento desta colección e distribuílo individualmente baixo esta Licenza, sempre que insira unha copia desta Licenza no documento extraído e siga esta Licenza en todos os demais aspectos relativos á copia textual dese documento.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section7" label="7">
+    <title>AGREGACIÓN CON TRABALLOS INDEPENDENTES</title>
+    <para>Unha compilación do <link linkend="fdl-document">Documento</link> ou os seus derivados con outros documentos ou obras independentes e independentes, nun volume ou nun soporte de almacenamento ou distribución, non se considera no seu conxunto unha <link linkend="fdl-modified">Versión modificada</link> do documento, sempre que non se reclame ningún copyright da compilación. A devandita compilación chámase <quote>agregado</quote>, e esta Licenza non se aplica ás outras obras autónomas compiladas así co Documento, debido a que están así compiladas, se non son obras derivadas de o Documento. Se o requisito do <link linkend="fdl-section-texts">Texto de portada</link> da <link linkend="fdl-section3">sección 3</link> é aplicable a estas copias do documento, entón se o O documento é menos dunha cuarta parte do agregado completo, os textos de portada do documento pódense colocar en portadas que envolven só o documento dentro do agregado. En caso contrario, deben aparecer en cubertas ao redor de todo o agregado.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section8" label="8">
+    <title>TRADUCCIÓN</title>
+    <para>A Traducción considérase como un tipo de modificación, polo que vostede pode distribuir traduccións do <link linkend="fdl-document">Documento</link> baixo os termos da <link linkend="fdl-section4">sección 4</link>. A substitución das <link linkend="fdl-invariant">Seccións Invariantes</link> por tarducións require permiso especial dos posuidores do copyright, pero vostede pode incluir tarducións dalgunhas ou todas as Seccións Invariantes xunto coas versión orixinais das mesmas. Pode incluir unha tradución desta Licenza, sempre que inclúa tamén a versión orixinal en inglés desta Licenza. En caso de desacordo entre a tradución e a versión orixinal en inglés desta Licenza, a versión orixinal en Inglés prevalecerá.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section9" label="9">
+    <title>TERMINACIÓN</title>
+    <para>Vostede non pode copiar, modificar, sublicenciar ou distribuir o <link linkend="fdl-document">Documento</link> salvo polo permitido expresamente por esta Licenza. Calquera outro intento de copia, modificación, sublicenciamento ou distribución do Documento é nulo, e dará por terminados automaticamente os seus dereitos baixo esa Licenza. Porén, os terceiros que recibirán copias, ou dereitos, de vostede baixo esta Licenza non verán terminadas as suas licenzas, sempre que permanezan en total conformidade con ela.</para>
+    </sect1>
+    
+  <sect1 id="fdl-section10" label="10">
+    <title>REVISIÓNS FUTURAS DESTA LICENZA</title>
+    <para>A <ulink type="http" url="http://www.gnu.org/fsf/fsf.html">Free Software Foundation</ulink> pode publicar versión novas e revisadas da Licenza de Documentación Libre GNU de vez en cando. Ditas versión novas serán similares en espíritu á presente versión, pero poden diferir en detalles para solucionar novos problemas ou preocupacións. Vexa <ulink type="http" url="http://www.gnu.org/copyleft">http://www.gnu.org/copyleft/</ulink>.</para>
+    
+    <para>Cada versión de Licenza ten un número de versión que o distingue. Se o <link linkend="fdl-document">Documento</link> especifica que se aplica unha versión numerada particular desta licenza ou <quote>calquera versión posterior </quote>, ten a opción de seguir os termos e condicións da versión especificada ou calquera outra versión que fose publicada (non como borrador) pola Free Software Foundation. Se o documento non especifica un número de versión desta licenza, pode escoller calquera versión que fose publicada (non como borrador) pola Free Software Foundation.</para>
+  </sect1>
+
+  <sect1 id="fdl-using" label="none">
+    <title>Adenda</title>
+    <para>Para usar esta licenza nun documento que usted escribira, incluia unha copia de la Licenza no documento e poña o seguinte copyright e notificación de licenza xusto despois da páxina de título:</para>
+    
+    <blockquote>
+      <para>Copyright © AÑO O SEU NOME.</para>
+      <para>Autorízase a copia, distribución e/ou modificación deste documento baixo os termos da Licenza de Documentación Libre de GNU, versión 1.1 ou calquera outra versión posterior publicada pola Free Software Foundation; co <link linkend="fdl-invariant">Seccións invariantes </link> sendo LISTA DOS SEUS TÏTULOS, con <link linkend="fdl-cover-texts">Textos da portada</link> sendo LISTA e con o <link linkend="fdl-cover-texts">Textos da tapa traseira </link> sendo LISTA. Unha copia da licenza está incluída na sección titulada <quote>Licenza de documentación libre de GNU</quote>.</para>
+    </blockquote>
+      
+    <para>Se non ten <link linkend="fdl-invariant">Seccións Invariantes</link>, escriba <quote>sen Secciones Invariantes</quote> no lugar de decir cales son invariantes. Se non ten<link linkend="fdl-cover-texts">Textos de Cuberta Frontal</link>, escriba <quote>sen Textos de Cuberta Frontal</quote>; da mesma maneira para os <link linkend="fdl-cover-texts">Textos de Cuberta Traseira</link>.</para>
+    
+    <para>Se o seu documento contén exemplos de código de programa non triviais, recomendamos liberar estos exemplos en paralelo baixo a licenza de software libre que usted elixa, como a <ulink type="http" url="http://www.gnu.org/copyleft/gpl.html">Licenza Pública General de GNU (GNU General Public License)</ulink>, para permitir o seu uso en software libre.</para>
+  </sect1>
+</article>

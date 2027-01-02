@@ -1,0 +1,16 @@
+56c6019d1539e9e03a5e383112cf0252  usr/lib/arm-linux-gnueabihf/libfreebl3.chk
+4fc2cfcc458859a1a340cb3bba4d558c  usr/lib/arm-linux-gnueabihf/libfreebl3.so
+41fca3d96063cc34398fad0d1d78680a  usr/lib/arm-linux-gnueabihf/libfreeblpriv3.chk
+01f686af7a0f2065a7b3576719d841c5  usr/lib/arm-linux-gnueabihf/libfreeblpriv3.so
+9691120dad06df4bf87b2ab7d52b821d  usr/lib/arm-linux-gnueabihf/libnss3.so
+badb8a83b78d8316a427776a3fb8c0b2  usr/lib/arm-linux-gnueabihf/libnssckbi.so
+d796a4a88cf42ef82697fe2d189e1610  usr/lib/arm-linux-gnueabihf/libnssdbm3.chk
+cf560df80e13781eafd62b1eb01cde6f  usr/lib/arm-linux-gnueabihf/libnssdbm3.so
+8ddcedee2cce38f5a412050de6770bb9  usr/lib/arm-linux-gnueabihf/libnssutil3.so
+c31e7a6d63cc282efe65e1f9ab3cd705  usr/lib/arm-linux-gnueabihf/libsmime3.so
+40741a2adf77dc60830fea251efa70df  usr/lib/arm-linux-gnueabihf/libsoftokn3.chk
+3125dea073288f0ebb38a942d7f67301  usr/lib/arm-linux-gnueabihf/libsoftokn3.so
+e7e4ee327b413068d8b5fa5275a9d4ea  usr/lib/arm-linux-gnueabihf/libssl3.so
+343140895876321e2104a1dda8117059  usr/share/doc/libnss3/changelog.Debian.gz
+a0a372af040e2050034088026cd65cf2  usr/share/doc/libnss3/copyright
+67da7a6e29f8912f7961118646d6bf65  usr/share/lintian/overrides/libnss3

@@ -1,0 +1,15 @@
+/.
+/usr
+/usr/lib
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/arm-linux-gnueabihf/libgweather-4
+/usr/lib/arm-linux-gnueabihf/libgweather-4/Locations.bin
+/usr/lib/arm-linux-gnueabihf/libgweather-4.so.0.400.4
+/usr/share
+/usr/share/doc
+/usr/share/doc/libgweather-4-0t64
+/usr/share/doc/libgweather-4-0t64/NEWS.gz
+/usr/share/doc/libgweather-4-0t64/README.md
+/usr/share/doc/libgweather-4-0t64/changelog.Debian.gz
+/usr/share/doc/libgweather-4-0t64/copyright
+/usr/lib/arm-linux-gnueabihf/libgweather-4.so.0

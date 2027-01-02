@@ -1,0 +1,7 @@
+7c653b1ed426c934bcd3410e18a6fa90  usr/lib/systemd/user/filter-chain.service
+16a2f0b76690a014c1e6760eb40a2bf4  usr/lib/systemd/user/pipewire.service
+1094f9a5371e9539da19ae6c12a626b3  usr/lib/systemd/user/pipewire.socket
+d852b6425cac5092e1c0028f59ac6f02  usr/share/doc/pipewire/NEWS.gz
+4f910cce2baaa7deaf4f284fabfffd9f  usr/share/doc/pipewire/README.Debian.gz
+b4c8181159524a523970bb405919c197  usr/share/doc/pipewire/changelog.Debian.gz
+56a57df2d7f0310f17263b2e851d97ed  usr/share/doc/pipewire/copyright

@@ -1,0 +1,15 @@
+c54d1be7053a478db51edfae7946f6c7  usr/bin/dbus-cleanup-sockets
+a41c7e96b641552415c5fd3549ce485c  usr/bin/dbus-monitor
+fe6f9b82e3ba465a8c1ea02f6fecebcd  usr/bin/dbus-send
+aea7b36e5a22e735c692cc334e2dfbfc  usr/bin/dbus-update-activation-environment
+2e5093f2f0f7fb025245bc99b0a7eb2f  usr/bin/dbus-uuidgen
+47cc4ae3137cc8ca073fbf566edd741d  usr/share/doc/dbus-bin/AUTHORS.gz
+a7a43db05c527a37c9bd7427752c684d  usr/share/doc/dbus-bin/NEWS.gz
+6f69a6226da1615d2a99910f1175f26a  usr/share/doc/dbus-bin/README.gz
+48f2f2750974dbc5e40ed0b6aabad109  usr/share/doc/dbus-bin/changelog.Debian.gz
+79b2079e7065cfdf074c8584e4755878  usr/share/doc/dbus-bin/copyright
+067acc7e5bc4254543937246ab04f93d  usr/share/man/man1/dbus-cleanup-sockets.1.gz
+19f40a0b102afe8a173859538e0ff266  usr/share/man/man1/dbus-monitor.1.gz
+bd50f21a8ee0216062017ef005ad5d29  usr/share/man/man1/dbus-send.1.gz
+139410e426efb53e9b3b958b33006304  usr/share/man/man1/dbus-update-activation-environment.1.gz
+35176a7cbf2fe3d2c709f5a4ebe496e7  usr/share/man/man1/dbus-uuidgen.1.gz

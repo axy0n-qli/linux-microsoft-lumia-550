@@ -1,0 +1,5 @@
+b121e15f6323f47e3965cb2cdfb6a03e  usr/lib/arm-linux-gnueabihf/libpci.so.3.13.0
+4884f6f0dcf69a78b89c27797bcbe591  usr/share/doc/libpci3/changelog.Debian.gz
+f80edefd0a0099cd5c6d77ed372cc0d4  usr/share/doc/libpci3/changelog.gz
+f4921ad0ec761ee27f9006e89de6ba07  usr/share/doc/libpci3/copyright
+30f92f172749eb2299f325a15cad25c3  usr/share/lintian/overrides/libpci3

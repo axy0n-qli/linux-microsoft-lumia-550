@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/lib
+/usr/lib/arm-linux-gnueabihf
+/usr/lib/arm-linux-gnueabihf/libpipewire-0.3.so.0.1402.0
+/usr/share
+/usr/share/doc
+/usr/share/doc/libpipewire-0.3-0t64
+/usr/share/doc/libpipewire-0.3-0t64/changelog.Debian.gz
+/usr/share/doc/libpipewire-0.3-0t64/copyright
+/usr/lib/arm-linux-gnueabihf/libpipewire-0.3.so.0
