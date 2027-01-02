@@ -90,4 +90,11 @@ fi
 echo "bring-up rootfs ready"
 
 # udev: Xorg relies on udev to enumerate input devices (touchscreen).
-[ -x /sbin/udevd ] && /sbin/udevd >/dev/null 2>&1 &
+# uevents are multicast: input0 registers before udevd starts, so
+# cold-plug it with udevadm trigger after starting the daemon.
+if [ -x /sbin/udevd ]; then
+	mkdir -p /run/udev
+	/sbin/udevd --daemon >/tmp/udevd.log 2>&1
+	/sbin/udevadm trigger --action=add >/dev/null 2>&1
+	/sbin/udevadm settle >/dev/null 2>&1
+fi
