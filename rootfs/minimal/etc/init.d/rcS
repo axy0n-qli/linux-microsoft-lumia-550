@@ -64,4 +64,10 @@ fi
 # A shell on the main console even if /etc/inittab could not spawn one.
 [ -c /dev/tty0 ] && echo "console: /dev/tty0" >/dev/tty0 2>/dev/null || true
 
+# Auto-connect Wi-Fi at boot (wpa_supplicant + DHCP, retried until the
+# network is up; needs /etc/wpa_supplicant.conf, skipped when absent).
+if [ -x /usr/local/bin/wifi-start ]; then
+	/usr/local/bin/wifi-start &
+fi
+
 echo "bring-up rootfs ready"

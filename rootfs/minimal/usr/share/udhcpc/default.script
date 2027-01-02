@@ -1,0 +1,32 @@
+#!/bin/sh
+
+# udhcpc script for the minimal rootfs: busybox ifconfig/route only (no
+# iproute2). Called by udhcpc with $1 = bound|renew|deconfig|leasefail|nak
+# and the lease exported as shell variables (interface, ip, mask, broadcast,
+# router, dns, ...).
+
+case "$1" in
+bound|renew)
+	ifconfig "$interface" "$ip" netmask "$mask" \
+		${broadcast:+broadcast "$broadcast"} up
+	# Only add a default route when none exists yet (usb0/RNDIS has no
+	# gateway, so this never touches it).
+	if [ -n "$router" ] && ! route -n 2>/dev/null | grep -q '^0\.0\.0\.0'; then
+		route add default gw "$router"
+	fi
+	if [ -n "$dns" ]; then
+		: > /etc/resolv.conf
+		for i in $dns; do
+			echo "nameserver $i" >> /etc/resolv.conf
+		done
+	fi
+	;;
+deconfig)
+	ifconfig "$interface" down
+	;;
+leasefail|nak)
+	echo "udhcpc: $1" >&2
+	;;
+esac
+
+exit 0

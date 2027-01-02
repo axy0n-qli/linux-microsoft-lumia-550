@@ -1,0 +1,33 @@
+#!/bin/sh
+# Auto-connect Wi-Fi at boot (started from /etc/init.d/rcS).
+#
+# Starts wpa_supplicant and DHCP when /etc/wpa_supplicant.conf exists, and
+# keeps retrying until the network is up (the AP or the phone may come up
+# later). Note: the WCN3610 is 2.4 GHz only — a 5 GHz-only SSID stays
+# invisible to it.
+
+CONF=/etc/wpa_supplicant.conf
+[ -f "$CONF" ] || exit 0
+
+# Wait for wlan0 to appear (the WCNSS coprocessor takes a few seconds to boot).
+i=0
+while [ ! -e /sys/class/net/wlan0 ]; do
+	i=$((i + 1))
+	[ "$i" -gt 30 ] && exit 0
+	sleep 1
+done
+
+# Do not duplicate an instance started by hand.
+if ! pidof wpa_supplicant >/dev/null 2>&1; then
+	wpa_supplicant -Dnl80211 -i wlan0 -B -c "$CONF" || exit 1
+	echo "wifi: wpa_supplicant started ($CONF)"
+fi
+
+# DHCP: on success udhcpc keeps running (it renews the lease); on failure it
+# exits, so loop until a lease is obtained.
+(
+	while :; do
+		udhcpc -n -i wlan0 -t 5 -T 2 >/dev/null 2>&1
+		sleep 10
+	done
+) &

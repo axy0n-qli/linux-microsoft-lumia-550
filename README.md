@@ -49,7 +49,7 @@ Validated on physical hardware (Microsoft Lumia 550):
 - **The panel display works**: the `simple-framebuffer` node claims the MDSS clocks and `MDSS_GDSC` in the DTB, so `simpledrm`/`fbcon` keep LK's scan-out active and the console remains visible after the kernel logs. (The display is still using LK's panel/DSI setup; Linux has no mainline MDSS/DSI panel driver for the 550 yet.)
 - **The USB gadget works**: `g_ether` (RNDIS) binds to the ChipIDEA controller and the phone enumerates as `0525:a4a2 Netchip Linux-USB Ethernet/RNDIS Gadget`. The host gets a `usb0` interface; `rcS` sets `172.16.42.1/24` and starts `telnetd`.
 - **A shell is reachable**: `telnet 172.16.42.1` (login as `root` or `user`, password `root`).
-- **Wi-Fi works**: the Qualcomm WCN3610 (WCNSS/pronto subsystem) is brought up by the backported wcn36xx driver with the phone's own stock WCNSS firmware (`lib/firmware/wcnss.mdt`); `wlan0` associates with a WPA2 network, gets a DHCP lease and reaches the internet (validated on hardware; 2.4 GHz band only). Connect with `wpa_supplicant` (both variants).
+- **Wi-Fi works**: the Qualcomm WCN3610 (WCNSS/pronto subsystem) is brought up by the backported wcn36xx driver with the phone's own stock WCNSS firmware (`lib/firmware/wcnss.mdt`); `wlan0` associates with a WPA2 network, gets a DHCP lease and reaches the internet (validated on hardware; 2.4 GHz band only). Wi-Fi auto-connects at boot once `/etc/wpa_supplicant.conf` exists (both variants).
 
 Not implemented yet / known limitations:
 

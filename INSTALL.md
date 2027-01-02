@@ -25,15 +25,16 @@ firmware as `lib/firmware/wcnss.mdt` — extracted from the stock Windows image
 is NTFS-compressed; the Lumia's TrustZone only accepts firmware it trusts, so
 the community WCN3620 set was rejected with `-5`). Validated on hardware:
 association with a WPA2-PSK network, a DHCP lease and internet access
-(`ping 8.8.8.8`). The chip is 2.4 GHz only — connect to a 2.4 GHz SSID (a
-5 GHz-only SSID is invisible to it). Connect with:
+(`ping 8.8.8.8`). The chip is 2.4 GHz only — a 5 GHz-only SSID is invisible
+to it. Wi-Fi auto-connects at boot when `/etc/wpa_supplicant.conf` exists
+(`rcS` runs `/usr/local/bin/wifi-start`, which starts `wpa_supplicant` +
+`udhcpc` and retries until the network is up). Create that file once with:
 
 ```sh
 printf 'ctrl_interface=/var/run/wpa_supplicant\nupdate_config=1\nnetwork={\nssid="SSID"\npsk="PASSPHRASE"\n}\n' > /etc/wpa_supplicant.conf
-wpa_supplicant -Dnl80211 -i wlan0 -B -c /etc/wpa_supplicant.conf
-udhcpc -i wlan0
 ```
 
+Then reboot, or apply it right away with `/usr/local/bin/wifi-start`.
 The per-device NV calibration is not required by this firmware.
 
 Two things are installed, in this order:
@@ -342,9 +343,9 @@ Current outputs (regenerate with `./build-img.sh`):
 
 | File | Size | SHA-256 |
 |---|---:|---|
-| `img-out/boot.img` (ramdisk) | 42,022,912 bytes | `dc5e0faaa8559da9f8e57ad9bc57854ff4c02de5ff877cd3e69aabe8958dc933` |
+| `img-out/boot.img` (ramdisk) | 42,027,008 bytes | `5dbf208d67aaafd955750072a35702fb2e01f4e6be70a59536629c9a71c22e3e` |
 | `img-out/boot-rootfs.img` (rootfs) | 5,908,480 bytes | `f5521c1aaa277908d072cdcaba53851f5e6c8a0a14218c583dd13cffcdbe2627` |
-| `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `993c71e0a735c0555ae95fd5d67569982bca9ebe7c770ee234793d84a7871115` |
+| `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `e3bd7319e93866fe1ebfaf42f2e472da5cf1a4feac00fc966f21184c70e0f9f8` |
 
 (The `alpine` variant produces a different SD image hash; `boot-rootfs.img`
 depends only on the kernel/DTB, not on the rootfs variant.) Both boot images
