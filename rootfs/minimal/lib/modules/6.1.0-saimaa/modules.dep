@@ -1,6 +1,7 @@
 kernel/arch/arm/crypto/blake2b-neon.ko: kernel/crypto/blake2b_generic.ko
 kernel/arch/arm/crypto/poly1305-arm.ko:
 kernel/arch/arm/crypto/curve25519-neon.ko: kernel/lib/crypto/libcurve25519-generic.ko
+kernel/fs/ntfs3/ntfs3.ko:
 kernel/crypto/blake2b_generic.ko:
 kernel/crypto/drbg.ko:
 kernel/crypto/jitterentropy_rng.ko:
@@ -55,4 +56,3 @@ kernel/net/bluetooth/bluetooth.ko: kernel/crypto/ecdh_generic.ko kernel/crypto/e
 kernel/net/mac80211/mac80211.ko: kernel/lib/crypto/libarc4.ko kernel/net/wireless/cfg80211.ko
 kernel/net/qrtr/qrtr.ko:
 kernel/net/qrtr/qrtr-smd.ko: kernel/net/qrtr/qrtr.ko
-kernel/fs/ntfs3/ntfs3.ko: 

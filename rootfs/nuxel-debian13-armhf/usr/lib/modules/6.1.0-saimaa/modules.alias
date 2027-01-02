@@ -25,6 +25,7 @@ alias crypto-curve25519-neon curve25519_neon
 alias curve25519-neon curve25519_neon
 alias crypto-curve25519 curve25519_neon
 alias curve25519 curve25519_neon
+alias fs-ntfs3 ntfs3
 alias crypto-blake2b-512-generic blake2b_generic
 alias blake2b-512-generic blake2b_generic
 alias crypto-blake2b-512 blake2b_generic
