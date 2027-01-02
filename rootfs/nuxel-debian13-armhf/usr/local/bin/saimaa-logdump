@@ -1,0 +1,46 @@
+#!/bin/sh
+# Lumia 550: dump boot diagnostics to the SD card.
+#
+# A freshly flashed phone has no other access path than the panel (no
+# keyboard on the tty, no USB yet, no Wi-Fi credentials), so this writes
+# everything needed to debug the boot to /var/log/saimaa-boot.log on the
+# root filesystem. Pull the SD card, mount it on a PC, and read the file.
+
+out=/var/log/saimaa-boot.log
+{
+	echo "=== saimaa boot log ==="
+	echo "--- uname ---"
+	uname -a
+	echo "--- kernel cmdline ---"
+	cat /proc/cmdline
+	echo "--- dmesg: usb/gadget related ---"
+	dmesg | grep -iE 'usb|udc|gadget|g_ether|rndis|ci.hdrc|msm.otg|phy|otg' | tail -80
+	echo "--- dmesg: last 100 lines ---"
+	dmesg | tail -100
+	echo "--- USB gadget state ---"
+	echo "UDC dir: $(ls /sys/class/udc/ 2>&1)"
+	echo "usb0: $(ls -d /sys/class/net/usb0 2>&1)"
+	echo "g_ether loaded: $(lsmod 2>/dev/null | grep g_ether)"
+	echo "--- ip link ---"
+	ip link 2>&1
+	echo "--- ip addr ---"
+	ip addr 2>&1
+	echo "--- saimaa-usb.service ---"
+	systemctl status saimaa-usb.service --no-pager -l 2>&1 | head -25
+	echo "--- /var/log/saimaa-usb.log ---"
+	cat /var/log/saimaa-usb.log 2>&1
+	echo "--- systemd-modules-load.service ---"
+	systemctl status systemd-modules-load.service --no-pager -l 2>&1 | head -15
+	echo "--- modules-load.d ---"
+	cat /etc/modules-load.d/*.conf 2>&1
+	echo "--- journal: usb/gadget ---"
+	journalctl -b --no-pager 2>&1 | grep -iE 'usb|gadget|g_ether|rndis|udc' | tail -40
+	echo "=== end ==="
+} > "$out" 2>&1
+
+# also copy it to the /boot partition area if present (p1 is not mounted
+# by default, so this lands on the root filesystem's /boot directory)
+cp "$out" /boot/saimaa-boot.log 2>/dev/null
+
+sync
+exit 0

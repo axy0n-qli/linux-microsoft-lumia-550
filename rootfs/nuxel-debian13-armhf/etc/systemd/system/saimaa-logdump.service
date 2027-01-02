@@ -1,0 +1,11 @@
+[Unit]
+Description=Lumia 550: dump boot diagnostics to the SD card
+After=saimaa-usb.service systemd-modules-load.service
+Wants=saimaa-usb.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/saimaa-logdump
+
+[Install]
+WantedBy=multi-user.target
