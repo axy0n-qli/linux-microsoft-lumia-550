@@ -42,6 +42,14 @@ up. The rootfs therefore also ships a generic prima NV set (with
 `WCNSS_qcom_cfg.ini`); the phone's own calibration data was not extracted
 and the generic set works (association + internet validated on hardware).
 
+**TLS and clock:** the phone has no working RTC here, so every boot starts
+at 1970 and TLS then fails with "server certificate not trusted" (all
+certificates look "not yet valid"). Both rootfs therefore ship the Alpine
+CA store (`ca-certificates`: Mozilla bundle, hashed `/etc/ssl/certs`,
+`c_rehash`/`update-ca-certificates`) and `/usr/local/bin/time-sync`,
+started from `rcS`, which steps the clock from `pool.ntp.org` once the
+network is up. `apk update`/`apk add` then work over HTTPS out of the box.
+
 Two things are installed, in this order:
 
 1. **the bootloader on the phone** — one time (section 2): BootShim + LK on
@@ -348,9 +356,9 @@ Current outputs (regenerate with `./build-img.sh`):
 
 | File | Size | SHA-256 |
 |---|---:|---|
-| `img-out/boot.img` (ramdisk) | 42,031,104 bytes | `221cde251d9de39132eff3727bd2ce37b328e406802320d9d69b71fcf9816120` |
+| `img-out/boot.img` (ramdisk) | 42,385,408 bytes | `e8d46f444f88f5acf7abb84c4f8a91a36c8e1da0d856d3c9724c85da7a265797` |
 | `img-out/boot-rootfs.img` (rootfs) | 5,908,480 bytes | `f5521c1aaa277908d072cdcaba53851f5e6c8a0a14218c583dd13cffcdbe2627` |
-| `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `0771e9d6d65c1f492c091d6f4995b3de587250103a6d911e103f9df7159ed2b0` |
+| `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `007e6a6967e8cfda2f0d1de0648f3d7c886c268a9914e3d39a1e3619014098a0` |
 
 (The `alpine` variant produces a different SD image hash; `boot-rootfs.img`
 depends only on the kernel/DTB, not on the rootfs variant.) Both boot images

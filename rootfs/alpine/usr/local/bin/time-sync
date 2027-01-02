@@ -1,0 +1,15 @@
+#!/bin/sh
+# Set the system clock from an NTP server once the network is up.
+# The Lumia 550 has no working RTC here, so every boot starts at 1970
+# and TLS fails with "server certificate not trusted" (all certificates
+# look "not yet valid"). Wait for a default route (~4 min max), then
+# step the clock from pool.ntp.org and exit.
+
+i=0
+while ! ip route show 2>/dev/null | grep -q '^default'; do
+	i=$((i + 1))
+	[ "$i" -gt 120 ] && exit 0
+	sleep 2
+done
+
+ntpd -n -q -p pool.ntp.org >/dev/null 2>&1

@@ -74,4 +74,11 @@ if [ -x /usr/local/bin/wifi-start ]; then
 	/usr/local/bin/wifi-start &
 fi
 
+# Set the system clock from NTP once the network is up (the phone has no
+# working RTC here; without this every boot starts at 1970 and TLS/apk
+# fail with "server certificate not trusted").
+if [ -x /usr/local/bin/time-sync ]; then
+	/usr/local/bin/time-sync &
+fi
+
 echo "bring-up rootfs ready"
