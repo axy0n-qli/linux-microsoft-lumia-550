@@ -307,8 +307,9 @@ The interactive menu asks for:
    `alpine` (Alpine Linux v3.25 userspace) or `nuxel` (Debian 13 + systemd +
    NetworkManager + Phosh); minimal/alpine use the same kernel and have the
    `root` and `user` accounts with the password `root`; nuxel has `root` and
-   `quentin` accounts (password `root`) and defaults to a 2048 MiB image
-   (its rootfs is ~850 MiB);
+   `quentin` accounts (password `root`). Each variant defaults to the
+   minimum SD image that fits its rootfs (256 MiB for minimal/alpine,
+   1024 MiB for nuxel);
 2. **what to build** — everything (boot images + EFIESP payload + SD image),
    boot images only, or everything + flash;
 3. the **SD image size** (MiB) and `/boot` size when building the SD image;
@@ -386,7 +387,7 @@ Current outputs (regenerate with `./build-img.sh`):
 | `img-out/boot.img` (ramdisk) | 43,917,312 bytes | `6923380f9f2a90bfaf24df0aabcd8cfb1b2f331a95a79d94a9c9ae718db558f7` |
 | `img-out/boot-rootfs.img` (rootfs) | 6,027,264 bytes | `92e34429280df81cf7b390dc803d926e20e76e0794ebe60d045684533060e3e9` |
 | `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `4ee850fd300a67f73ffcb4e15e7b26670350969a92ffff183b237a22fd80912b` |
-| `img-out/saimaa-sd-nuxel.img` (nuxel) | 2,147,483,648 bytes | `597a942a0966bea340e2ddf40295056bacea4f1a2a127907eabec572c0921703` |
+| `img-out/saimaa-sd-nuxel.img` (nuxel) | 1,073,741,824 bytes | `e8b813b14723f7402b442dff79e0ed97d61bf0eb32ff6c036732726890a5da4d` |
 
 (The `alpine` variant produces a different SD image hash; `boot-rootfs.img`
 depends only on the kernel/DTB, not on the rootfs variant.) Both boot images
@@ -410,10 +411,11 @@ sfdisk -l img-out/saimaa-sd.img             # SD partition table (no sudo needed
 ### 3.3 The nuxel variant (Debian 13 + systemd)
 
 `./build-img.sh -r nuxel-debian13-armhf` builds the Nuxel "Legacygeddon"
-Debian 13 (trixie) armhf image (systemd + NetworkManager + Phosh). It
-defaults to a 2048 MiB SD image (the rootfs is ~850 MiB; use a card of at
-least 1 GiB — `growroot` still expands `/` to the whole card on first boot,
-with Debian's `resize2fs`).
+Debian 13 (trixie) armhf image (systemd + NetworkManager + Phosh). Each
+variant now defaults to the **minimum SD image that fits its rootfs**
+(256 MiB for minimal/alpine, 1024 MiB for nuxel — the rootfs is ~920 MiB;
+use a card of at least 1 GiB, or `-s` for a bigger one; `growroot` still
+expands `/` to the whole card on first boot, with Debian's `resize2fs`).
 
 What it carries from the bring-up work: the 6.1.0-saimaa kernel modules
 (`usr/lib/modules/`), the phone's own WCNSS firmware + prima NV

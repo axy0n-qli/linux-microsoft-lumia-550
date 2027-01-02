@@ -77,7 +77,8 @@
 #   DTB=file.dtb       device tree blob (default: firmware/dts/*saimaa*.dtb,
 #                      then the rootfs dtbs, auto-detected)
 #   ROOT_PARTUUID=id   PARTUUID of / (default: 5341494d-02)
-#   SIZE_MB=n          SD image size in MiB (default: 256)
+#   SIZE_MB=n          SD image size in MiB (default: the minimum that fits
+#                      the selected rootfs, rounded up to 128 MiB)
 #   BOOT_MB=n          /boot partition size in MiB (default: 32)
 #
 # A board DTB for microsoft-saimaa is shipped in firmware/dts. If it is
@@ -90,6 +91,7 @@ KERNEL="$DIR/kernel/zImage"
 OUT="${OUT:-$DIR/img-out}"
 ROOTFS_VARIANT="${ROOTFS_VARIANT:-}"
 SIZE_MB="${SIZE_MB:-256}"
+SIZE_SET=0
 BOOT_MB="${BOOT_MB:-32}"
 DISK_ID_HEX="5341494d"
 ROOT_PARTUUID="${ROOT_PARTUUID:-5341494d-02}"
@@ -136,7 +138,7 @@ while [ $# -gt 0 ]; do
 	case "$1" in
 	boot|sd|all) TARGET="$1"; shift ;;
 	-r|--rootfs) [ $# -ge 2 ] || die "$1 needs a value"; ROOTFS_VARIANT="$2"; shift 2 ;;
-	-s|--size) [ $# -ge 2 ] || die "$1 needs a value"; SIZE_MB="$2"; shift 2 ;;
+	-s|--size) [ $# -ge 2 ] || die "$1 needs a value"; SIZE_MB="$2"; SIZE_SET=1; shift 2 ;;
 	-b|--boot-mb) [ $# -ge 2 ] || die "$1 needs a value"; BOOT_MB="$2"; shift 2 ;;
 	-o|--out) [ $# -ge 2 ] || die "$1 needs a value"; OUT="$2"; shift 2 ;;
 	-t|--target) [ $# -ge 2 ] || die "$1 needs a value"; TARGET="$2"; shift 2 ;;
@@ -199,11 +201,11 @@ run_menu() {
 	esac
 	if [ "$TARGET" != boot ]; then
 		echo
-		printf "SD image size in MiB [256]: "
+		printf "SD image size in MiB [default: minimum that fits the rootfs]: "
 		read -r ans
 		case "$ans" in
 		''|*[!0-9]*) ;;
-		*) SIZE_MB="$ans" ;;
+		*) SIZE_MB="$ans"; SIZE_SET=1 ;;
 		esac
 		printf "/boot partition size in MiB [32]: "
 		read -r ans
@@ -233,12 +235,15 @@ case " $VARIANTS " in
 esac
 ROOTFS="$DIR/rootfs/$ROOTFS_VARIANT"
 [ -d "$ROOTFS" ] || die "rootfs variant '$ROOTFS_VARIANT' not found ($ROOTFS)"
-# The nuxel Debian rootfs is ~850 MiB; the 256 MiB default cannot hold it.
-# Bump the size for that variant unless -s was given (growroot still expands
-# / to the whole card on first boot).
-if [ "$ROOTFS_VARIANT" = "nuxel-debian13-armhf" ] && [ "$SIZE_MB" = "256" ]; then
-	SIZE_MB=2048
-	log "nuxel rootfs is large: SIZE_MB bumped to 2048 (pass -s to override)"
+# Default the SD image size to the minimum that fits the selected rootfs
+# (unless -s or the menu gave one): /boot + 1 MiB gap + rootfs + 64 MiB
+# headroom, rounded up to 128 MiB. growroot still expands / to the whole
+# card on first boot, so the image only needs to hold the rootfs.
+ROOTFS_MB=$(du -sm "$ROOTFS" | cut -f1)
+if [ "$SIZE_SET" = 0 ]; then
+	NEEDED=$((BOOT_MB + 1 + ROOTFS_MB + 64))
+	SIZE_MB=$(( (NEEDED + 127) / 128 * 128 ))
+	log "rootfs '$ROOTFS_VARIANT' is ${ROOTFS_MB} MiB: SIZE_MB defaulted to $SIZE_MB (minimum that fits; pass -s to override)"
 fi
 SD_IMG="$OUT/saimaa-sd.img"
 # Keep the big nuxel image under its own name so it does not clobber the
@@ -254,9 +259,8 @@ esac
 [ "$BOOT_MB" -ge 16 ] || die "BOOT_MB must be at least 16 MiB"
 ROOT_MB=$((SIZE_MB - 1 - BOOT_MB))
 [ "$ROOT_MB" -ge 64 ] || die "SIZE_MB too small: need at least 1 + BOOT_MB + 64 MiB"
-if [ "$ROOTFS_VARIANT" = "nuxel-debian13-armhf" ] && [ "$ROOT_MB" -lt 1024 ]; then
-	die "nuxel-debian13-armhf needs at least 1024 MiB for / (got $ROOT_MB; use a bigger -s)"
-fi
+[ "$ROOT_MB" -ge $((ROOTFS_MB + 32)) ] ||
+	die "rootfs '$ROOTFS_VARIANT' needs ~$((ROOTFS_MB + 32)) MiB for / (got $ROOT_MB; use a bigger -s)"
 
 [ -f "$KERNEL" ] || die "kernel/zImage not found"
 # PID 1 entry point: minimal/alpine ship a top-level init (a real script or
