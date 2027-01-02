@@ -51,6 +51,12 @@ for m in qcom_glink qcom_glink_smem qcom_smd_rpm qcom_glink_rpm \
 	modprobe "$m" 2>/dev/null
 done
 
+# Touchscreen: Synaptics RMI4 over I2C5 (blsp_i2c5 is built in; the bus
+# comes up from the DTB and the rmi4 stack binds to the 0x4b client).
+for m in rmi_core rmi_i2c; do
+	modprobe "$m" 2>/dev/null
+done
+
 # USB Ethernet gadget (RNDIS on the Windows side, ECM/cdc_ether on Linux).
 # Gives a telnet shell on 172.16.42.1 without needing a UART cable; login as
 # root or user, password "root". Note: the Alpine busybox has no telnetd

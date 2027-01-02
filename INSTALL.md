@@ -50,6 +50,19 @@ CA store (`ca-certificates`: Mozilla bundle, hashed `/etc/ssl/certs`,
 started from `rcS`, which steps the clock from `pool.ntp.org` once the
 network is up. `apk update`/`apk add` then work over HTTPS out of the box.
 
+**Touchscreen (validated on hardware):** the Lumia 550's touch controller is
+a Synaptics RMI4 device (product PLG0490-01) — identified from the Windows
+ACPI tables (device `TSC1`, `_HID MSHW1003`): I2C5 (`blsp_i2c5`, 400 kHz) at
+address 0x4B, interrupt on TLMM gpio13 (edge, active low). The DTB enables
+`blsp_i2c5` with a `syna,rmi4-i2c` child (functions f01/f12); the in-kernel
+rmi4 stack (`rmi_core`/`rmi_i2c` modules, loaded from `rcS`) registers a
+multitouch `input0` device (X11 picks it up through libinput/evdev).
+
+**Stock Windows SSD (NTFS):** the phone's Windows partition (`mmcblk0p32`)
+is NTFS with LZX/XPRESS-compressed files. The `ntfs3` module (with
+`CONFIG_NTFS3_LZX_XPRESS`) is included in both rootfs:
+`modprobe ntfs3; mount -t ntfs3 -o ro /dev/mmcblk0p32 /mnt`.
+
 Two things are installed, in this order:
 
 1. **the bootloader on the phone** — one time (section 2): BootShim + LK on
@@ -356,9 +369,9 @@ Current outputs (regenerate with `./build-img.sh`):
 
 | File | Size | SHA-256 |
 |---|---:|---|
-| `img-out/boot.img` (ramdisk) | 42,377,216 bytes | `e9efb391a76b6240496aac94e31b5a836d204d8e7576ebc68024db5e11daa56a` |
-| `img-out/boot-rootfs.img` (rootfs) | 5,908,480 bytes | `f5521c1aaa277908d072cdcaba53851f5e6c8a0a14218c583dd13cffcdbe2627` |
-| `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `b33596023f0d2e55aec54f62522b9ac21b92025fe59b34b0dd35d106415276a7` |
+| `img-out/boot.img` (ramdisk) | 43,798,528 bytes | `5966830359c381bc2a8c259cdfd6afba2cfccbf9329fe7939ac29df59bcecb44` |
+| `img-out/boot-rootfs.img` (rootfs) | 5,908,480 bytes | `9ccb49e06bd14db5c1df3161d47e99bfebe3c9cb84e888661c1477ac6ebcb190` |
+| `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `52abed3a5ea97f3c5aeb0c4de840a85e54cc7ba87d6dc7438a5a6599f706d30d` |
 
 (The `alpine` variant produces a different SD image hash; `boot-rootfs.img`
 depends only on the kernel/DTB, not on the rootfs variant.) Both boot images

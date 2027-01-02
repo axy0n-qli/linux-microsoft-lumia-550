@@ -55,3 +55,4 @@ kernel/net/bluetooth/bluetooth.ko: kernel/crypto/ecdh_generic.ko kernel/crypto/e
 kernel/net/mac80211/mac80211.ko: kernel/lib/crypto/libarc4.ko kernel/net/wireless/cfg80211.ko
 kernel/net/qrtr/qrtr.ko:
 kernel/net/qrtr/qrtr-smd.ko: kernel/net/qrtr/qrtr.ko
+kernel/fs/ntfs3/ntfs3.ko: 

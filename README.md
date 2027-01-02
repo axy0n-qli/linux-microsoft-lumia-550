@@ -50,12 +50,13 @@ Validated on physical hardware (Microsoft Lumia 550):
 - **The USB gadget works**: `g_ether` (RNDIS) binds to the ChipIDEA controller and the phone enumerates as `0525:a4a2 Netchip Linux-USB Ethernet/RNDIS Gadget`. The host gets a `usb0` interface; `rcS` sets `172.16.42.1/24` and starts `telnetd`.
 - **A shell is reachable**: `telnet 172.16.42.1` (login as `root` or `user`, password `root`).
 - **Wi-Fi works**: the Qualcomm WCN3610 (WCNSS/pronto subsystem) is brought up by the backported wcn36xx driver with the phone's own stock WCNSS firmware (`lib/firmware/wcnss.mdt`); `wlan0` associates with a WPA2 network, gets a DHCP lease and reaches the internet (validated on hardware; 2.4 GHz band only). Wi-Fi auto-connects at boot once `/etc/wpa_supplicant.conf` exists (both variants).
+- **The touchscreen works**: the Synaptics RMI4 controller (product PLG0490-01, identified from the Windows ACPI device `TSC1`/`MSHW1003`) is driven by the in-kernel rmi4 stack over I2C5 (`syna,rmi4-i2c`, address 0x4B, interrupt gpio13); multitouch events are validated on hardware (`input0`).
 
 Not implemented yet / known limitations:
 
 - **Panel driver**: the console relies on the scan-out and panel init done by LK/UEFI; a mainline MDSS/DSI panel driver for the Lumia 550 is not written yet.
 - UART1 (`ttyMSM0`) is the second kernel console but is not wired to a physical connector yet.
-- Kernel drivers, touch, Bluetooth, modem, audio and sensors.
+- Kernel drivers, Bluetooth, modem, audio and sensors.
 
 Build note (reproducibility): the kernel and the rootfs modules must share the same vermagic. `scripts/setlocalversion` appends a `+` to the version when HEAD is not on an exact git tag, which broke every `modprobe` (kernel `6.1.0-saimaa+` vs modules `6.1.0-saimaa`) — this was what kept the USB gadget from enumerating. The kernel tree is anchored with an annotated tag (`saimaa-base`) so the version is a clean `6.1.0-saimaa`, matching the modules.
 
@@ -68,10 +69,10 @@ The project is currently focused on:
 - Device tree integration.
 - Minimal root filesystem setup.
 - Boot image generation.
-- Bringing up the remaining hardware (touch, Bluetooth, modem, audio, sensors, storage) and a real MDSS/DSI panel driver.
+- Bringing up the remaining hardware (Bluetooth, modem, audio, sensors, storage) and a real MDSS/DSI panel driver.
 - Certainly futur [Nura (PostmarketOS)](https://nura.eco/), [cheip OS](https://github.com/cheipstudio-cmyk/cheip-os) and [Nuxel](https://github.com/illdynamics/nuxel) support.
 
-On physical hardware, the BootShim -> LK -> fastboot chain, the framebuffer relocation, the kernel boot to userspace, the panel display/console, the USB gadget (RNDIS), the telnet shell and the microSD card boot (including the first-boot `growroot` expansion of `/` to the whole card) are validated, and Wi-Fi (the WCN3610 on the WCNSS subsystem) associates with a WPA2 network, gets a DHCP lease and reaches the internet with the phone's own stock firmware. The remaining drivers (touch, Bluetooth, modem, audio, sensors, storage) and a native Linux panel driver are not yet up.
+On physical hardware, the BootShim -> LK -> fastboot chain, the framebuffer relocation, the kernel boot to userspace, the panel display/console, the USB gadget (RNDIS), the telnet shell and the microSD card boot (including the first-boot `growroot` expansion of `/` to the whole card) are validated, Wi-Fi (the WCN3610 on the WCNSS subsystem) associates with a WPA2 network, gets a DHCP lease and reaches the internet with the phone's own stock firmware, and the Synaptics touchscreen (RMI4 over I2C5) produces multitouch events. The remaining drivers (Bluetooth, modem, audio, sensors, storage) and a native Linux panel driver are not yet up.
 
 ## Contributions
 

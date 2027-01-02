@@ -213,3 +213,41 @@
 		compatible = "qcom,wcn3610";
 	};
 };
+
+/*
+ * Touchscreen: Synaptics RMI4 controller — the Windows ACPI tables
+ * describe it as device TSC1 (_HID MSHW1003): I2C5 (blsp1_qup5) at
+ * 0x4B, 400 kHz, interrupt on TLMM gpio13 (edge, active low, pull-up),
+ * plus an unassigned GpioIo on gpio12. Same controller setup as the
+ * Lumia 950 (msm8994-msft-lumia-cityman.dts). The kernel binds
+ * "syna,rmi4-i2c" (drivers/input/rmi4).
+ */
+&blsp_i2c5 {
+	status = "okay";
+	clock-frequency = <400000>;
+
+	/* Touch reports are tiny; probe the bus in PIO mode so it comes
+	 * up even if the BAM DMA path is not available. */
+	/delete-property/ dmas;
+	/delete-property/ dma-names;
+
+	touchscreen@4b {
+		compatible = "syna,rmi4-i2c";
+		reg = <0x4b>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		interrupt-parent = <&tlmm>;
+		interrupts = <13 IRQ_TYPE_EDGE_FALLING>;
+
+		rmi4-f01@1 {
+			reg = <0x01>;
+			syna,nosleep-mode = <1>;
+		};
+
+		rmi4-f12@12 {
+			reg = <0x12>;
+			syna,sensor-type = <1>;
+		};
+	};
+};
