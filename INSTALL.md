@@ -109,7 +109,7 @@ bootable card, LK falls back to fastboot over USB.
   (unlock, mass storage mode, BCD editing).
 - A Linux PC with `mkbootimg`, `cpio`, `python3`, `readelf`, `dd`, e2fsprogs
   (`mke2fs`, `e2fsck`, `debugfs`), `sfdisk` and `fakeroot`.
-- A microSD card of at least 256 MiB (the `nuxel` variant needs at least a
+- A microSD card of at least 256 MiB (the [nuxel](https://github.com/illdynamics/nuxel) variant needs at least a
   1 GiB card) + a card reader (any larger card works:
   the first boot expands `/` to the card's full capacity).
 - From this repository: `boot/BootShim.efi` (SHA-256
@@ -306,10 +306,10 @@ The interactive menu asks for:
 1. the **rootfs variant** — `minimal` (BusyBox + `bash` + `neofetch`, default),
    `alpine` (Alpine Linux v3.25 userspace) or `nuxel` (Debian 13 + systemd +
    NetworkManager + Phosh); minimal/alpine use the same kernel and have the
-   `root` and `user` accounts with the password `root`; nuxel has `root` and
+   `root` and `user` accounts with the password `root`; [nuxel](https://github.com/illdynamics/nuxel) has `root` and
    `quentin` accounts (password `root`). Each variant defaults to the
    minimum SD image that fits its rootfs (256 MiB for minimal/alpine,
-   1024 MiB for nuxel);
+   1024 MiB for [nuxel](https://github.com/illdynamics/nuxel));
 2. **what to build** — everything (boot images + EFIESP payload + SD image),
    boot images only, or everything + flash;
 3. the **SD image size** (MiB) and `/boot` size when building the SD image;
@@ -387,14 +387,14 @@ Current outputs (regenerate with `./build-img.sh`):
 | `img-out/boot.img` (ramdisk) | 43,917,312 bytes | `6923380f9f2a90bfaf24df0aabcd8cfb1b2f331a95a79d94a9c9ae718db558f7` |
 | `img-out/boot-rootfs.img` (rootfs) | 6,027,264 bytes | `92e34429280df81cf7b390dc803d926e20e76e0794ebe60d045684533060e3e9` |
 | `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `4ee850fd300a67f73ffcb4e15e7b26670350969a92ffff183b237a22fd80912b` |
-| `img-out/saimaa-sd-nuxel.img` (nuxel) | 1,073,741,824 bytes | `e8b813b14723f7402b442dff79e0ed97d61bf0eb32ff6c036732726890a5da4d` |
+| `img-out/saimaa-sd-nuxel.img` ([nuxel](https://github.com/illdynamics/nuxel)) | 1,073,741,824 bytes | `e8b813b14723f7402b442dff79e0ed97d61bf0eb32ff6c036732726890a5da4d` |
 
 (The `alpine` variant produces a different SD image hash; `boot-rootfs.img`
 depends only on the kernel/DTB, not on the rootfs variant.) Both boot images
 use `kernel/zImage` (5,997,056 bytes, SHA-256
 `a949229ba2a08216995da6352835d41d653798f586e0708b57ebbe7b717d76a3`, kernel
 version `6.1.0-saimaa`, bootup logo enabled; carries the namespaces,
-cgroup v2 controllers and fanotify the nuxel systemd userspace needs) and the `no-map` DTB (SHA-256
+cgroup v2 controllers and fanotify the [nuxel](https://github.com/illdynamics/nuxel) systemd userspace needs) and the `no-map` DTB (SHA-256
 `0eab82ec2edea4e653fda998efed891d6517da0a972bddc676c74e26f46eff0e`, Wi-Fi
 WCNSS subsystem enabled).
 
@@ -408,12 +408,12 @@ to inspect it:
 sfdisk -l img-out/saimaa-sd.img             # SD partition table (no sudo needed)
 ```
 
-### 3.3 The nuxel variant (Debian 13 + systemd)
+### 3.3 The [nuxel](https://github.com/illdynamics/nuxel) variant (Debian 13 + systemd)
 
-`./build-img.sh -r nuxel-debian13-armhf` builds the Nuxel "Legacygeddon"
-Debian 13 (trixie) armhf image (systemd + NetworkManager + Phosh). Each
+`./build-img.sh -r nuxel-debian13-armhf` builds the "Legacygeddon"
+Debian 13 (trixie) armhf image from [Nuxel](https://github.com/illdynamics/nuxel) (systemd + NetworkManager + Phosh). Each
 variant now defaults to the **minimum SD image that fits its rootfs**
-(256 MiB for minimal/alpine, 1024 MiB for nuxel — the rootfs is ~920 MiB;
+(256 MiB for minimal/alpine, 1024 MiB for [nuxel](https://github.com/illdynamics/nuxel) — the rootfs is ~920 MiB;
 use a card of at least 1 GiB, or `-s` for a bigger one; `growroot` still
 expands `/` to the whole card on first boot, with Debian's `resize2fs`).
 
@@ -440,7 +440,7 @@ After booting (console login on tty1):
   `LIBGL_ALWAYS_SOFTWARE=1 phosh-session` for software rendering). The
   touchscreen works through libinput (`sudo libinput list-devices`).
 
-The nuxel rootfs contains `libLLVM.so.19.1` (110.59 MB — the llvmpipe
+The [nuxel](https://github.com/illdynamics/nuxel) rootfs contains `libLLVM.so.19.1` (110.59 MB — the llvmpipe
 backend Phosh falls back to for software rendering), which is over
 GitHub's 100 MB file limit: it is tracked with **Git LFS**, so clones of
 this repository need `git lfs install` (and `git-lfs` installed).
