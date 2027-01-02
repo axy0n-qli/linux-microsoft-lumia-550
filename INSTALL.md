@@ -58,6 +58,11 @@ address 0x4B, interrupt on TLMM gpio13 (edge, active low). The DTB enables
 rmi4 stack (`rmi_core`/`rmi_i2c` modules, loaded from `rcS`) registers a
 multitouch `input0` device (X11 picks it up through libinput/evdev).
 
+**X/touch (udev):** Xorg relies on udev to enumerate input devices, so the
+alpine rootfs ships eudev (`udevd` is started from `rcS`). If you install X
+manually (`apk add xfce4`), keep `udevd` running before `startxfce4`
+(`apk add udev` if it is missing) — otherwise X sees no touchscreen.
+
 **Stock Windows SSD (NTFS):** the phone's Windows partition (`mmcblk0p32`)
 is NTFS with LZX/XPRESS-compressed files. The `ntfs3` module (with
 `CONFIG_NTFS3_LZX_XPRESS`) is included in both rootfs:

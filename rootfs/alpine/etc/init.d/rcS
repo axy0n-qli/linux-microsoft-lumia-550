@@ -88,3 +88,6 @@ if [ -x /usr/local/bin/time-sync ]; then
 fi
 
 echo "bring-up rootfs ready"
+
+# udev: Xorg relies on udev to enumerate input devices (touchscreen).
+[ -x /sbin/udevd ] && /sbin/udevd >/dev/null 2>&1 &
