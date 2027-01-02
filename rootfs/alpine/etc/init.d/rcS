@@ -98,3 +98,10 @@ if [ -x /sbin/udevd ]; then
 	/sbin/udevadm trigger --action=add >/dev/null 2>&1
 	/sbin/udevadm settle >/dev/null 2>&1
 fi
+
+# Boot diagnostics dump to /var/log/saimaa-boot.log (read it by pulling
+# the SD card and mounting it on a PC — no keyboard/USB access path on a
+# freshly flashed phone).
+if [ -x /usr/local/bin/saimaa-logdump ]; then
+	/usr/local/bin/saimaa-logdump
+fi

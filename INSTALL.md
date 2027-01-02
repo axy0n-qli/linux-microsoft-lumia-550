@@ -384,9 +384,9 @@ Current outputs (regenerate with `./build-img.sh`):
 
 | File | Size | SHA-256 |
 |---|---:|---|
-| `img-out/boot.img` (ramdisk) | 43,917,312 bytes | `6923380f9f2a90bfaf24df0aabcd8cfb1b2f331a95a79d94a9c9ae718db558f7` |
+| `img-out/boot.img` (ramdisk) | 43,917,312 bytes | `e6f9a86963a167954c6ab676eb03e4fa1d3211db311ac18cee3d2109779c87aa` |
 | `img-out/boot-rootfs.img` (rootfs) | 6,027,264 bytes | `92e34429280df81cf7b390dc803d926e20e76e0794ebe60d045684533060e3e9` |
-| `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `4ee850fd300a67f73ffcb4e15e7b26670350969a92ffff183b237a22fd80912b` |
+| `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `675a5b35e5d68204b732a3f631d69fd9967a967fb1eb43e432fbf2183b2c02c1` |
 | `img-out/saimaa-sd-nuxel.img` ([nuxel](https://github.com/illdynamics/nuxel)) | 1,073,741,824 bytes | `7af46bdf6d367ac292049d6fee1640a097fa3c282c7ec88b6f1d0148e563bcc9` |
 
 (The `alpine` variant produces a different SD image hash; `boot-rootfs.img`

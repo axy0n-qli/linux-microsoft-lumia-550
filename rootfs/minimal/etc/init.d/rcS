@@ -84,3 +84,10 @@ if [ -x /usr/local/bin/time-sync ]; then
 fi
 
 echo "bring-up rootfs ready"
+
+# Boot diagnostics dump to /var/log/saimaa-boot.log (read it by pulling
+# the SD card and mounting it on a PC — no keyboard/USB access path on a
+# freshly flashed phone).
+if [ -x /usr/local/bin/saimaa-logdump ]; then
+	/usr/local/bin/saimaa-logdump
+fi
