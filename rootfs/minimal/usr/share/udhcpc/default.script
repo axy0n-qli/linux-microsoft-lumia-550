@@ -22,7 +22,11 @@ bound|renew)
 	fi
 	;;
 deconfig)
-	ifconfig "$interface" down
+	# Never bring the interface down here: wpa_supplicant owns the link
+	# state and udhcpc calls deconfig between retries — downing wlan0
+	# makes wpa_supplicant give up (INTERFACE_DISABLED). Only drop the
+	# default route; the address is replaced by the next "bound".
+	route del default 2>/dev/null || true
 	;;
 leasefail|nak)
 	echo "udhcpc: $1" >&2

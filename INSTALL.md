@@ -35,7 +35,12 @@ printf 'ctrl_interface=/var/run/wpa_supplicant\nupdate_config=1\nnetwork={\nssid
 ```
 
 Then reboot, or apply it right away with `/usr/local/bin/wifi-start`.
-The per-device NV calibration is not required by this firmware.
+The firmware also requires an NV image at init: `wcnss_ctrl` downloads
+`lib/firmware/wlan/prima/WCNSS_qcom_wlan_nv.bin` to the coprocessor, and
+without it the coprocessor aborts with a watchdog timeout before Wi-Fi comes
+up. The rootfs therefore also ships a generic prima NV set (with
+`WCNSS_qcom_cfg.ini`); the phone's own calibration data was not extracted
+and the generic set works (association + internet validated on hardware).
 
 Two things are installed, in this order:
 
@@ -343,9 +348,9 @@ Current outputs (regenerate with `./build-img.sh`):
 
 | File | Size | SHA-256 |
 |---|---:|---|
-| `img-out/boot.img` (ramdisk) | 42,027,008 bytes | `5dbf208d67aaafd955750072a35702fb2e01f4e6be70a59536629c9a71c22e3e` |
+| `img-out/boot.img` (ramdisk) | 42,031,104 bytes | `221cde251d9de39132eff3727bd2ce37b328e406802320d9d69b71fcf9816120` |
 | `img-out/boot-rootfs.img` (rootfs) | 5,908,480 bytes | `f5521c1aaa277908d072cdcaba53851f5e6c8a0a14218c583dd13cffcdbe2627` |
-| `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `e3bd7319e93866fe1ebfaf42f2e472da5cf1a4feac00fc966f21184c70e0f9f8` |
+| `img-out/saimaa-sd.img` (minimal) | 268,435,456 bytes | `0771e9d6d65c1f492c091d6f4995b3de587250103a6d911e103f9df7159ed2b0` |
 
 (The `alpine` variant produces a different SD image hash; `boot-rootfs.img`
 depends only on the kernel/DTB, not on the rootfs variant.) Both boot images

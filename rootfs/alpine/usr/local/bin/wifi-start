@@ -17,6 +17,10 @@ while [ ! -e /sys/class/net/wlan0 ]; do
 	sleep 1
 done
 
+# wpa_supplicant needs the interface up (it does not enable it itself;
+# otherwise it stays in INTERFACE_DISABLED).
+ip link set wlan0 up 2>/dev/null
+
 # Do not duplicate an instance started by hand.
 if ! pidof wpa_supplicant >/dev/null 2>&1; then
 	wpa_supplicant -Dnl80211 -i wlan0 -B -c "$CONF" || exit 1
@@ -24,10 +28,13 @@ if ! pidof wpa_supplicant >/dev/null 2>&1; then
 fi
 
 # DHCP: on success udhcpc keeps running (it renews the lease); on failure it
-# exits, so loop until a lease is obtained.
-(
-	while :; do
-		udhcpc -n -i wlan0 -t 5 -T 2 >/dev/null 2>&1
-		sleep 10
-	done
-) &
+# exits, so loop until a lease is obtained. Do not stack loops when the
+# script is run repeatedly by hand.
+if ! pidof udhcpc >/dev/null 2>&1; then
+	(
+		while :; do
+			udhcpc -n -i wlan0 -t 5 -T 2 >/dev/null 2>&1
+			sleep 10
+		done
+	) &
+fi
