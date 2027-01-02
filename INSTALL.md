@@ -438,6 +438,11 @@ After booting (console login on tty1):
   `LIBGL_ALWAYS_SOFTWARE=1 phosh-session` for software rendering). The
   touchscreen works through libinput (`sudo libinput list-devices`).
 
+The nuxel rootfs contains `libLLVM.so.19.1` (110.59 MB — the llvmpipe
+backend Phosh falls back to for software rendering), which is over
+GitHub's 100 MB file limit: it is tracked with **Git LFS**, so clones of
+this repository need `git lfs install` (and `git-lfs` installed).
+
 ---
 
 ## 4. Boot Linux on the phone
