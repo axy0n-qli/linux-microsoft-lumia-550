@@ -1,0 +1,10 @@
+[Unit]
+Description=Lumia 550: grow / to fill the whole SD card (growroot)
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/growroot
+
+[Install]
+WantedBy=multi-user.target
